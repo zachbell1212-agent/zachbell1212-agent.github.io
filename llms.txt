@@ -17,7 +17,7 @@ each person can connect their own agent (claude, chatgpt, claude code, codex) to
 
 how a person connects: in their agent's connector settings (in claude: customize › connectors › add › add custom connector, at https://claude.ai/customize/connectors; in chatgpt: plugins › + › add custom MCP server), add the url below. on a phone, do this once in the phone's browser if the app won't add it; the apps use it after. their agent then opens orbit's sign-in page, they sign in and say yes. the same link is in orbit under settings › your agents.
 
-- url: https://pgaqkadenpocpoqoidln.supabase.co/functions/v1/orbit-mcp
+- url: https://asddwnraaqgozkoyqalz.supabase.co/functions/v1/orbit-mcp
 - sign in: OAuth 2.1 with dynamic client registration; the person says yes on orbit's own page
 - tools: `about_my_orbit` (title, bio, sources, rings, mood orbits) and `list_my_images` (images with links, credit, the person's own notes, and photo breakdowns of light, shape, colour, what it is and mood)
 - looking around: `find_orbits` and `look_at_orbit` show other people's public orbits, exactly what orbit's public preview shows (rings shared with everyone, "anyone" mood orbits, title and bio), and only for people who leave "agents can look at my public orbit" on. blocks hide orbits both ways. `explore_the_ether` drifts through orbit's picks and people sharing in the ether.
