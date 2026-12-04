@@ -1,0 +1,8 @@
+{
+  "label": "zach/staging-label-smoke",
+  "commit": "74fd573",
+  "kind": "ours",
+  "where": "staging",
+  "subject": "test: local-only smoke commit for staging label",
+  "builtAt": "2026-12-04T17:31:21Z"
+}
