@@ -1,8 +1,7 @@
-# orbiting-config.json holds the staging project's PUBLIC browser keys (publishable + legacy anon).
-# They are meant to ship in the page, as on the live site. Nothing else is allowlisted.
+# orbiting-config.json holds the staging project's PUBLIC browser keys (publishable + legacy anon),
+# meant to ship in the page as on the live site. ether-picks/*.json are saved public Are.na blocks whose
+# image links carry CDN cache keys and tokens; the same files are public on the live site.
 [extend]
 useDefault = true
 [allowlist]
 paths = ['''^orbiting-config\.json$''', '''^ether-picks/[^/]+/[0-9]+\.json$''']
-# ether-picks/*.json are saved public Are.na blocks; their image links carry CDN cache keys and tokens
-# (ig_cache_key, media-token). The same files are public on the live site and in orbiting-beta.
