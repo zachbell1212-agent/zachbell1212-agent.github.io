@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <style data-first-paint>html { background: #000; }</style>
+  <meta name="robots" content="noindex">
+  <title>Orbit</title>
+  <!-- What a pasted /@name link shows in chats (link previews read this page, as /@name isn't a real file). -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Orbit">
+  <meta property="og:title" content="an orbit on Orbit">
+  <meta property="og:description" content="the images, music and words someone keeps close. open it, no account needed.">
+  <meta property="og:image" content="https://whatorbitsyou.com/assets/share/orbit-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="a ball of images orbiting in the dark above the words what orbits you?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="an orbit on Orbit">
+  <meta name="twitter:description" content="the images, music and words someone keeps close. open it, no account needed.">
+  <meta name="twitter:image" content="https://whatorbitsyou.com/assets/share/orbit-card.jpg">
+  <!-- GitHub Pages answers every unknown address with this page. whatorbitsyou.com/@name is someone's public orbit:
+       hand it to orbit.html at once (it puts /@name back in the address bar). Anything else is a page that isn't here. -->
+  <script>
+    (function () {
+      var match = location.pathname.match(/^\/@([A-Za-z0-9_]{3,20})\/?$/);
+      if (match) location.replace('/orbit.html?u=' + encodeURIComponent(match[1].toLowerCase()) + (location.search.indexOf('preview=1') >= 0 ? '&preview=1' : ''));
+    })();
+  </script>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #08090d; color: #edf1f4; font: 400 15px/1.5 Inter, system-ui, sans-serif; text-align: center; }
+    a { color: #edf1f4; }
+    p { margin: .4rem 1rem; color: #b7bcc3; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>nothing is orbiting here.</p>
+    <p><a href="/welcome.html">back to orbit</a></p>
+  </main>
+  <script src="/js/keep-files.js?v=20261205-phone-c" defer></script>
+</body>
+</html>

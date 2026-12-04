@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-first-paint>html { background: #000; }</style>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Orbit · your account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Archivo:wdth,wght@125,900&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/welcome.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
+</head>
+<body class="account-access">
+  <!-- Setting or resetting a password: the film page's sheet, on the night sky. -->
+  <header class="top">
+    <a class="wordmark" href="welcome.html" aria-label="Orbit">Orbit</a>
+  </header>
+
+  <div class="sheet is-page" role="main">
+    <section class="sheet-inner" aria-labelledby="accessTitle">
+      <p class="eyebrow">your invitation</p>
+      <h1 class="heading" id="accessTitle">make this space yours.</h1>
+      <p class="body" id="accessStatus" role="status" aria-live="polite">checking your account link…</p>
+      <form class="form" id="accessForm" novalidate hidden>
+        <label class="field" id="usernameField" hidden>choose your username
+          <input class="input" id="newUsername" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" inputmode="text" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="yourname">
+          <span class="small-print">3–20 letters, numbers, or underscores. friends find you by this, and you can change it later.</span>
+        </label>
+        <label class="field">create your password<input class="input" id="newPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label class="field">repeat your password<input class="input" id="repeatPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        <div class="row">
+          <button class="cta" id="savePassword" type="submit">save and step inside</button>
+        </div>
+        <p class="legal">by continuing you agree to orbit’s <a href="terms.html">terms</a> and <a href="privacy.html">privacy page</a>.</p>
+      </form>
+      <form class="form" id="newLinkForm" novalidate hidden>
+        <label class="field">your email<input class="input" id="newLinkEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+        <div class="row">
+          <button class="cta" id="sendNewLink" type="submit">email me a new link</button>
+        </div>
+      </form>
+      <a class="quiet" href="login.html?signin">back to sign in</a>
+    </section>
+  </div>
+
+  <script src="js/orbiting-account.js?v=20261219-take-out"></script>
+  <script src="js/password-eye.js?v=20261030-eye"></script>
+  <script src="js/account-access.js?v=20261117-username"></script>
+  <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
+</body>
+</html>

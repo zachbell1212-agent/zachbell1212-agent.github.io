@@ -1,0 +1,233 @@
+[
+ {
+  "key": "heart",
+  "name": "heart",
+  "kind": "body",
+  "credit": "",
+  "points": 16000
+ },
+ {
+  "key": "real-heart",
+  "name": "real heart",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "hand",
+  "name": "hand",
+  "kind": "body",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "lungs",
+  "name": "lungs",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "eyes",
+  "name": "eyes",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "brain",
+  "name": "brain",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "skull",
+  "name": "skull",
+  "kind": "body",
+  "credit": "Blender Studio, Wikimedia Commons \u00b7 CC0",
+  "points": 16000
+ },
+ {
+  "key": "moth-orchid",
+  "name": "moth orchid",
+  "kind": "flowers",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "encyclia",
+  "name": "encyclia",
+  "kind": "flowers",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "slipper-orchid",
+  "name": "slipper orchid",
+  "kind": "flowers",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "shell",
+  "name": "shell",
+  "kind": "nature",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "mammoth",
+  "name": "woolly mammoth",
+  "kind": "nature",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "cher-ami",
+  "name": "cher ami",
+  "kind": "nature",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "crab-nebula",
+  "name": "crab nebula",
+  "kind": "space",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "cassiopeia",
+  "name": "cassiopeia a",
+  "kind": "space",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "shuttle",
+  "name": "space shuttle",
+  "kind": "space",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "sax",
+  "name": "charlie parker's sax",
+  "kind": "art & music",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "greek-slave",
+  "name": "greek statue",
+  "kind": "art & music",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "nona-hendryx",
+  "name": "nona hendryx costume",
+  "kind": "fashion",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "dr-j",
+  "name": "dr. j's sneakers",
+  "kind": "fashion",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "yellow-skirt",
+  "name": "yellow skirt",
+  "kind": "fashion",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "aries",
+  "name": "aries",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "taurus",
+  "name": "taurus",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "gemini",
+  "name": "gemini",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "cancer",
+  "name": "cancer",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "leo",
+  "name": "leo",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "virgo",
+  "name": "virgo",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "libra",
+  "name": "libra",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "scorpio",
+  "name": "scorpio",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "sagittarius",
+  "name": "sagittarius",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "capricorn",
+  "name": "capricorn",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "aquarius",
+  "name": "aquarius",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "pisces",
+  "name": "pisces",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ }
+]

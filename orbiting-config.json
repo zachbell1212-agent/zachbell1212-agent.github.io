@@ -1,0 +1,9 @@
+{
+  "supabaseUrl": "https://asddwnraaqgozkoyqalz.supabase.co",
+  "supabasePublishableKey": "sb_publishable_5_wwpXdlTgzBPag9OISmwA_CMEic57L",
+  "supabaseLegacyAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzZGR3bnJhYXFnb3prb3lxYWx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNDE1NTUsImV4cCI6MjExMTkxNzU1NX0._ND5hDDK7NEdQ2xVoEF_fK7rzno501Uy_n79m9O8QXk",
+  "inviteOnly": true,
+  "instagramAppId": "1024353150661243",
+  "instagramRedirectUri": "https://zachbell1212-agent.github.io/instagram.html",
+  "environment": "staging"
+}
