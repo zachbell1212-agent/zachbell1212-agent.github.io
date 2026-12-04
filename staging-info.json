@@ -1,8 +1,8 @@
 {
-  "label": "zach/staging-label-smoke",
-  "commit": "74fd573",
-  "kind": "ours",
+  "label": "feat/github-pages",
+  "commit": "7c16f43",
+  "kind": "nicole",
   "where": "staging",
-  "subject": "test: local-only smoke commit for staging label",
-  "builtAt": "2026-12-04T17:32:56Z"
+  "subject": "Merge pull request #426 from nicoledeschamps/feat/museum-fingerprints",
+  "builtAt": "2026-12-04T17:37:57Z"
 }
