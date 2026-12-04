@@ -1,8 +1,8 @@
 {
   "label": "feat/github-pages",
-  "commit": "7c16f43",
+  "commit": "b5fe20e",
   "kind": "nicole",
   "where": "staging",
-  "subject": "Merge pull request #426 from nicoledeschamps/feat/museum-fingerprints",
-  "builtAt": "2026-12-04T17:45:42Z"
+  "subject": "Merge pull request #428 from nicoledeschamps/fix/settings-public-page-section",
+  "builtAt": "2026-12-04T18:14:54Z"
 }
