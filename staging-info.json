@@ -1,8 +1,8 @@
 {
-  "label": "zach/instagram-import",
-  "commit": "b551583",
+  "label": "zach/button-cleanup",
+  "commit": "57c84cc",
   "kind": "ours",
   "where": "staging",
-  "subject": "feat: friends and public-page guests see the Instagram saves ring (staging only)",
-  "builtAt": "2026-12-05T03:09:40Z"
+  "subject": "feat: three rough home-screen versions (A corners, B dock, C quiet), staging only",
+  "builtAt": "2026-12-05T23:43:02Z"
 }
