@@ -1,8 +1,8 @@
 {
   "label": "zach/instagram-import",
-  "commit": "ee3e7ce",
+  "commit": "6acef49",
   "kind": "ours",
   "where": "staging",
-  "subject": "chore: new version tags so browsers drop cached copies of the Instagram saves scripts",
-  "builtAt": "2026-12-05T02:34:38Z"
+  "subject": "feat: Instagram saves become their own ring (staging only)",
+  "builtAt": "2026-12-05T02:49:03Z"
 }
