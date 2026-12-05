@@ -1,8 +1,8 @@
 {
   "label": "zach/instagram-import",
-  "commit": "8ef73bc",
+  "commit": "ee3e7ce",
   "kind": "ours",
   "where": "staging",
-  "subject": "fix: Instagram export of any size reads in the browser; the file can come in at any step",
-  "builtAt": "2026-12-05T02:30:04Z"
+  "subject": "chore: new version tags so browsers drop cached copies of the Instagram saves scripts",
+  "builtAt": "2026-12-05T02:34:38Z"
 }
