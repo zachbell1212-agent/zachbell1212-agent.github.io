@@ -1,8 +1,8 @@
 {
   "label": "zach/instagram-import",
-  "commit": "6acef49",
+  "commit": "b551583",
   "kind": "ours",
   "where": "staging",
-  "subject": "feat: Instagram saves become their own ring (staging only)",
-  "builtAt": "2026-12-05T02:49:03Z"
+  "subject": "feat: friends and public-page guests see the Instagram saves ring (staging only)",
+  "builtAt": "2026-12-05T03:09:40Z"
 }
