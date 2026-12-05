@@ -1,8 +1,8 @@
 {
   "label": "zach/button-cleanup",
-  "commit": "57c84cc",
+  "commit": "aedfb49",
   "kind": "ours",
   "where": "staging",
-  "subject": "feat: three rough home-screen versions (A corners, B dock, C quiet), staging only",
-  "builtAt": "2026-12-05T23:43:02Z"
+  "subject": "fix: review findings on the rough home screens",
+  "builtAt": "2026-12-05T23:55:32Z"
 }
