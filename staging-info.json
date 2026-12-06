@@ -1,8 +1,8 @@
 {
   "label": "zach/button-cleanup",
-  "commit": "74458f7",
+  "commit": "d3f7250",
   "kind": "ours",
   "where": "staging",
-  "subject": "fix: a refresh message stays with the place it came from",
-  "builtAt": "2026-12-06T05:34:29Z"
+  "subject": "fix: friend card and all-friends list open above ask and view on phones",
+  "builtAt": "2026-12-06T17:57:30Z"
 }
