@@ -1,8 +1,8 @@
 {
   "label": "zach/button-cleanup",
-  "commit": "aedfb49",
+  "commit": "8c87378",
   "kind": "ours",
   "where": "staging",
-  "subject": "fix: review findings on the rough home screens",
-  "builtAt": "2026-12-05T23:55:32Z"
+  "subject": "feat: version A of Orbit's controls in every place (staging only)",
+  "builtAt": "2026-12-06T04:19:53Z"
 }
