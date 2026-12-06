@@ -1,8 +1,8 @@
 {
   "label": "zach/button-cleanup",
-  "commit": "e7bac41",
+  "commit": "74458f7",
   "kind": "ours",
   "where": "staging",
-  "subject": "fix: staging switch steps aside inside a friend's orbit (it covered the back button on phones)",
-  "builtAt": "2026-12-06T05:10:49Z"
+  "subject": "fix: a refresh message stays with the place it came from",
+  "builtAt": "2026-12-06T05:34:29Z"
 }
