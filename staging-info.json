@@ -1,8 +1,8 @@
 {
   "label": "zach/button-cleanup",
-  "commit": "d3f7250",
+  "commit": "256a67b",
   "kind": "ours",
   "where": "staging",
-  "subject": "fix: friend card and all-friends list open above ask and view on phones",
-  "builtAt": "2026-12-06T17:57:30Z"
+  "subject": "fix: a friend's orbit status line sits above ask and view on phones",
+  "builtAt": "2026-12-06T18:29:19Z"
 }
