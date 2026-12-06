@@ -1,8 +1,8 @@
 {
   "label": "zach/button-cleanup",
-  "commit": "bb16e4f",
+  "commit": "e7bac41",
   "kind": "ours",
   "where": "staging",
-  "subject": "feat: back the top-right controls so they read over any theme; move the phone switch",
-  "builtAt": "2026-12-06T04:46:57Z"
+  "subject": "fix: staging switch steps aside inside a friend's orbit (it covered the back button on phones)",
+  "builtAt": "2026-12-06T05:10:49Z"
 }
