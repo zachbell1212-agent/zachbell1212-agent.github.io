@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <style data-first-paint>html { background: #000; }</style>
+  <title>Orbit — pull your world into orbit</title>
+  <meta name="description" content="orbit turns your taste into a living portrait of you: the images, music and video you save from pinterest, are.na, spotify, youtube and more, orbiting you.">
+  <link rel="alternate" type="text/plain" title="orbit for ai readers" href="/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbit">
+  <meta property="og:url" content="https://whatorbitsyou.com/">
+  <meta property="og:title" content="Orbit · what orbits you?">
+  <meta property="og:description" content="pull your world into orbit. make your own, free during the beta.">
+  <meta property="og:image" content="https://whatorbitsyou.com/assets/share/orbit-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="a ball of art, space and fashion pictures floating in the dark, over the words what orbits you?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orbit · what orbits you?">
+  <meta name="twitter:description" content="pull your world into orbit. make your own, free during the beta.">
+  <meta name="twitter:image" content="https://whatorbitsyou.com/assets/share/orbit-card.jpg">
+  <meta name="twitter:image:alt" content="a ball of art, space and fashion pictures floating in the dark, over the words what orbits you?">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=20261205-phone-c">
+  <link rel="stylesheet" href="css/orbiting-prototype.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/account-settings.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/orbit-plate.css?v=20261207-no-orb">
+  <link rel="stylesheet" href="css/instagram-saves.css?v=20261207-sandbox">
+  <link rel="stylesheet" href="css/report-block.css?v=20261210-artists">
+  <link rel="stylesheet" href="css/orbit-pieces.css?v=20261223-orbit-songs">
+  <link rel="stylesheet" href="css/setup-refresh.css?v=20261225-open">
+  <link rel="stylesheet" href="css/setup-star.css?v=20261221-guide">
+  <link rel="stylesheet" href="css/test-walk.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/settings-folds.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/orbit-guide.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/four-places.css?v=20261225-open">
+  <link rel="stylesheet" href="css/orbit-menu.css?v=20261205-help">
+  <link rel="stylesheet" href="css/orbit-feedback.css?v=20261211-talk">
+  <link rel="stylesheet" href="css/orbit-recorder.css?v=20261225-on-top">
+  <link rel="stylesheet" href="css/wander-dock.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/tune-row.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/depth-line.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/ether.css?v=20261213-less">
+  <link rel="stylesheet" href="css/hand-view.css?v=20261119-orbit">
+  <link rel="stylesheet" href="css/photo-crate.css?v=20261219-take-out">
+  <link rel="stylesheet" href="css/photo-card.css?v=20261219-take-out">
+  <link rel="stylesheet" href="css/orbit-stars.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/orbit-comets.css?v=20261224-public-comets">
+  <link rel="stylesheet" href="css/orbit-comets-inbox.css?v=20261224-public-comets">
+  <link rel="stylesheet" href="css/orbit-signals.css?v=20261217-ignore">
+  <link rel="stylesheet" href="css/photo-breakdown.css?v=20261123-one-card">
+  <link rel="stylesheet" href="css/beta-testers.css?v=20261219-readings">
+  <link rel="stylesheet" href="css/mood-orbits.css?v=20261224-ring-alone">
+  <link rel="stylesheet" href="css/orbit-shape.css?v=20261204-choose-better">
+  <link rel="stylesheet" href="css/friend-back.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/phone-sizing.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/orbit-voice.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/chart-consent.css?v=20261125-my-chart">
+  <link rel="stylesheet" href="css/settings-groups.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/orbit-reading.css?v=20261205-stripe-calm">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500&family=Archivo:wdth,wght@125,900&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <!-- Calm mode first, so every part of the page reads the calm answer (js/calm-mode.js). -->
+  <script src="js/calm-mode.js?v=20261117-calm"></script>
+</head>
+<body>
+  <a href="#hero" class="sr-only">Skip to main content</a>
+
+  <section id="profileLoading" class="profile-loading" role="status" aria-live="polite" hidden>
+    <p id="profileLoadingMessage">Opening your orbit…</p>
+    <button id="retryProfileLoad" type="button" hidden>try again</button>
+    <a id="profileLoadSignIn" href="login.html" hidden>back to sign in</a>
+  </section>
+  <div class="orbit-setup is-leaving" id="orbitSetup" role="dialog" aria-modal="true" aria-label="Set up your orbit" aria-hidden="true" inert>
+    <header class="setup-header">
+      <span class="setup-wordmark" id="setupWordmark">Orbit</span>
+      <span class="setup-tagline">pull your world into orbit</span>
+      <button class="setup-text-action" id="setupSignIn" type="button" hidden>already have an orbit? sign in</button>
+      <span class="setup-progress"><span class="setup-progress-dots" id="setupProgressDots" aria-hidden="true"></span><span class="setup-progress-label" id="setupProgressLabel">1 of 3 · the center</span></span>
+    </header>
+
+    <div class="setup-layout">
+      <main class="setup-workspace">
+        <nav class="setup-steps" aria-label="Setup progress">
+          <button class="setup-step setup-step--account" id="accountSettingsTab" type="button" aria-controls="accountSettingsPanel"><span></span><small><span class="op-step-edit">account</span></small></button>
+          <button class="setup-step is-active" type="button" data-setup-step="0" aria-current="step"><span>1</span><small><span class="op-step-setup">the center</span><span class="op-step-edit">portrait &amp; title</span></small></button>
+          <button class="setup-step" type="button" data-setup-step="1"><span>2</span><small><span class="op-step-setup">what’s in my orbit</span><span class="op-step-edit">sources + rings</span></small></button>
+          <button class="setup-step" type="button" data-setup-step="2"><span>3</span><small><span class="op-step-setup">waking up the sky</span><span class="op-step-edit">sky &amp; stars</span></small></button>
+          <button class="setup-step" type="button" data-setup-step="3"><span>4</span><small><span class="op-step-setup">enter my orbit</span><span class="op-step-edit">sign up</span></small></button>
+        </nav>
+
+        <section class="setup-panel" data-setup-panel="0">
+          <p class="setup-lede" data-business-text="Build a world that orbits your business: an immersive digital experience where your brand is the center, and you decide what circles it.">Build a world that orbits you: an immersive digital experience where you’re the center, and you decide what circles you.</p>
+          <p class="setup-eyebrow">center of your planet</p>
+          <h1 id="setupTitle">every universe needs a center.</h1>
+          <p class="setup-tagline-line" data-business-text="Your brand is the center. Everything it makes and loves orbits it.">You’re the center. Everything you love orbits you.</p>
+          <div class="account-type" role="radiogroup" aria-label="Who this orbit is for">
+            <span class="account-type__label">this orbit is for</span>
+            <button class="portrait-toggle" type="button" role="radio" data-account-type="personal" aria-checked="true">personal</button>
+            <button class="portrait-toggle" type="button" role="radio" data-account-type="business" aria-checked="false">business</button>
+            <p class="account-type__note">Have a personal orbit too? Each orbit needs its own email.</p>
+          </div>
+          <p class="setup-intro" data-business-text="Start with your logo. Upload it and we’ll place it at the heart of your orbit.">Start with your face. Pick a photo and we’ll place you at the heart of your orbit.</p>
+          <div class="portrait-actions">
+            <label class="setup-file-action setup-file-action--picker"><span data-business-text="choose your logo">choose a photo</span>
+              <input class="setup-file-input" id="setupPortraitInput" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif">
+            </label>
+            <button class="setup-text-action" id="useDemoPortrait" type="button">use the demo portrait</button>
+            <button class="setup-text-action" id="editSavedPortrait" type="button" hidden>edit my saved portrait</button>
+          </div>
+          <p class="portrait-tip" data-business-text="A logo with a transparent background looks best. Animated GIF, WebP and PNG logos keep moving. Up to 10 MB.">A close-up of your face and shoulders works best. We’ll remove the background and frame you.</p>
+          <p class="setup-status" id="portraitStatus" aria-live="polite">Demo portrait ready. Uploading another photo replaces it.</p>
+          <div class="portrait-refine" id="portraitRefine" hidden>
+            <div class="portrait-toggles" role="group" aria-label="Portrait options">
+              <button class="portrait-toggle" id="portraitBackground" type="button" aria-pressed="true" disabled>background removed</button>
+              <button class="portrait-toggle" id="portraitFrame" type="button" aria-pressed="true" hidden>zoomed to your face</button>
+              <button class="portrait-toggle" id="portraitTouchUpOpen" type="button" aria-expanded="false">touch up</button>
+            </div>
+            <label class="portrait-edge" id="portraitEdgeField" hidden>cutout edge <span id="portraitEdgeValue">balanced</span>
+              <input id="portraitEdge" type="range" min="15" max="75" value="45" step="5">
+            </label>
+            <div class="portrait-lasso" id="portraitLasso" hidden>
+              <div class="portrait-lasso__modes" role="radiogroup" aria-label="Touch-up tool">
+                <button type="button" role="radio" data-lasso-mode="erase" aria-checked="true">erase</button>
+                <button type="button" role="radio" data-lasso-mode="restore" aria-checked="false">bring back</button>
+                <button type="button" role="radio" data-lasso-mode="keep" aria-checked="false">keep only</button>
+              </div>
+              <p id="portraitLassoHint">Draw a loop around anything you want to erase. Each loop applies when you lift your finger.</p>
+              <canvas id="portraitLassoCanvas" aria-label="Draw around part of your photo to touch up the cutout"></canvas>
+              <div class="portrait-lasso__actions">
+                <button type="button" id="portraitLassoUndo" disabled>undo</button>
+                <button type="button" id="portraitLassoClear" disabled>start over</button>
+                <button type="button" id="portraitLassoDone">done</button>
+              </div>
+            </div>
+          </div>
+          <div class="portrait-position">
+            <!-- Faces are the same size for everyone (fitted by portrait-centre.js): size is fixed at 100, kept so saved values clamp to it. -->
+            <button class="setup-text-action" id="portraitPositionReset" type="button" hidden>reset size</button>
+            <label hidden>face size <output id="portraitSizeValue">100%</output><input id="portraitSize" type="range" min="100" max="100" value="100"></label>
+            <!-- Faces always sit in the centre of the orbit: position is fixed at 0 (kept so saved values clamp to it). -->
+            <label hidden>horizontal position<input id="portraitX" type="range" min="0" max="0" value="0"></label>
+            <label hidden>vertical position<input id="portraitY" type="range" min="0" max="0" value="0"></label>
+            <p class="portrait-guide-hint" data-business-text="Your logo sits whole in the center of your orbit, sized to fit inside your rings.">The outline shows where your face sits. The dashed lines show where your rings will pass.</p>
+          </div>
+          <div class="sky-title-builder">
+            <strong>Title for your sky</strong>
+            <p>Write your name, a phrase, or anything that feels like yours. It will appear in two lines across your sky.</p>
+            <div class="sky-title-fields">
+              <label>first line<input id="skyTitleFirst" type="text" maxlength="32" placeholder="Orbit" data-business-placeholder="Your business name" autocomplete="off"></label>
+              <label>second line<input id="skyTitleSecond" type="text" maxlength="32" placeholder="optional" autocomplete="off"></label>
+            </div>
+            <label class="sky-bio-field">short bio<input id="skyBio" type="text" maxlength="80" placeholder="artist · creative producer · founder" data-business-placeholder="ceramics studio · made in Brooklyn" autocomplete="off"><small>One line, up to 80 characters. It sits under your title, in white.</small></label>
+            <label class="sky-title-color">second-line color
+              <span class="sky-title-color__control"><input id="skyTitleSecondColor" type="color" value="#ffffff" aria-label="Choose second-line title color"><output id="skyTitleSecondColorValue" for="skyTitleSecondColor">#FFFFFF</output></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="setup-panel" data-setup-panel="1" data-source-stage="pick" hidden>
+          <p class="setup-eyebrow">build your orbit</p>
+          <h1>What orbits you?</h1>
+          <p class="setup-intro">Pull in what you love. Each place becomes a ring around you.</p>
+          <ol class="source-stages" aria-label="Steps in what’s in my orbit">
+              <li><button type="button" data-source-stage-go="pick" aria-current="step">pick sources</button></li>
+              <li><button type="button" data-source-stage-go="link">point us to it</button></li>
+              <li><button type="button" data-source-stage-go="choose">choose what falls in</button></li>
+              <li><button type="button" data-source-stage-go="arrange">define your orbit</button></li>
+            </ol>
+            <details class="source-accordion" id="sourceAccordion" open>
+            <summary><strong>your sources</strong><span id="sourceSummary">choose what to share</span></summary>
+          <section class="source-shelf" id="sourceShelf" aria-labelledby="sourceShelfLabel" hidden>
+            <div class="source-shelf__head"><h2 class="source-shelf__label" id="sourceShelfLabel">coming in<span class="source-shelf__wide"> to your orbit</span></h2><p class="source-shelf__total" id="sourceShelfTotal" aria-live="polite"></p></div>
+            <ul class="source-shelf__rows" id="sourceShelfRows"></ul>
+          </section>
+          <button class="source-list-action" id="refreshSources" type="button">↻ Refresh sources</button><p class="setup-status" id="refreshSourcesStatus" role="status"></p>
+          <p class="source-shelf__label source-shelf__more" id="sourceShelfMore">add more</p>
+          <div class="source-list" id="sourceList">
+            <button class="source-option" type="button" data-source="shopify" aria-expanded="false" aria-controls="sourceSharing" hidden><span><strong>Shopify</strong><small>your store’s products</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="cosmos" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Cosmos</strong><small>public profile or collection</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="arena" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Are.na</strong><small>public channels</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="behance" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Behance</strong><small>public projects</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="pinterest" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Pinterest</strong><small>public boards</small></span><em>choose</em></button>
+            <button class="source-option" id="sourceOptionSpotify" type="button" data-source="spotify" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Spotify</strong><small>playlists, artists and albums</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="applemusic" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Apple Music</strong><small>public playlist covers</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="youtube" aria-expanded="false" aria-controls="sourceSharing"><span><strong>YouTube</strong><small>public playlist, channel or video</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="substack" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Substack</strong><small>newsletters + posts you liked</small></span><em>choose</em></button>
+            <button class="source-option" type="button" data-source="instagram" aria-expanded="false" aria-controls="sourceSharing"><span><strong>Instagram</strong><small>beta testers only for now</small></span><em>choose</em></button>
+            <button class="source-option" id="photosSourceButton" type="button" aria-expanded="false" aria-controls="photoSharing"><span><strong>my photos</strong><small>photos or videos on this device</small></span><em id="albumLabel">choose</em></button>
+          </div>
+          <p class="setup-status" id="sourceAuthStatus" aria-live="polite">Paste a public link. We never sign in to your accounts or see anything private.</p>
+          <button class="setup-text-action source-launch-empty" id="launchEmptySky" type="button">skip for now, launch with an empty sky</button>
+          <div class="source-sharing" id="sourceSharing"></div>
+          <div class="source-sharing-card photo-sharing" id="photoSharing" hidden>
+            <h2>Add photos + videos</h2>
+            <p class="source-input-hint">Choose photos, videos (up to 500 MB each) or a folder. What you add is saved with your orbit and shared, as this ring, with people who orbit you. Choose again to refresh after adding files to a folder.</p>
+            <div class="photo-sharing-actions">
+              <button class="source-link-approve" id="choosePhotoFiles" type="button">choose files</button>
+              <button class="source-link-approve source-link-approve--secondary" id="choosePhotoFolder" type="button">choose a folder</button>
+            </div>
+            <input class="setup-file-input" id="setupAlbumInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple>
+            <input class="setup-file-input" id="setupFolderInput" type="file" accept="image/*,video/mp4,video/quicktime,video/webm" webkitdirectory directory multiple>
+            <p class="source-sharing-note" id="photoSelectionStatus" aria-live="polite">No photos selected yet.</p>
+            <div class="photo-captions" id="photoCaptionsBox" hidden>
+              <h3>caption your photos</h3>
+              <p class="source-sharing-note">what it is, who made it, where it came from. friends see the caption when they open the photo. leave one blank to keep its file name. × removes a photo.</p>
+              <ol class="photo-captions__list" id="photoCaptions"></ol>
+              <p class="source-sharing-note photo-ether__status" id="photoEtherStatus" aria-live="polite" hidden></p>
+            </div>
+            <button class="source-list-action" id="clearPhotos" type="button" hidden>remove all photos</button>
+          </div>
+            <div class="source-finish-actions">
+              <p class="source-finish-note" id="sourceFinishNote">no rush. your sources keep loading while you add more.</p>
+              <button class="source-link-approve" id="finishSources" type="button">continue →</button>
+              <button class="setup-text-action source-add-platform source-add-another" type="button" data-source-stage-go="pick">+ add another source</button>
+            </div>
+          </details>
+          <section class="source-rings" aria-labelledby="sourceRingsTitle">
+            <h2 id="sourceRingsTitle" tabindex="-1">Define your orbit.</h2>
+            <p>Pulled in from what you’ve linked. Ring 1 sits closest to you. Tap a ring to name it, choose what fills it and who sees it.</p>
+            <div class="setup-orbit-key" id="setupOrbitKey" hidden>
+              <span class="orbit-key-trigger">in my orbit</span>
+              <div class="orbit-key-chart" id="setupOrbitChart" aria-label="Preview your orbit rings"></div>
+            </div>
+            <div class="ring-builder" id="ringBuilder"></div>
+            
+            <div class="ring-drag-hint">drag a ring up or down to change its order.</div>
+            <p class="sr-only" id="ringOrderStatus" role="status" aria-live="polite"></p>
+            <p class="ring-builder-empty" id="ringBuilderEmpty">Nothing in orbit yet. Just you and open space.</p>
+            <button class="add-ring" id="addRing" type="button">+ add a ring</button>
+              <button class="setup-text-action source-add-platform" type="button" data-source-stage-go="pick">+ add another platform</button>
+            <p class="ring-validation" id="ringValidation" role="alert" hidden></p>
+            <div class="source-ether-offer" id="ringEtherOffer" hidden>
+              <p>Nothing loading? Fill your orbit from the Ether instead: art, maps and photographs from the Met, the V&amp;A, NASA and more. Tap any image you love to add it. Finish setup and you’ll land there.</p>
+              <button class="source-link-approve source-link-approve--secondary" type="button" data-ether-start>fill it from the Ether →</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="setup-panel" data-setup-panel="2" hidden>
+          <p class="setup-eyebrow">your sky</p>
+          <h1>Light up your night sky.</h1>
+          <p class="setup-intro" data-business-text="If you like, add your business’s birthday: when and where it began. It’s optional, so skip it if you’d rather. Then choose which stars reveal pieces of it, and which hold a message for someone curious enough to find it.">Add any birth details you know. Then choose which stars reveal pieces of you, and which hold a message for someone curious enough to find it.</p>
+          <label class="light-space-toggle"><input id="lightUpSpace" type="checkbox" checked> <span>light up my space with this sky</span></label>
+          <fieldset class="sky-behind" id="skyBehind">
+            <legend>Also show my sky behind</legend>
+            <label><input id="skyBehindFriends" type="checkbox" checked> <span>friends</span></label>
+            <label><input id="skyBehindWander" type="checkbox" checked> <span>wander</span></label>
+            <label class="sky-behind__shows"><span>as</span> <select id="skyBehindShows" aria-label="What shows behind Friends and Wander"><option value="planets">just my planets</option><option value="all">my whole sky</option></select></label>
+          </fieldset>
+          <div class="birth-fields">
+            <label><span><span data-business-text="Founding date">birth date</span> <small>optional</small></span><input id="birthDate" type="date"></label>
+            <label><span><span data-business-text="Founding time">birth time</span> <small>if known</small></span><input id="birthTime" type="time"></label>
+            <label class="birth-place"><span><span data-business-text="Where it was founded">birth place</span> <small>optional</small></span><input id="birthPlace" type="text" placeholder="city, state or country"></label>
+          </div>
+          <div class="constellation-picker" id="constellationPicker" aria-live="polite">
+            <div class="constellation-picker__heading">
+              <span data-business-text="Placements from your founding chart">Placements from your birth chart</span>
+              <small id="skyCalculationNote">Date reveals the planets. Time and place unlock Rising, Midheaven, and houses.</small>
+            </div>
+            <section class="featured-placement-section" aria-labelledby="featuredPlacementTitle">
+              <div class="placement-section-heading">
+                <strong id="featuredPlacementTitle">Featured in your sky</strong>
+                <small id="featuredPlacementCount">0 featured</small>
+              </div>
+              <div class="bulk-placement-controls" id="bulkPlacementControls" hidden></div>
+              <div id="featuredPlacements"></div>
+            </section>
+            <details class="placement-accordion" id="placementAccordion">
+              <summary><span>all other placements</span><small id="otherPlacementCount">0 placements</small></summary>
+              <div id="otherPlacementGroups"></div>
+            </details>
+          </div>
+          <p class="setup-status">Calculated with <a href="https://www.astro.com/swisseph/swephinfo_e.htm" target="_blank" rel="noreferrer">Swiss Ephemeris</a>. A complete date, time, and place unlocks exact houses and angles; date-only charts are shown at noon UTC.</p>
+          <div class="hidden-star-builder">
+            <label class="hidden-star-toggle"><input id="hiddenStarEnabled" type="checkbox"> <span><strong>hide messages in your stars</strong><small>Each message can live in a different star. Choose as many as you want.</small></span></label>
+            <details class="sign-themes"><summary>explore sign themes for inspiration</summary><div id="signThemesList"></div></details>
+            <div class="hidden-star-placement" id="hiddenStarPlacement" hidden>
+              <span>Choose a message, then pick its placement in the live sky</span>
+              <strong id="hiddenStarSelectionStatus" role="status">No stars chosen yet</strong>
+            </div>
+            <div class="hidden-message-list" id="hiddenMessageList" hidden></div>
+            <button class="add-hidden-message" id="addHiddenMessage" type="button" hidden>+ add another message</button>
+          </div>
+          <section class="friend-sky-settings" aria-labelledby="friendSkyTitle">
+            <h2 id="friendSkyTitle">Shared constellations</h2>
+            <label><input id="shareSkyWithFriends" type="checkbox" disabled> <span>show my zodiac signs to people who orbit me<small class="friend-sky-where">They appear on your page when friends visit it, and in their Wander, never in someone else’s own sky. Friends see which sign each planet sits in (like Moon in Scorpio), never your birth date, time, or place.</small><small id="sharedSkyHelp">Sign in to share your zodiac signs. Birth details and hidden messages stay private.</small></span></label>
+            <!-- Friends' signs no longer merge into your own sky; they show on their page and in Wander. -->
+            <label hidden><input id="combineSkyWithFriends" type="checkbox" disabled> <span>combine my sky with friends</span></label>
+            <div class="friend-sky-picker" id="friendSkyPicker" hidden>
+              <div id="friendSkyChoices" role="group" aria-label="Choose friends for your shared sky"></div>
+              <p id="friendSkyStatus" role="status">Sign in, then choose friends who share their skies.</p>
+              <button id="refreshFriendSkies" type="button">refresh friends’ skies</button>
+            </div>
+          </section>
+          <p class="setup-privacy-note" id="birthPrivacyNote">During testing, birth details stay in this browser. Your place name is sent to Open-Meteo to find its coordinates and historical time zone. No account is created.</p>
+        </section>
+
+        <section class="setup-panel setup-panel--account" data-setup-panel="3" hidden>
+          <p class="setup-eyebrow">one last thing</p>
+          <h1>Save your orbit.</h1>
+          <p class="setup-intro">This is the sign-up screen preview. You can try the fields, then enter your orbit. During testing, nothing is submitted and no account is created.</p>
+          <div class="account-mode" role="group" aria-label="Account action" hidden>
+            <button type="button" data-account-mode="signup" aria-pressed="true">create an account</button>
+            <button type="button" data-account-mode="signin" aria-pressed="false">sign in</button>
+          </div>
+          <div class="account-fields">
+            <label for="accountUsername" id="accountUsernameField"><span>username</span><input id="accountUsername" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" inputmode="text" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="yourname" required><small>3–20 letters, numbers, or underscores.</small></label>
+            <label for="accountEmail"><span>email</span><input id="accountEmail" type="email" autocomplete="off" placeholder="you@example.com"><small>Preview only. This email is not submitted or saved.</small></label>
+            <label for="accountPassword"><span>password</span><input id="accountPassword" type="password" minlength="8" autocomplete="off" placeholder="at least 8 characters"><small>Preview only. Use a made-up password; it is not submitted or saved.</small></label>
+
+            <p class="account-legal">by making an account you agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy</a>, and confirm you’re 16 or over.</p>
+          </div>
+          <p class="setup-sky-later">Your sky and stars wait in settings whenever you want them.</p>
+          <p class="account-demo-notice" id="accountDemoNotice">Testing preview · Use made-up details if you try these fields. No account is created and no confirmation email is sent.</p>
+          <p class="setup-status" id="accountStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Settings only: login details, who this orbit is for, and sign out. -->
+        <section class="setup-panel account-settings" id="accountSettingsPanel" aria-labelledby="accountSettingsTitle" hidden>
+          <h1 id="accountSettingsTitle">Account</h1>
+          <p class="setup-intro">Your login details, and who this orbit is for.</p>
+          <p class="account-settings__message" id="accountSettingsMessage" role="status" aria-live="polite"></p>
+          <div class="account-settings__type" id="accountTypeSlot"></div>
+          
+          <section class="account-settings__group"><h2>Username</h2><form id="usernameSettingsForm"><fieldset id="usernameSettingsFields" disabled><label for="settingsUsername">your username</label><input id="settingsUsername" autocomplete="username" pattern="[a-zA-Z0-9_]{3,20}" minlength="3" maxlength="20" required><small>how people find you</small><button class="settings-more" type="button" aria-expanded="false" aria-controls="settingsUsernameMore">the rules</button><small class="settings-more__text" id="settingsUsernameMore" hidden>3–20 letters, numbers or underscores.</small><button type="submit">save username</button></fieldset></form></section>
+          <section class="account-settings__group"><h2>Name</h2><form id="nameSettingsForm"><fieldset id="nameSettingsFields" disabled><label for="settingsName">your name</label><input id="settingsName" autocomplete="name" maxlength="60" placeholder="optional"><button class="settings-more" type="button" aria-expanded="false" aria-controls="settingsNameMore">where it shows</button><small class="settings-more__text" id="settingsNameMore" hidden>It shows small under your username in search, and people can find you by it. Leave it empty to be found by username only.</small><button type="submit">save name</button></fieldset></form></section>
+          <section class="account-settings__group"><h2>Email</h2><p id="settingsEmail"></p><p id="settingsEmailStatus"></p><button id="settingsResendEmail" type="button" hidden>resend confirmation</button></section>
+          <section class="account-settings__group"><h2>Password</h2><form id="passwordSettingsForm"><fieldset id="passwordSettingsFields" disabled><label for="settingsCurrentPassword">current password</label><input id="settingsCurrentPassword" type="password" autocomplete="current-password" required><label for="settingsNewPassword">new password</label><input id="settingsNewPassword" type="password" minlength="8" autocomplete="new-password" required><label for="settingsRepeatPassword">confirm new password</label><input id="settingsRepeatPassword" type="password" minlength="8" autocomplete="new-password" required><small>at least 8 characters</small><button type="submit">update password</button></fieldset></form></section>
+          <section class="account-settings__group" id="etherSettingsGroup"><label class="settings-switch" for="settingsInEther"><span class="settings-switch__words">drift into the ether<small>strangers can see your shared images</small></span><input id="settingsInEther" type="checkbox" role="switch" checked disabled></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="settingsInEtherMore">what goes there</button><small class="settings-more__text" id="settingsInEtherMore" hidden>People outside your orbit may see images from the sources you share with everyone, and orbit you. Your private rings, photos, birth details and hidden messages never go there. Turn it off and your images leave the Ether right away.</small><p class="account-settings__ether-status" id="settingsInEtherStatus" role="status" aria-live="polite"></p><label class="settings-switch" for="settingsEtherNudity"><span class="settings-switch__words">nudity in the ether</span><input id="settingsEtherNudity" type="checkbox" role="switch"></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="settingsEtherNudityMore">about nudity</button><small class="settings-more__text" id="settingsEtherNudityMore" hidden>Off unless you turn it on. A few picks show bare bodies; with this off they stay out of the Ether. It’s set for this device.</small></section>
+          <section class="account-settings__group" id="chartSettingsGroup"><label class="settings-switch" for="settingsChartSteers"><span class="settings-switch__words">my chart steers my ether<small>your chart picks what drifts to you</small></span><input id="settingsChartSteers" type="checkbox" role="switch" disabled></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="settingsChartMore">never shown</button><small class="settings-more__text" id="settingsChartMore" hidden>Your natal chart gently shapes which images drift to you. Only used for your own Ether, never shown to anyone. Turn it off any time and it stops right away.</small><p class="account-settings__ether-status" id="settingsChartStatus" role="status" aria-live="polite"></p></section>
+          <section class="account-settings__group" id="calmSettingsGroup"><label class="settings-switch" for="settingsCalm"><span class="settings-switch__words">calm mode<small>everything holds still</small></span><input id="settingsCalm" type="checkbox" role="switch" data-calm-switch></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="settingsCalmNote">what changes</button><small class="settings-more__text" id="settingsCalmNote" hidden>Rings stop spinning, Friends, Wander and the Ether hold still, and the welcome film stops cutting. Photos and videos still play. It’s set for this device, and Orbit reloads to change it.</small></section>
+          <section class="account-settings__group" id="blockedSettingsGroup"><h2>Blocked</h2><ul class="blocked-list" id="blockedList"></ul><p class="blocked-list__empty" id="blockedEmpty">no one</p><button class="settings-more" type="button" aria-expanded="false" aria-controls="blockedMore">what blocking does</button><small class="settings-more__text" id="blockedMore" hidden>Block someone from their card in friends. They can’t find you, orbit you or see your images, and you won’t see theirs. They aren’t told.</small><p class="account-settings__ether-status" id="blockedStatus" role="status" aria-live="polite"></p></section>
+          <section class="account-settings__group" id="exportSettingsGroup"><h2>Take your orbit with you</h2><small>one file with everything</small><button class="settings-more" type="button" aria-expanded="false" aria-controls="exportMore">what’s in it</button><small class="settings-more__text" id="exportMore" hidden>Your sources, rings and images, their links and credit, and any photo breakdowns. Keep it, or hand it to any agent so it knows your taste.</small><button class="account-settings__quiet" id="exportOrbit" type="button">download my orbit</button><p class="account-settings__ether-status" id="exportStatus" role="status" aria-live="polite"></p></section>
+          <!-- Your public page (public-page-settings.js; the guest page is orbit.html). Off until you turn it on. -->
+          <section class="account-settings__group" id="readingSettingsGroup"><h2>Your reading</h2><small>what your orbit says about how you see</small><button class="account-settings__quiet" id="settingsReread" type="button">reread my orbit</button></section>
+          <section class="account-settings__group public-page-settings" id="publicPageSettingsGroup"><label class="settings-switch" for="publicPageOpen"><span class="settings-switch__words">public page<small>a link anyone can open</small></span><input id="publicPageOpen" type="checkbox" role="switch"></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="publicPageMore">what guests see</button><small class="settings-more__text" id="publicPageMore" hidden>Use it as a portfolio or the link in your bio. Guests see only what you share with everyone: rings set to anyone, “anyone” mood orbits, your face, name, one line and the links below. Never your sky, birth details, stars, comets, signals or who you orbit. They can change the shape just for themselves.</small><div class="public-page-settings__on" id="publicPageOn" hidden><div class="agent-connector"><input id="publicPageUrl" readonly spellcheck="false" aria-label="your public page link"><button class="account-settings__quiet" id="publicPageCopy" type="button">copy</button></div><a class="agent-open" id="publicPagePreview" href="#">see it as a guest ↗</a><a class="agent-open public-page-settings__picture" id="publicPagePicture" href="#">save a picture or video of it ↗</a></div><div class="public-page-settings__rest"><label for="publicPageShape">guests see this shape first</label><select id="publicPageShape"><option value="theirs">the shape your orbit is in now</option><option value="board">by ring</option><option value="colour">by color</option><option value="time-spiral">by time · spiral</option><option value="time-horn">by time · horn</option><option value="time-coil">by time · coil</option><option value="time-arc">by time · arc</option></select><label for="publicPageLink1">your links</label><input id="publicPageLink1" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="your portfolio, shop or instagram" aria-label="first link"><input id="publicPageLink2" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="another link" aria-label="second link"><input id="publicPageLink3" type="url" inputmode="url" autocomplete="url" maxlength="300" placeholder="another link" aria-label="third link"><label class="settings-switch" for="publicPageNotes"><span class="settings-switch__words">guests can send me a note</span><input id="publicPageNotes" type="checkbox" role="switch" checked></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="publicPageNotesMore">about guest notes</button><small class="settings-more__text" id="publicPageNotesMore" hidden>Orbit keeps their note for you; your email stays hidden. Reply from your own email app, or block an email.</small><div class="public-visits" id="publicVisits"><h3 class="agent-sub">who drifted through</h3><div class="public-visits__range" role="group" aria-label="How far back"><button type="button" data-days="7" aria-pressed="true">this week</button><button type="button" data-days="30" aria-pressed="false">this month</button><button type="button" data-days="all" aria-pressed="false">all time</button></div><p class="public-visits__total" id="publicVisitsTotal"></p><div class="public-visits__bars" id="publicVisitsBars" aria-hidden="true"></div><p class="public-visits__label" id="publicVisitsPhotosLabel" hidden>what pulled them in</p><ul class="public-visits__photos" id="publicVisitsPhotos"></ul><p class="public-visits__label" id="publicVisitsShapesLabel" hidden>how they looked</p><ul class="public-visits__shapes" id="publicVisitsShapes"></ul><button class="settings-more" type="button" aria-expanded="false" aria-controls="publicVisitsMore">how it’s counted</button><small class="settings-more__text" id="publicVisitsMore" hidden>Counted without cookies. Orbit never knows who they are; each guest counts once a day, and your own previews don’t count.</small></div><h3 class="agent-sub">notes from guests</h3><ul class="guest-notes" id="publicPageNoteList"></ul><p class="blocked-list__empty" id="publicPageNoteEmpty">no notes yet.</p><label class="settings-switch" for="publicPageSearch"><span class="settings-switch__words">search engines can find it</span><input id="publicPageSearch" type="checkbox" role="switch"></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="publicPageSearchMore">about search engines</button><small class="settings-more__text" id="publicPageSearchMore" hidden>Off, search engines are asked to leave it out. Anyone with the link can still open it.</small></div><p class="account-settings__ether-status" id="publicPageStatus" role="status" aria-live="polite"></p></section>
+          <section class="account-settings__group my-recordings" id="recordingsSettingsGroup"><h2>Your recordings</h2><small>what you sent with talk it through</small><ul class="blocked-list my-recordings__list" id="myRecordingsList"></ul><p class="blocked-list__empty" id="myRecordingsEmpty">none yet. send one from feedback › talk it through.</p><button class="settings-more" type="button" aria-expanded="false" aria-controls="myRecordingsMore">who hears them</button><small class="settings-more__text" id="myRecordingsMore" hidden>Only Nicole and Tati can watch or hear them. Delete one and it’s gone for good, for them too.</small><p class="account-settings__ether-status" id="myRecordingsStatus" role="status" aria-live="polite"></p></section>
+          <section class="account-settings__group" id="agentSettingsGroup"><h2>Your agents</h2><small>let claude or chatgpt know your taste</small><button class="settings-more" type="button" aria-expanded="false" aria-controls="agentWhatMore">what it sees</button><small class="settings-more__text" id="agentWhatMore" hidden>It reads your orbit, and can look at public orbits and the Ether. It never sees your birth details, sky or hidden messages.</small><button class="settings-more" type="button" aria-expanded="false" aria-controls="agentStepsMore">how to connect</button><div class="settings-more__text" id="agentStepsMore" hidden><ol class="agent-steps"><li><span class="agent-steps__n" aria-hidden="true">1</span><div><strong>copy your orbit link</strong><div class="agent-connector"><input id="agentConnectorUrl" readonly spellcheck="false" aria-label="orbit connector link"><button class="account-settings__quiet" id="agentCopyUrl" type="button">copy</button></div></div></li><li><span class="agent-steps__n" aria-hidden="true">2</span><div><strong>add it to your agent</strong><small>Claude: Customize › Connectors › Add › Add custom connector. Name it Orbit, paste the link, then Connect. ChatGPT: Plugins › + › Add custom MCP server.</small><a class="agent-open" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">open Claude’s connectors ↗</a><small class="agent-phone-note"><b>On a phone?</b> The Claude and ChatGPT apps may not let you add one yet. Tap the link above so it opens in your phone’s browser, sign in to Claude there and add it once. After that, Orbit works in the Claude app too.</small></div></li><li><span class="agent-steps__n" aria-hidden="true">3</span><div><strong>say yes on orbit’s page</strong><small>Your agent opens it. Sign in, then choose what it can do.</small><div class="agent-peek" aria-hidden="true"><p class="agent-peek__eyebrow">connect your agent</p><p class="agent-peek__heading">let an agent see your orbit?</p><p class="agent-peek__choice is-on"><b>help me curate</b>it makes and fills mood orbits and saves images. you can undo each one.</p><p class="agent-peek__choice"><b>only look</b>it reads your orbit and changes nothing.</p><span class="agent-peek__yes">yes, let it help</span></div></div></li></ol></div><h3 class="agent-sub">connected</h3><ul class="agent-connected" id="agentList"></ul><p class="blocked-list__empty" id="agentEmpty">no agents connected yet.</p><button class="settings-more" type="button" aria-expanded="false" aria-controls="agentCanDoMore">what it can do</button><small class="settings-more__text" id="agentCanDoMore" hidden>Turn on “helps curate” and it can make and change mood orbits (images and songs), put one on the front, arrange by colour and save images, each with an undo in notifications. It can also suggest ring words, boards, sources, a title, photo names and people to follow, for you to add.</small><label class="settings-switch" for="agentsCanLook"><span class="settings-switch__words">other agents can look</span><input id="agentsCanLook" type="checkbox" role="switch" checked></label><button class="settings-more" type="button" aria-expanded="false" aria-controls="agentsLookMore">what they see</button><small class="settings-more__text" id="agentsLookMore" hidden>Other people’s agents see only what your public preview shows: rings shared with everyone, “anyone” mood orbits, your title and bio. Turn it off and they can’t find you.</small><p class="account-settings__ether-status" id="agentStatus" role="status" aria-live="polite"></p></section>
+          <section class="account-settings__group account-settings__legal" id="legalSettingsGroup"><h2>Privacy and terms</h2><p><a href="privacy.html">how orbit uses your data</a></p><p><a href="terms.html">terms of use</a></p></section>
+          <section class="account-settings__group" id="accountSignOutGroup"><h2>Sign out</h2><button class="account-settings__sign-out" id="accountSignOut" type="button">sign out</button></section>
+          <section class="account-settings__group account-settings__delete" id="deleteAccountGroup" hidden><h2>Delete account</h2><small>can’t be undone</small><button class="settings-more" type="button" aria-expanded="false" aria-controls="deleteMore">what it removes</button><small class="settings-more__text" id="deleteMore" hidden>Your orbit, your photos and portrait, who you follow and who follows you, your saved images and your feedback.</small><button class="account-settings__delete-open" id="deleteAccountOpen" type="button" aria-expanded="false" aria-controls="deleteAccountForm">delete my account…</button><form id="deleteAccountForm" hidden><fieldset id="deleteAccountFields"><label for="deleteAccountUsername">type your username to confirm</label><input id="deleteAccountUsername" autocomplete="off" autocapitalize="none" spellcheck="false" required><label for="deleteAccountPassword">your password</label><input id="deleteAccountPassword" type="password" autocomplete="current-password" required><div class="account-settings__delete-actions"><button class="account-settings__delete-confirm" id="deleteAccountConfirm" type="submit">delete my account forever</button><button class="account-settings__delete-cancel" id="deleteAccountCancel" type="button">cancel</button></div></fieldset></form><p class="account-settings__delete-status" id="deleteAccountStatus" role="status" aria-live="polite"></p></section>
+        </section>
+
+        <!-- Settings only, admins only: the beta testers list (beta-testers.js). The database refuses it to everyone else. -->
+        <button class="setup-step admin-fold" id="adminSettingsTab" type="button" aria-controls="adminSettingsPanel" aria-expanded="false" hidden><span></span><small><span class="op-step-edit">admin</span></small><em class="fold-summary">beta testers · only you see this</em></button>
+        <section class="setup-panel admin-settings" id="adminSettingsPanel" aria-label="Beta testers" hidden>
+          <div class="admin-top"><h2>Beta testers</h2><button class="admin-button admin-button--quiet" id="adminDownload" type="button">download for Excel</button></div>
+          <p class="admin-muted" id="adminViewOnly" hidden>You can look at everything here. Emails, approving people, clearing feedback and notes stay with Nicole.</p>
+          <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+          <!-- Three views: people, feedback (with reports and the test walk), and what people use. -->
+          <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="Admin">
+            <button class="admin-tab" id="adminTabPeople" type="button" role="tab" aria-selected="true" aria-controls="adminViewPeople" data-admin-view="people">people</button>
+            <button class="admin-tab" id="adminTabFeedback" type="button" role="tab" aria-selected="false" aria-controls="adminViewFeedback" data-admin-view="feedback">feedback</button>
+            <button class="admin-tab" id="adminTabUsage" type="button" role="tab" aria-selected="false" aria-controls="adminViewUsage" data-admin-view="usage">what’s used</button>
+            <!-- Nicole only (readings-admin.js shows it); everyone's Reading Your Orbit, answers and how far they got. -->
+            <button class="admin-tab" id="adminTabReadings" type="button" role="tab" aria-selected="false" aria-controls="adminViewReadings" data-admin-view="readings" hidden>readings</button>
+          </div>
+          <div class="admin-view" id="adminViewPeople" role="tabpanel" aria-labelledby="adminTabPeople">
+            <div class="admin-counts" id="adminCounts"></div>
+            <p class="admin-define" id="adminDefine"></p>
+            <p class="admin-nudge" id="adminNudge" hidden></p>
+            <div class="admin-toolbar">
+              <div class="admin-filters" id="adminFilters" role="group" aria-label="Show"></div>
+              <label class="admin-sort"><span>sort by</span><select id="adminSort"><option value="active">last active</option><option value="newest">newest first</option><option value="name">name</option></select></label>
+            </div>
+            <ul class="admin-list" id="adminTesterList"></ul>
+          </div>
+          <div class="admin-view" id="adminViewFeedback" role="tabpanel" aria-labelledby="adminTabFeedback" hidden>
+            <div class="admin-feedback-top" id="adminFeedbackTop"></div>
+            <div class="admin-recordings" id="adminRecordings" hidden></div>
+            <div class="admin-inbox" id="adminInbox"></div>
+            <div class="admin-reports" id="adminReports" hidden></div>
+            <div class="admin-tests" id="adminTests" hidden></div>
+          </div>
+          <div class="admin-view" id="adminViewUsage" role="tabpanel" aria-labelledby="adminTabUsage" hidden>
+            <div class="admin-usage" id="adminUsage"></div>
+          </div>
+          <div class="admin-view" id="adminViewReadings" role="tabpanel" aria-labelledby="adminTabReadings" hidden>
+            <div class="admin-readings" id="adminReadings"></div>
+          </div>
+        </section>
+
+        <div class="settings-save-actions"><span class="settings-unsaved" id="settingsUnsaved" role="status" aria-live="polite"></span><button class="settings-exit" id="settingsExit" type="button">exit without saving</button><button class="setup-skip" id="setupSkip" type="button" hidden>save changes</button></div>
+        <div class="setup-actions">
+          <button class="setup-back" id="setupBack" type="button" disabled>back</button>
+          <button class="setup-next" id="setupNext" type="button">continue</button>
+        </div>
+      </main>
+
+      <aside class="setup-preview" aria-label="Live preview of your planet">
+        <div class="setup-preview-stars" aria-hidden="true"></div>
+        <div class="setup-preview-meta"><span>live preview</span><span id="previewState">portrait ready</span></div>
+        <div class="setup-sky-title" id="setupSkyTitle" aria-hidden="true"><span>Orbit</span><span></span><span class="setup-sky-bio"></span></div>
+        <!-- During setup the sky title is typed right here, where it will appear; these mirror the title fields in step one. -->
+        <div class="preview-title-editor" id="previewTitleEditor">
+          <input id="previewTitleFirst" type="text" maxlength="32" placeholder="your name" data-business-placeholder="Your business name" aria-label="First line of your sky title" autocomplete="off">
+          <div class="preview-title-editor__second">
+            <input id="previewTitleSecond" type="text" maxlength="32" placeholder="second line" aria-label="Second line of your sky title (optional)" autocomplete="off">
+            <input id="previewTitleColor" type="color" value="#ffffff" aria-label="Second line color" title="second line color">
+          </div>
+          <input id="previewBio" type="text" maxlength="80" placeholder="add a one-line bio" data-business-placeholder="add a one-line bio, like ceramics studio · made in Brooklyn" aria-label="One-line bio" autocomplete="off">
+        </div>
+        <div class="setup-constellation" id="setupConstellation" aria-label="Interactive preview of your birth sky">
+          <svg viewBox="0 0 120 90">
+            <g class="constellation-lines"><line x1="15" y1="65" x2="42" y2="32"/><line x1="42" y1="32" x2="66" y2="50"/><line x1="66" y1="50" x2="96" y2="18"/><line x1="66" y1="50" x2="103" y2="72"/></g>
+            <g class="constellation-points"><circle cx="15" cy="65" r="2"/><circle cx="42" cy="32" r="2.4"/><circle cx="66" cy="50" r="2.2"/><circle cx="96" cy="18" r="2"/><circle cx="103" cy="72" r="1.8"/></g>
+          </svg>
+        </div>
+        <div class="hidden-star-choices" id="hiddenStarChoices" role="group" aria-label="Choose stars for your hidden messages" hidden></div>
+        <div class="setup-hidden-thought" id="setupHiddenThought" role="status" hidden></div>
+        <div class="setup-planet" id="setupPlanet" aria-hidden="true">
+          <div class="setup-preview-rings" id="setupPreviewRings"></div>
+          <div class="setup-face-guide" aria-hidden="true"><span></span><span></span><span></span><i></i><em>face zone · rings pass in front</em></div>
+          <img id="setupPortraitPreview" src="assets/saturn-face-transparent.webp" alt="">
+        </div>
+        <div class="editor-hotspots" id="editorHotspots" aria-label="Edit parts of your orbit" hidden>
+          <button class="editor-hotspot editor-hotspot--portrait" type="button" data-editor-target="0" data-business-text="logo + title">portrait + title</button>
+          <button class="editor-hotspot editor-hotspot--sources" type="button" data-editor-target="1">connections</button>
+          <button class="editor-hotspot editor-hotspot--stars" type="button" data-editor-target="2">stars</button>
+          <button class="editor-hotspot editor-hotspot--rings" type="button" data-editor-target="1">rings</button>
+        </div>
+        <p class="setup-preview-note" id="setupPreviewNote">Your portrait becomes the center of the planet.</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 1: HERO — SATURN + INSPIRATION RING -->
+  <!-- ============================================ -->
+  <section id="hero" class="hero">
+    <aside class="verification-reminder" id="verificationReminder" hidden aria-label="Email verification">
+      <strong>Your orbit is yours. Make it official.</strong>
+      <p id="verificationStatus" role="status" aria-live="polite"></p>
+      <div><button id="completeVerification" type="button">i’ve verified my email</button><button id="resendVerification" type="button">send another link</button></div>
+    </aside>
+    <!-- A row on wider screens; on phones the bright star opens the same items as a list. -->
+    <nav class="orbit-page-nav" id="orbitPageNav" aria-label="Your orbit pages">
+      <button class="orbit-menu-toggle" id="orbitMenuToggle" type="button" aria-expanded="false" aria-controls="orbitMenuItems" aria-label="Menu"><svg class="orbit-menu-toggle__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 6.6 17.4 11.1 24 12C17.4 12.9 12.9 17.4 12 24C11.1 17.4 6.6 12.9 0 12C6.6 11.1 11.1 6.6 12 0Z"/></svg><span class="orbit-notifications__badge orbit-menu-toggle__badge" id="orbitMenuBadge" hidden></span></button>
+      <button class="orbit-cultivate-toggle" id="orbitCultivateToggle" type="button" aria-expanded="false" aria-label="Curate your orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="orbit-page-nav__items" id="orbitMenuItems">
+        <button id="openOrbitNotifications" type="button" aria-expanded="false" aria-controls="orbitNotifications" hidden>notifications<span class="orbit-notifications__badge" id="orbitNotificationsBadge" hidden></span></button>
+        <button id="openOrbitComets" type="button" aria-expanded="false" hidden>signals</button>
+        <!-- Everything you starred, only you see it (orbit-stars.js). On phones it's a row in the star menu. -->
+        <button id="openOrbitStars" type="button" hidden>stars</button>
+        <button id="openOrbitCultivate" type="button" aria-expanded="false">curate</button>
+        <button id="openOrbitSettings" type="button" aria-expanded="false">settings</button>
+        <!-- Reached from the settings menu (orbit-menu.js); kept here so their own scripts still find them. -->
+        <button class="is-tucked" id="openOrbitGuide" type="button" tabindex="-1">guide</button>
+        <button class="is-tucked" id="openOrbitResources" type="button" tabindex="-1">resources</button>
+        <button class="is-tucked" id="openOrbitFeedback" type="button" tabindex="-1" aria-expanded="false" aria-controls="orbitFeedback" hidden>feedback</button>
+        <button class="is-tucked" id="signOutOrbit" type="button" tabindex="-1" hidden>sign out</button>
+      </div>
+    </nav>
+    <section class="orbit-notifications orbit-feedback" id="orbitFeedback" aria-labelledby="orbitFeedbackTitle" hidden>
+      <div class="orbit-notifications__top"><strong id="orbitFeedbackTitle">Feedback</strong><button id="orbitFeedbackClose" type="button" aria-label="Close feedback">×</button></div>
+      <p class="orbit-feedback__intro" id="orbitFeedbackIntro">Orbit is in beta, so some things will break. Tell Nicole what went wrong, what confused you, or what you’d love to see.</p>
+      <!-- So testers don't spend notes on what's already planned or known. -->
+      <details class="orbit-feedback__known" id="orbitFeedbackKnown">
+        <summary>already on our list</summary>
+        <ul>
+          <li>switching between personal and business orbits</li>
+          <li>editing your saved portrait</li>
+          <li>saving a picture of your orbit to share</li>
+          <li>hand control on friends’ orbits</li>
+          <li>signing in with apple music</li>
+        </ul>
+        <p class="orbit-feedback__known-heading">known issues</p>
+        <ul>
+          <li>some pinterest and instagram links won’t load</li>
+          <li>cosmos profiles only show your first 20 collections</li>
+        </ul>
+      </details>
+      <!-- Two ways in: type a note, or talk orbit through (js/orbit-recorder.js). -->
+      <div class="orbit-feedback__ways" id="orbitFeedbackWays" role="tablist" aria-label="How to send feedback">
+        <button type="button" role="tab" id="orbitFeedbackWayWrite" aria-selected="true" aria-controls="orbitFeedbackForm">write it</button>
+        <button type="button" role="tab" id="orbitFeedbackWayTalk" aria-selected="false" aria-controls="orbitFeedbackTalk" tabindex="-1">talk it through</button>
+      </div>
+      <div class="orbit-feedback__talk" id="orbitFeedbackTalk" role="tabpanel" aria-labelledby="orbitFeedbackWayTalk" hidden>
+        <p class="orbit-feedback__say">want to talk us through it? ✦</p>
+        <p class="orbit-feedback__talk-text" id="orbitTalkText">record your screen and voice while you try orbit. say out loud:</p>
+        <ul class="orbit-feedback__talk-list"><li>what’s confusing</li><li>what feels off</li><li>what you wish was here</li></ul>
+        <small class="orbit-feedback__hint" id="orbitTalkHint">only nicole and tati hear it. your screen glows while it’s recording. stop anytime.</small>
+        <p class="orbit-feedback__status" id="orbitTalkStatus" role="status" aria-live="polite"></p>
+        <div class="orbit-feedback__talk-actions">
+          <label class="orbit-feedback__alt" id="orbitTalkUploadLabel" for="orbitTalkUpload">add a screen recording instead</label>
+          <input class="orbit-feedback__file" id="orbitTalkUpload" type="file" accept="video/mp4,video/quicktime,video/webm">
+          <button class="orbit-feedback__send" id="orbitTalkStart" type="button">start recording</button>
+        </div>
+      </div>
+      <form id="orbitFeedbackForm" role="tabpanel" aria-labelledby="orbitFeedbackWayWrite">
+        <label class="orbit-feedback__label" for="orbitFeedbackMessage">your note</label>
+        <textarea id="orbitFeedbackMessage" rows="5" maxlength="2000" required placeholder="what happened?"></textarea>
+        <small class="orbit-feedback__hint">Your note includes which part of Orbit you’re on and your screen size, to help find the bug. Don’t feel like typing? Tap talk it through.</small>
+        <p class="orbit-feedback__status" id="orbitFeedbackStatus" role="status" aria-live="polite"></p>
+        <button class="orbit-feedback__send" id="orbitFeedbackSend" type="submit">send</button>
+      </form>
+    </section>
+    <section class="orbit-notifications" id="orbitNotifications" aria-label="Notifications" hidden>
+      <div class="orbit-notifications__top"><strong>Notifications</strong><button id="orbitNotificationsClose" type="button" aria-label="Close notifications">×</button></div>
+      <!-- Admins only: a heads-up that new invite requests or feedback wait in Settings > Admin. -->
+      <section class="orbit-setup-tips" id="orbitAdminAlert" aria-label="Beta testers" hidden>
+        <p class="orbit-setup-tips__heading">Beta testers</p>
+        <ul class="orbit-notifications__list" id="orbitAdminAlertList"></ul>
+      </section>
+      <section class="orbit-setup-tips" id="orbitAgentChanges" aria-label="From your agents" hidden>
+        <p class="orbit-setup-tips__heading">From your agents</p>
+        <ul class="orbit-notifications__list" id="orbitAgentChangesList"></ul>
+      </section>
+      <section class="orbit-setup-tips" id="orbitSetupTips" aria-label="Finish your orbit" hidden>
+        <p class="orbit-setup-tips__heading">Finish your orbit</p>
+        <ul class="orbit-notifications__list" id="orbitSetupTipsList"></ul>
+      </section>
+      <section class="orbit-setup-tips" id="orbitFeatureAsks" aria-label="What do you think?" hidden>
+        <p class="orbit-setup-tips__heading">What do you think?</p>
+        <ul class="orbit-notifications__list" id="orbitFeatureAsksList"></ul>
+      </section>
+      <ul class="orbit-notifications__list" id="orbitNotificationsList"></ul>
+      <p class="orbit-notifications__status" id="orbitNotificationsStatus" role="status"></p>
+    </section>
+    <div class="stars" id="stars"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="constellations">
+      <!-- Cancer (accurate: inverted Y shape) -->
+      <svg class="constellation c-cancer" viewBox="0 0 100 80">
+        <circle cx="20" cy="25" r="1.3"/><circle cx="35" cy="35" r="1.5"/>
+        <circle cx="55" cy="40" r="1.8"/><circle cx="75" cy="35" r="1.5"/>
+        <circle cx="45" cy="60" r="1.3"/>
+        <line x1="20" y1="25" x2="35" y2="35"/><line x1="35" y1="35" x2="55" y2="40"/>
+        <line x1="55" y1="40" x2="75" y2="35"/><line x1="55" y1="40" x2="45" y2="60"/>
+      </svg>
+      <!-- Capricorn (accurate: triangular tail shape) -->
+      <svg class="constellation c-capricorn" viewBox="0 0 110 80">
+        <circle cx="10" cy="30" r="1.3"/><circle cx="28" cy="20" r="1.5"/>
+        <circle cx="50" cy="15" r="1.4"/><circle cx="70" cy="25" r="1.3"/>
+        <circle cx="85" cy="40" r="1.5"/><circle cx="95" cy="60" r="1.3"/>
+        <circle cx="70" cy="65" r="1.4"/><circle cx="50" cy="55" r="1.3"/>
+        <line x1="10" y1="30" x2="28" y2="20"/><line x1="28" y1="20" x2="50" y2="15"/>
+        <line x1="50" y1="15" x2="70" y2="25"/><line x1="70" y1="25" x2="85" y2="40"/>
+        <line x1="85" y1="40" x2="95" y2="60"/><line x1="95" y1="60" x2="70" y2="65"/>
+        <line x1="70" y1="65" x2="50" y2="55"/><line x1="50" y1="55" x2="50" y2="15"/>
+      </svg>
+      <!-- Libra (accurate: scales shape) — interactive: moon placement → About -->
+      <svg class="constellation c-libra is-interactive" viewBox="0 0 90 70"
+           role="button" tabindex="0"
+           data-star-action="about"
+           aria-label="About Nicole — her moon, hidden in plain sight">
+        <!-- Moon halo behind the pivot (bottom center) — only visible on hover/focus -->
+        <circle class="star-halo" cx="45" cy="60" r="6"/>
+        <circle cx="25" cy="40" r="1.4"/>
+        <circle cx="65" cy="40" r="1.4"/><circle cx="15" cy="15" r="1.3"/>
+        <circle cx="75" cy="15" r="1.3"/>
+        <line x1="45" y1="60" x2="25" y2="40"/><line x1="45" y1="60" x2="65" y2="40"/>
+        <line x1="25" y1="40" x2="15" y2="15"/><line x1="65" y1="40" x2="75" y2="15"/>
+        <line x1="25" y1="40" x2="65" y2="40"/>
+        <!-- Pivot star = the moon. Drawn last so it sits above the halo. -->
+        <circle class="moon-star" cx="45" cy="60" r="1.8"/>
+      </svg>
+
+      <!-- Gemini (the twins) — Nicole's Venus, Mars, Mercury live here → HOD -->
+      <svg class="constellation c-gemini is-interactive" viewBox="0 0 82 82"
+           role="button" tabindex="0"
+           data-star-action="hod"
+           aria-label="Hues of Dispositions — enter">
+        <!-- Soft hover halo behind the whole constellation -->
+        <ellipse class="star-halo gemini-halo" cx="41" cy="42" rx="34" ry="38"/>
+
+        <!-- Lines forming the two stick figures + shared arm -->
+        <!-- Castor figure (left twin) -->
+        <line class="gemini-edge" x1="24" y1="8"  x2="26" y2="22"/>
+        <line class="gemini-edge" x1="26" y1="22" x2="28" y2="38"/>
+        <line class="gemini-edge" x1="28" y1="38" x2="28" y2="54"/>
+        <line class="gemini-edge" x1="28" y1="54" x2="22" y2="72"/>
+        <!-- Pollux figure (right twin) -->
+        <line class="gemini-edge" x1="56" y1="12" x2="58" y2="24"/>
+        <line class="gemini-edge" x1="58" y1="24" x2="58" y2="40"/>
+        <line class="gemini-edge" x1="58" y1="40" x2="56" y2="56"/>
+        <line class="gemini-edge" x1="56" y1="56" x2="50" y2="74"/>
+        <!-- Arms across — Castor shoulder to Pollux shoulder -->
+        <line class="gemini-edge" x1="26" y1="22" x2="58" y2="24"/>
+
+        <!-- Ordinary Gemini stars (cream) -->
+        <circle class="gemini-star" cx="26" cy="22" r="1.5"/>
+        <circle class="gemini-star" cx="28" cy="54" r="1.4"/>
+        <circle class="gemini-star" cx="22" cy="72" r="1.3"/>
+        <circle class="gemini-star" cx="58" cy="24" r="1.5"/>
+        <circle class="gemini-star" cx="56" cy="56" r="1.4"/>
+        <circle class="gemini-star" cx="50" cy="74" r="1.3"/>
+
+        <!-- Planet stars — Venus (Castor head), Mars (Pollux head), Mercury (Wasat/torso) -->
+        <circle class="planet-star" data-planet="venus"   cx="24" cy="8"  r="2.0"/>
+        <circle class="planet-star" data-planet="mars"    cx="56" cy="12" r="2.1"/>
+        <circle class="planet-star" data-planet="mercury" cx="58" cy="40" r="1.9"/>
+      </svg>
+
+      <!-- Connect — lone star (reach out) -->
+      <button class="lone-star c-connect is-interactive" type="button"
+              data-star-action="connect"
+              aria-label="Connect with Nicole">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle class="star-halo" cx="16" cy="16" r="10"/>
+          <circle class="lone-star-core" cx="16" cy="16" r="2.2"/>
+          <g class="lone-star-rays">
+            <line x1="16" y1="4"  x2="16" y2="9"/>
+            <line x1="16" y1="23" x2="16" y2="28"/>
+            <line x1="4"  y1="16" x2="9"  y2="16"/>
+            <line x1="23" y1="16" x2="28" y2="16"/>
+          </g>
+        </svg>
+        <span class="constellation-label">connect</span>
+      </button>
+
+      <div class="orbiting-hidden-thoughts" id="orbitingHiddenThoughts"></div>
+      <div class="orbiting-sky-words" id="orbitingSkyWords"></div>
+      <div class="orbiting-birth-sky" id="orbitingBirthSky" aria-label="Your birth sky"></div>
+      <div class="orbiting-shared-sky" id="orbitingSharedSky" aria-label="Your shared night sky" hidden></div>
+    </div>
+
+    <div class="orbit-camera" id="orbitCamera">
+    <div class="saturn-container" id="saturn">
+      <div class="saturn-glow"></div>
+      <div class="saturn-body">
+        <img src="assets/saturn-face-transparent.webp" width="750" height="750" fetchpriority="high" alt="Hues of Saturn" />
+        <div class="saturn-highlight"></div>
+        <div class="saturn-shadow"></div>
+      </div>
+      <!-- Innermost ring — Your art -->
+      <div class="saturn-ring-back ring-art" id="artRingBack"></div>
+      <div class="saturn-ring-front ring-art" id="artRingFront"></div>
+      <!-- Middle ring — Are.na -->
+      <div class="saturn-ring-back ring-arena" id="arenaRingBack"></div>
+      <div class="saturn-ring-front ring-arena" id="arenaRingFront"></div>
+      <!-- Outer ring — Cosmos -->
+      <div class="saturn-ring-back ring-cosmos" id="cosmosRingBack"></div>
+      <div class="saturn-ring-front ring-cosmos" id="cosmosRingFront"></div>
+    </div>
+    </div>
+
+    <button class="cosmos-neighbor" id="brandonPlanet" type="button" aria-label="Enter Brandon Jerman's orbit" tabindex="-1">
+      <span class="cosmos-neighbor__orbit" aria-hidden="true">
+        <span class="saturn-ring-back ring-art" data-brandon-ring="art-back"></span>
+        <span class="saturn-ring-front ring-art" data-brandon-ring="art-front"></span>
+        <span class="saturn-ring-back ring-arena" data-brandon-ring="arena-back"></span>
+        <span class="saturn-ring-front ring-arena" data-brandon-ring="arena-front"></span>
+        <span class="saturn-ring-back ring-cosmos" data-brandon-ring="cosmos-back"></span>
+        <span class="saturn-ring-front ring-cosmos" data-brandon-ring="cosmos-front"></span>
+        <img class="cosmos-neighbor__portrait" src="https://brandon-jerman-world.brandonjerman.chatgpt.site/assets/brandon-head.png" alt="" loading="lazy">
+      </span>
+      <span class="cosmos-neighbor__name">Brandon Jerman</span>
+      <span class="cosmos-neighbor__action">enter his orbit</span>
+    </button>
+
+    <section class="following-cosmos" id="followingCosmos" aria-label="Friends in the cosmos" hidden inert>
+      <h2 class="following-cosmos__title">Your cosmos.</h2>
+      <div class="following-cosmos__planets" id="followingPlanets"></div>
+      <button id="refreshFollowingCosmos" type="button">refresh your cosmos</button>
+      <!-- Everyone you orbit: friends who were on lately circle you, the rest wait here (following-cosmos.js). -->
+      <div class="friends-tools" id="friendsTools">
+        <button class="friends-list__toggle" id="friendsListToggle" type="button" aria-expanded="false" aria-controls="friendsList" hidden>all friends</button>
+        <!-- Stills the stars and friends turning on this page; remembered on this device (friends-motion.js). -->
+        <button class="friends-list__toggle friends-motion" id="friendsMotionToggle" type="button">pause motion</button>
+        <!-- Loading counts and "could not load" notes sit up here with the page's own buttons, where friends never pass. -->
+        <p class="friends-tools__status" id="followingCosmosStatus" role="status" aria-live="polite"></p>
+      </div>
+      <section class="friends-list" id="friendsList" aria-labelledby="friendsListTitle" hidden>
+        <div class="friends-list__top"><strong id="friendsListTitle">All friends</strong><button id="friendsListClose" type="button" aria-label="Close friends list">×</button></div>
+        <label class="friends-list__find" id="friendsListFindLabel" for="friendsListFind" hidden>find a friend by name or username</label>
+        <input class="friends-list__find-input" id="friendsListFind" type="search" placeholder="find by name or @username" autocomplete="off" spellcheck="false" maxlength="40" aria-controls="friendsListGroups" hidden>
+        <p class="sr-only" id="friendsListStatus" role="status" aria-live="polite"></p>
+        <div class="friends-list__groups" id="friendsListGroups"></div>
+      </section>
+    </section>
+    <div class="cosmos-depth-label" id="cosmosDepthLabel" aria-hidden="true">your close orbit <span>✦</span> two worlds in view</div>
+    <div class="cosmos-heading" id="cosmosHeading" aria-hidden="true">
+      <h2 class="cosmos-heading__title">Friends.</h2>
+      <p class="cosmos-heading__note" id="cosmosHeadingNote">your close orbit</p>
+    </div>
+    <aside class="friend-card" id="friendCard" aria-labelledby="friendCardName" hidden>
+      <button class="friend-card__close" id="friendCardClose" type="button" aria-label="Close friend card">×</button>
+      <span class="friend-card__eyebrow">Friend</span>
+      <div class="friend-card__planet" id="friendCardPlanet"></div>
+      <h3 class="friend-card__name" id="friendCardName"><span></span><span></span></h3>
+      <p class="friend-card__bio" id="friendCardBio"></p>
+      <span class="friend-card__handle" id="friendCardHandle"></span>
+      <p class="friend-card__rings" id="friendCardRings"></p>
+      <div class="friend-card__actions"><button class="op-solid" id="friendCardEnter" type="button">visit orbit</button><button class="op-link" id="friendCardUnfollow" type="button">stop orbiting</button></div>
+      <p class="friend-card__status" id="friendCardStatus" role="status" aria-live="polite"></p>
+      <button class="friend-card__safety-toggle" id="friendCardSafetyToggle" type="button" aria-expanded="false" aria-controls="friendCardSafety">report or block</button>
+      <!-- Report goes to the admins; block takes both people out of each other’s sky (following-cosmos.js). -->
+      <form class="friend-safety" id="friendCardSafety" hidden>
+        <p class="friend-safety__title">something off?</p>
+        <p class="friend-safety__note">only the orbit team sees a report. they won’t know it was you.</p>
+        <fieldset class="friend-safety__reasons">
+          <legend class="friend-safety__legend">what’s wrong</legend>
+          <label><input type="radio" name="reportReason" value="harassment"> bullying or harassment</label>
+          <label><input type="radio" name="reportReason" value="hateful"> hate</label>
+          <label><input type="radio" name="reportReason" value="explicit"> nudity or sexual</label>
+          <label><input type="radio" name="reportReason" value="violent"> violence</label>
+          <label><input type="radio" name="reportReason" value="spam"> spam</label>
+          <label><input type="radio" name="reportReason" value="stolen"> stolen work</label>
+          <label><input type="radio" name="reportReason" value="other"> something else</label>
+        </fieldset>
+        <label class="friend-safety__more"><span>add a note (optional)</span><textarea id="friendCardReportNote" rows="2" maxlength="500"></textarea></label>
+        <div class="friend-safety__actions">
+          <button class="op-solid" id="friendCardReport" type="submit">send report</button>
+          <button class="op-link" id="friendCardBlock" type="button">block</button>
+        </div>
+        <p class="friend-safety__block-note" id="friendCardBlockNote">blocking takes you out of each other’s sky: no orbits, no search, no ether. they won’t be told.</p>
+        <p class="friend-safety__status" id="friendCardSafetyStatus" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+
+    <section class="explore-layer" id="exploreLayer" aria-labelledby="exploreTitle" aria-hidden="true" inert>
+      <div class="explore-layer__heading">
+        <h2 id="exploreTitle">Wander<span>.</span></h2>
+        <p>Welcome to the death of the algorithm you used to know.</p>
+        <p class="explore-layer__about">Where what moves you meets what moves the people you orbit.</p>
+        <!-- The Ether only: what it's tuned to; tapping it clears the tune (ether.js). -->
+        <button class="wander-pill ether-tuned" id="etherTuned" type="button" aria-pressed="true" hidden></button>
+        <!-- "more like this": while pictures like one picture drift; tapping it brings the whole Ether back (ether-drift.js). -->
+        <button class="wander-pill ether-tuned" id="etherAlike" type="button" aria-pressed="true" hidden></button>
+      </div>
+      <div class="people-search">
+        <button class="people-search__toggle" id="peopleSearchToggle" type="button" aria-expanded="false" aria-controls="peopleSearchPanel">search ✦</button>
+        <section class="people-search__panel" id="peopleSearchPanel" aria-label="Find people in Orbit" hidden>
+          <div class="people-search__top"><strong>Find someone</strong><button id="peopleSearchClose" type="button" aria-label="Close people search">×</button></div>
+          <label for="peopleSearchInput">search by name or username</label>
+          <input id="peopleSearchInput" type="search" placeholder="start typing a name" autocomplete="off" spellcheck="false" maxlength="60">
+          <div id="peopleSearchResults" class="people-search__results" aria-live="polite"></div>
+          <button id="peopleSearchFriends" type="button">view friends in the cosmos</button>
+          <p id="peopleSearchStatus" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <div class="orbiting-shared-sky wander-shared-sky" id="wanderSharedSky" aria-label="Zodiac signs of you and the people you orbit" hidden></div>
+      <!-- The Ether's depth shapes (drift, horizon, well): its images at different depths, which you move through (ether-drift.js). -->
+      <div class="ether-drift" id="etherDrift" role="region" aria-label="The Ether: images drifting at different depths" hidden>
+        <div class="ether-drift__scenery" id="etherDriftScenery" aria-hidden="true"></div>
+        <div class="ether-drift__items" id="etherDriftItems"></div>
+        <aside class="ether-drift__card" id="etherDriftCard" aria-label="Image from the Ether" hidden>
+          <img class="ether-drift__thumb" id="etherDriftImage" alt="">
+          <div class="ether-drift__text">
+            <strong id="etherDriftTitle"></strong>
+            <span id="etherDriftSource"></span>
+            <div class="ether-drift__actions">
+              <button class="ether-drift__add" id="etherDriftAdd" type="button">add to my orbit</button>
+              <button class="ether-drift__orbit" id="etherDriftOrbit" type="button" hidden></button>
+              <a class="ether-drift__link" id="etherDriftLink" href="#" target="_blank" rel="noopener noreferrer" hidden>open source ↗</a>
+            </div>
+          </div>
+          <button class="ether-drift__close" id="etherDriftClose" type="button" aria-label="Close">×</button>
+        </aside>
+      </div>
+      <div class="explore-stage">
+        <div class="explore-planet" id="explorePlanet" aria-label="Rotating planet of clippings from your orbit">
+          <div class="explore-planet__items" id="explorePlanetItems"></div>
+        </div>
+        <!-- Wander's tools: one dock at the bottom; Filter and Planet open one panel above it (wander-dock.css). -->
+        <div class="wander-panel wander-filters" id="wanderFilters" hidden>
+          <label class="wander-filters__search"><span class="sr-only">Search Wander</span><input id="wanderSearch" type="search" placeholder="search what orbits: fashion, chrome…" autocomplete="off" spellcheck="false" maxlength="40"></label>
+          <!-- Typing a username here (this box searches images) offers the people search instead. -->
+          <p class="wander-filters__person" id="wanderPersonHint" hidden></p>
+          <!-- A quiet row: whose orbit, ring, how swiping goes, and color (closed until chosen); tune-row.js fills it. -->
+          <div class="tune-row" id="wanderTuneRow" aria-label="Filter options"></div>
+          <div class="tune-row__detail" id="wanderTuneDetail" hidden></div>
+        </div>
+        <!-- In the Ether the Filter button becomes Tune: a word, a time, a source or a color refills the whole Ether (ether.js). -->
+        <div class="wander-panel wander-filters ether-tune" id="etherTune" role="region" aria-label="Tune the Ether" hidden>
+          <!-- Three lanes with pictures: everything, the archives, or people's orbits (ether.js fills people's photos in). -->
+          <div class="tune-lanes" id="etherTuneLanes" role="group" aria-label="What to drift through"><button class="tune-lane" type="button" data-lane="everything" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a0.jpg" alt="" loading="lazy"><img src="assets/welcome/a1.jpg" alt="" loading="lazy" data-cover="2"></span><span class="tune-lane__title">everything</span><span class="tune-lane__sub">archives, people + artists</span></button><button class="tune-lane" type="button" data-lane="archives" aria-pressed="true"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a106.jpg" alt="" loading="lazy"><img src="assets/welcome/a108.jpg" alt="" loading="lazy"></span><span class="tune-lane__title">the archives</span><span class="tune-lane__sub">museums, NASA, Are.na</span></button><button class="tune-lane" type="button" data-lane="people" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a109.jpg" alt="" loading="lazy" data-cover="0"><img src="assets/welcome/a110.jpg" alt="" loading="lazy" data-cover="1"></span><span class="tune-lane__title">new orbits</span><span class="tune-lane__sub">people you don't orbit yet</span></button></div>
+          <form class="ether-tune__form" id="etherTuneForm"><label class="wander-filters__search"><span class="sr-only">Tune the Ether</span><input id="etherTuneSearch" type="search" placeholder="tune the Ether: a word, an artist, a year…" autocomplete="off" spellcheck="false" maxlength="60" enterkeyhint="search"></label></form>
+          <!-- A quiet line of words to try, so the search has a direction (ether.js). -->
+          <div class="tune-try" id="etherTuneTry" role="group" aria-label="Words to try"><span class="tune-try__label">try</span><button type="button" data-word="fashion">fashion</button><button type="button" data-word="light">light</button><button type="button" data-word="interiors">interiors</button><button type="button" data-word="shrines">shrines</button><button type="button" data-word="flowers">flowers</button><button type="button" data-word="portraits">portraits</button></div>
+          <div class="tune-row" id="etherTuneRow" aria-label="Tune options"></div>
+          <div class="tune-row__detail" id="etherTuneDetail" hidden></div>
+          <!-- The people door: whose orbits are drifting in; tap one to drift only theirs (ether.js). -->
+          <div class="tune-people" id="etherTunePeople" hidden><div class="tune-people__list" id="etherTunePeopleList" role="group" aria-label="People drifting in"></div><p class="tune-people__note" id="etherTunePeopleNote"></p></div>
+        </div>
+        <div class="wander-panel wander-controls" id="wanderControls" hidden>
+          <!-- The Ether only: drift through its images, walk to a horizon, sink down a well, or gather them into a planet (ether-drift.js). -->
+          <div class="ether-shape" id="etherShape" role="group" aria-label="Shape of the Ether"><p class="wander-panel__label">shape</p><div class="wander-filters__row"><button class="wander-pill" type="button" data-shape="drift" aria-pressed="true">drift</button><button class="wander-pill" type="button" data-shape="horizon" aria-pressed="false">horizon</button><button class="wander-pill" type="button" data-shape="well" aria-pressed="false">well</button><button class="wander-pill" type="button" data-shape="planet" aria-pressed="false">planet</button></div></div>
+          <label class="wander-speed" for="wanderSpeed">planet speed <span id="wanderSpeedValue">normal</span><input id="wanderSpeed" type="range" min="0" max="100" value="40" step="1"><small aria-hidden="true">slower</small><small aria-hidden="true">faster</small></label>
+          <label class="wander-speed" for="wanderSize">planet size <span id="wanderSizeValue">100%</span><input id="wanderSize" type="range" min="60" max="150" value="100" step="5"><small aria-hidden="true">smaller</small><small aria-hidden="true">bigger</small></label>
+        </div>
+        <p class="wander-refresh__status" id="refreshWanderStatus" role="status" aria-live="polite"></p>
+        <nav class="wander-dock" aria-label="Wander tools">
+          <button class="wander-dock__button wander-filter-toggle" id="wanderFilterToggle" type="button" aria-expanded="false" aria-controls="wanderFilters" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="wander-dock__label">filter</span></button>
+          <button class="wander-dock__button" id="adjustPlanet" type="button" aria-expanded="false" aria-controls="wanderControls"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-20 12 12)"/></svg><span class="wander-dock__label">planet</span></button>
+          <button class="wander-dock__button ether-back" id="etherBack" type="button" aria-label="Drift back to images you passed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6M6 20l6-6 6 6"/></svg><span class="wander-dock__label">back</span></button>
+          <button class="wander-dock__button ether-deeper" id="etherDeeper" type="button" aria-label="Drift deeper into the Ether"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6M6 4l6 6 6-6"/></svg><span class="wander-dock__label">deeper</span></button>
+          <button class="wander-dock__button wander-hand" id="wanderHandBtn" type="button" aria-label="Play with your hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.3 14a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg><span class="wander-dock__label">play</span></button>
+          <button class="wander-dock__button" id="refreshWander" type="button" aria-label="Refresh Wander"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span class="wander-dock__label">refresh</span></button>
+        </nav>
+      </div>
+      <p class="explore-layer__empty" id="wanderEmpty" hidden>Your Wander begins with your own things. Add photos or public links in your orbit to fill this planet.</p>
+      <aside class="explore-detail" id="exploreDetail" role="dialog" aria-modal="true" aria-label="Clipping" hidden>
+        <div class="explore-detail__card">
+          <div class="explore-detail__frame"><img class="explore-detail__image" id="exploreDetailImage" alt="" draggable="false"><video class="explore-detail__video" id="exploreDetailVideo" muted loop playsinline preload="none" hidden></video><button class="explore-detail__sound" id="exploreDetailSound" type="button" hidden>sound on</button><button class="explore-detail__close" id="exploreDetailClose" type="button" aria-label="Close enlarged image">×</button></div>
+          <div class="explore-detail__caption">
+            <p class="explore-detail__layer" id="exploreDetailLayer"></p>
+            <strong id="exploreDetailTitle"></strong>
+            <span id="exploreDetailSource"></span>
+            <div class="song-preview" id="exploreSongPreview" hidden></div>
+            <div class="explore-detail__nav"><button id="exploreDetailPrev" type="button" aria-label="Previous image">←</button><span>swipe along this layer · double-tap to zoom</span><button class="explore-detail__zoom" id="exploreDetailZoomOut" type="button" aria-label="Zoom out" hidden>⊖</button><button class="explore-detail__zoom" id="exploreDetailZoom" type="button" aria-label="Zoom in">⊕</button><button id="exploreDetailNext" type="button" aria-label="Next image">→</button></div>
+            <div class="explore-detail__actions">
+              <button id="exploreAddToOrbit" type="button">add to my orbit</button>
+              <button id="exploreEnterFriend" type="button">enter their orbit ↗</button>
+              <a id="exploreSourceLink" href="#" target="_blank" rel="noopener noreferrer">open source ↗</a>
+            </div>
+            <p class="explore-layer__note">Prototype imagery · not live sharing.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="hero-title">
+      <h1 class="title-main" id="heroTitleFirst">Orbit</h1>
+      <h1 class="title-main title-saturn" id="heroTitleSecond" hidden></h1>
+      <p class="hero-bio" id="heroBio" hidden></p>
+    </div>
+
+    <!-- Pull in what's new on the boards you shared (Cosmos, Are.na, …) without redoing setup. -->
+    <div class="orbit-refresh" id="orbitRefresh" hidden>
+      <button class="orbit-refresh__button" id="refreshMyOrbit" type="button"><span aria-hidden="true">↻</span> <span class="orbit-refresh__label">refresh my orbit</span></button>
+      <p class="orbit-refresh__status" id="refreshMyOrbitStatus" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- In Wander only: one more step out, into the Ether (ether.js, ether.css). -->
+    <button class="cosmos-depth-control ether-depth-control" id="etherDepthControl" type="button" aria-label="Drift into the Ether" hidden>
+      <span class="cosmos-depth-control__symbol" aria-hidden="true">⌁</span>
+      <span>drift into the ether</span>
+    </button>
+    <!-- On your own orbit only: straight to Wander, passing Friends without stopping (orbiting-prototype.js). -->
+    <button class="cosmos-depth-control wander-skip-control" id="wanderSkipControl" type="button" aria-label="Skip past friends to Wander">
+      <span class="cosmos-depth-control__symbol" aria-hidden="true">⌁</span>
+      <span>skip to wander</span>
+    </button>
+    <button class="cosmos-depth-control" id="cosmosDepthControl" type="button" aria-label="Pull back to see people in your orbit">
+      <span class="cosmos-depth-control__symbol" aria-hidden="true">⌁</span>
+      <span id="cosmosDepthControlText">scroll down to pull back</span>
+    </button>
+
+    <div class="orbit-key" id="orbitKey">
+      <div class="orbit-key-row">
+        <button class="orbit-key-trigger" id="orbitKeyTrigger">what's in my orbit</button>
+        <button class="portal-star" id="portalStarBtn" type="button"
+                aria-label="Enter orbit — step inside and spin Saturn with your hands">
+          <span class="portal-star-glyph" aria-hidden="true">✦</span>
+        </button>
+      </div>
+      <div class="orbit-key-chart" id="orbitKeyChart">
+        <svg class="orbit-chart-svg" viewBox="0 0 140 80" aria-hidden="true">
+          <path class="orbit-arc orbit-arc--art"   d="M 10,70 A 30,30 0 0,1 70,70" />
+          <path class="orbit-arc orbit-arc--arena"  d="M 4,70  A 55,55 0 0,1 108,70" />
+          <path class="orbit-arc orbit-arc--cosmos" d="M 0,70  A 70,70 0 0,1 140,70" />
+          <circle class="orbit-chart-center" cx="70" cy="70" r="2.5" />
+        </svg>
+        <button class="orbit-chart-label" data-ring="art"    style="left:18%; bottom:38%">inner works</button>
+        <button class="orbit-chart-label" data-ring="arena"  style="left:4%;  bottom:58%">inspiration</button>
+        <button class="orbit-chart-label" data-ring="cosmos" style="left:0%;  bottom:78%">life</button>
+      </div>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint">
+      <span>scroll down</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <section class="resources-page" id="resourcesPage" role="dialog" aria-modal="true" aria-labelledby="resourcesTitle" hidden>
+    <header class="resources-page__header">
+      <span class="resources-page__wordmark">Orbit</span>
+      <button id="closeOrbitResources" type="button">← back to your orbit</button>
+    </header>
+    <div class="resources-page__body">
+      <p class="resources-page__eyebrow">a small constellation of places</p>
+      <h2 id="resourcesTitle">Resources<span>.</span></h2>
+      <p class="resources-page__intro">A few places for making, collecting, and getting lost in an idea.</p>
+      <button class="resources-tour" id="resourcesTour" type="button"><span class="resources-hands__title">how it works</span><span class="resources-hands__hint">the big picture: your orbit, friends, wander and the ether. for help doing one thing, settings › guide me</span></button>
+      <details class="resources-hands" id="resourcesHandControl">
+        <summary><span class="resources-hands__title">hand control</span><span class="resources-hands__hint">play with your hand in the ether: open palm steers, pinch opens</span></summary>
+        <p>Play with your hand, for now in the Ether only. On a computer with a camera, press Play in the Ether’s dock. The camera picture stays in your browser: it isn’t recorded or sent anywhere, and the camera turns off when you stop or leave the Ether.</p>
+        <div class="resources-hands__moves" data-hand-moves></div>
+        <p class="resources-hands__note">The moves stay in the corner while you play. Inside, press ? to see them again.</p>
+      </details>
+      <div class="resources-page__list">
+        <a href="https://nicoledeschamps.github.io/cut-it-out/" target="_blank" rel="noopener noreferrer"><span class="resources-page__number">01</span><span><strong>Cut It Out</strong><small>a hand-cut digital collage tool</small></span><span class="resources-page__arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.are.na/" target="_blank" rel="noopener noreferrer"><span class="resources-page__number">02</span><span><strong>Are.na</strong><small>collect and connect ideas</small></span><span class="resources-page__arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.cosmos.so/" target="_blank" rel="noopener noreferrer"><span class="resources-page__number">03</span><span><strong>Cosmos</strong><small>a space for visual inspiration</small></span><span class="resources-page__arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.ideanow.online/" target="_blank" rel="noopener noreferrer"><span class="resources-page__number">04</span><span><strong>IDEA</strong><small>an online collection to explore</small></span><span class="resources-page__arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.archivepdf.net/" target="_blank" rel="noopener noreferrer"><span class="resources-page__number">05</span><span><strong>ARCHIVE.pdf</strong><small>fashion archives and references</small></span><span class="resources-page__arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <p class="resources-page__footnote">These open in a new tab. The list can grow with your orbit.</p>
+    </div>
+  </section>
+
+  <section id="followedOrbit" class="followed-orbit" role="dialog" aria-modal="true" aria-labelledby="followedOrbitTitle" hidden>
+    <button id="closeFollowedOrbit" type="button" aria-keyshortcuts="Escape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="friend-back__to">friends</span></button>
+    <header class="followed-orbit__head">
+      <p class="followed-orbit__name" id="followedOrbitName" hidden><span></span><span></span></p>
+      <p class="followed-orbit__bio" id="followedOrbitBio" hidden></p>
+      <h2 id="followedOrbitTitle"></h2>
+    </header>
+    <div class="orbiting-shared-sky followed-orbit__sky" id="followedOrbitSky" aria-label="Their zodiac signs" hidden></div>
+    <div id="followedOrbitPlanet" class="followed-orbit__planet"></div>
+    <div class="friend-key" id="followedOrbitKey" hidden>
+      <button class="orbit-key-trigger" id="followedOrbitKeyTrigger" type="button" aria-expanded="false" aria-controls="followedOrbitKeyChart">what's in their orbit</button>
+      <div class="orbit-key-chart orbit-key-chart--personal" id="followedOrbitKeyChart"></div>
+    </div>
+    <p id="followedOrbitStatus" role="status"></p>
+    <!-- Same place and look as "refresh my orbit" on your own page. -->
+    <div class="followed-orbit__refresh">
+      <button class="orbit-refresh__button" id="refreshFollowedOrbit" type="button"><span aria-hidden="true">↻</span> refresh their orbit</button>
+      <button class="orbit-refresh__button orbit-refresh__button--orbit" id="orbitPreviewPerson" type="button" hidden></button>
+      <p class="orbit-refresh__status" id="refreshFollowedOrbitStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <div class="friend-portal" id="friendPortal" role="dialog" aria-modal="true" aria-label="Brandon Jerman's orbit" hidden>
+    <div class="friend-portal__nav">
+      <button id="friendPortalBack" type="button">← back to your cosmos</button>
+      <span>Brandon Jerman’s orbit</span>
+      <a href="https://brandon-jerman-world.brandonjerman.chatgpt.site/" target="_blank" rel="noopener noreferrer">open directly ↗</a>
+    </div>
+    <div class="friend-portal__world">
+      <div class="friend-portal__sky" aria-hidden="true"></div>
+      <h2>Brandon<br><span>Jerman</span></h2>
+      <p class="friend-portal__role">artist · creative producer · founder</p>
+      <div class="friend-portal__planet" id="brandonFullOrbit">
+        <span class="saturn-ring-back ring-art" data-brandon-ring="art-back"></span>
+        <span class="saturn-ring-front ring-art" data-brandon-ring="art-front"></span>
+        <span class="saturn-ring-back ring-arena" data-brandon-ring="arena-back"></span>
+        <span class="saturn-ring-front ring-arena" data-brandon-ring="arena-front"></span>
+        <span class="saturn-ring-back ring-cosmos" data-brandon-ring="cosmos-back"></span>
+        <span class="saturn-ring-front ring-cosmos" data-brandon-ring="cosmos-front"></span>
+        <img class="friend-portal__portrait" src="https://brandon-jerman-world.brandonjerman.chatgpt.site/assets/brandon-head.png" alt="Cutout portrait of Brandon Jerman">
+      </div>
+      <div class="friend-portal__key"><span>music</span><span>creative work</span><span>made neutral</span></div>
+      <p class="friend-portal__caption">Brandon’s orbit in motion. <a href="https://brandon-jerman-world.brandonjerman.chatgpt.site/" target="_blank" rel="noopener noreferrer">Explore his full interactive world ↗</a></p>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- IMMERSIVE ORBIT — hand-tracked entry portal -->
+  <!-- ============================================ -->
+  <div class="orbit-modal" id="orbitModal" role="dialog" aria-modal="true" aria-labelledby="orbitModalTitle" aria-hidden="true">
+    <div class="orbit-modal-backdrop"></div>
+    <div class="orbit-modal-card">
+      <h2 class="orbit-modal-title" id="orbitModalTitle">enter my orbit?</h2>
+      <div class="orbit-modal-body" id="orbitModalBody">
+        <p class="orbit-modal-beat">your camera becomes a quiet controller.</p>
+        <p class="orbit-modal-beat">the camera picture stays in your browser. it isn’t recorded or sent anywhere.</p>
+        <p class="orbit-modal-beat">once you're inside, the first move will show itself.</p>
+      </div>
+      <p class="orbit-modal-hint" id="orbitModalHint"></p>
+      <div class="orbit-modal-actions">
+        <button class="orbit-modal-btn orbit-modal-btn--ghost" id="orbitCancelBtn" type="button">not now</button>
+        <button class="orbit-modal-btn orbit-modal-btn--enter" id="orbitEnterBtn" type="button">enter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- "You're seen" — one-shot flash on first hand detection in immersive mode -->
+  <div class="orbit-seen-flash" id="orbitSeenFlash" aria-hidden="true"></div>
+
+  <!-- Onboarding: the moves of the space on screen as looping videos. The guide rail lists them too and lights up what the camera reads. -->
+  <div class="orbit-onboarding" id="orbitOnboarding" aria-hidden="true"></div>
+
+  <!-- Fingertip cursor — follows user's index finger while immersive.
+       Core dot + pinch-strength meter arc (SVG, strokeDashoffset driven). -->
+  <div class="orbit-cursor" id="orbitCursor" aria-hidden="true">
+    <svg class="orbit-cursor-meter" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="orbit-cursor-meter-track" cx="24" cy="24" r="20"
+              pathLength="100" fill="none" />
+      <circle class="orbit-cursor-meter-fill"  cx="24" cy="24" r="20"
+              pathLength="100" fill="none" />
+    </svg>
+    <div class="orbit-cursor-core"></div>
+    <div class="orbit-cursor-sparkle"></div>
+  </div>
+
+  <!-- Play mode: the hand as a faint constellation in the scene, and the × that puts an open photo back. -->
+  <canvas class="orbit-hand-glow" id="orbitHandGlow" aria-hidden="true"></canvas>
+  <button class="orbit-hand-close" id="orbitHandClose" type="button" aria-label="Put the photo back" hidden><span aria-hidden="true">×</span> put it back</button>
+
+  <div class="orbit-hud" id="orbitHud" aria-hidden="true">
+    <div class="orbit-hud-hint" id="orbitHudHint"></div>
+    <div class="orbit-hud-guide" id="orbitGuide" aria-label="Gesture guide"></div>
+    <div class="orbit-hud-thumb">
+      <video class="orbit-hud-video" id="orbitHudVideo" playsinline muted autoplay></video>
+      <canvas class="orbit-hud-skeleton" id="orbitHudSkeleton" aria-hidden="true"></canvas>
+      <button class="orbit-hand-view" id="orbitHandView" type="button" aria-pressed="false">split view</button>
+      <p class="orbit-hand-feedback" id="orbitHandFeedback" role="status" aria-live="polite">bring your hand into view</p>
+      <button class="orbit-hud-help" id="orbitHudHelpBtn" type="button" aria-label="Show gesture help">
+        <span aria-hidden="true">?</span>
+      </button>
+      <button class="orbit-hud-exit" id="orbitHudExitBtn" type="button" aria-label="Exit orbit (Esc)">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="orbit-hand-divider" id="orbitHandDivider" role="separator" tabindex="0" aria-label="Resize orbit and camera" aria-orientation="horizontal" aria-valuemin="40" aria-valuemax="75" aria-valuenow="50" aria-controls="hero orbitHudVideo" hidden></div>
+
+  <!-- Hidden camera stream target (feeds MediaPipe) -->
+  <video class="orbit-cam" id="orbitCam" playsinline muted autoplay aria-hidden="true"></video>
+
+  <!-- Star popover (shared, opened by interactive constellations) -->
+  <div class="star-popover" id="starPopover" role="dialog" aria-modal="false" aria-hidden="true" aria-labelledby="starPopoverTitle">
+    <div class="star-popover-backdrop" id="starPopoverBackdrop"></div>
+    <div class="star-popover-card" id="starPopoverCard">
+      <button class="star-popover-close" id="starPopoverClose" type="button" aria-label="Close">&times;</button>
+      <h3 class="star-popover-title" id="starPopoverTitle"></h3>
+      <div class="star-popover-body" id="starPopoverBody"></div>
+      <div class="star-popover-actions" id="starPopoverActions"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="js/arena-loader.js?v=20260405b"></script>
+  <script src="js/gallery-data.js?v=20260407"></script>
+  <script src="js/song-preview.js?v=20261022-youtube"></script>
+  <script src="js/image-thumbs.js?v=20261118-ether-gifs"></script>
+  <script src="js/photo-date.js?v=20261118-photo-dates"></script>
+  <script src="js/photo-breakdown.js?v=20261128-glance"></script>
+  <script src="js/taste-events.js?v=20261125-taste-events"></script>
+  <script src="js/photo-card.js?v=20261225-open"></script>
+  <script src="js/native-touch.js?v=20261205-phone-c"></script>
+  <script src="js/orbit-stars.js?v=20261205-help"></script>
+  <script src="js/orbit-comets.js?v=20261224-public-comets"></script>
+  <script src="js/orbit-comets-inbox.js?v=20261224-public-comets"></script>
+  <script src="js/orbit-signals.js?v=20261218-saved-finds"></script>
+  <script src="js/orbit-came-by.js?v=20261125-came-by2"></script>
+  <script src="js/orbit-tags.js?v=20261127-reach"></script>
+  <script src="js/title-tidy.js?v=20261112-filler"></script>
+  <script src="js/photo-crate.js?v=20261219-take-out"></script>
+  <script src="js/main.js?v=20261218-saved-finds"></script>
+  <script src="js/add-to-orbit.js?v=20261219-take-out"></script>
+  <script type="module" src="js/immersive-orbit.js?v=20261119-orbit2"></script>
+  <script src="js/brandon-orbit-data.js?v=1"></script>
+  <script src="js/image-color.js?v=20261125-color-all"></script>
+  <script src="js/orbit-shape.js?v=20261204-memory"></script>
+  <script src="js/mood-orbits.js?v=20261205-curate"></script>
+  <script src="js/tune-row.js?v=20261128-lanes2"></script>
+  <script src="js/explore-planet.js?v=20261219-take-out"></script>
+  <script src="js/night-card.js?v=20261128-text-posts"></script>
+  <script src="js/orbiting-account.js?v=20261207-sandbox-igs"></script>
+  <script src="js/friend-search.js?v=20261201-public"></script>
+  <script src="js/real-sky.js?v=20261013-real-sky"></script>
+  <script src="js/shared-sky.js?v=20261013-real-sky"></script>
+  <script src="js/portrait-centre.js?v=20261014-specks"></script>
+  <script src="js/friends-motion.js?v=20261113-friends-a11y"></script>
+  <script src="js/following-cosmos.js?v=20261204-back"></script>
+  <script src="js/orbit-pieces.js?v=20261223-orbit-songs"></script>
+  <script src="js/friend-back.js?v=20261107-menu-heads"></script>
+  <script src="js/edge-back.js?v=20261205-phone-c3"></script>
+  <script src="js/wander-sky.js?v=20261020-dock"></script>
+  <script src="js/guest-notes.js?v=20261202-notes"></script>
+  <script src="js/orbit-notifications.js?v=20261205-curate"></script>
+  <script src="js/loading-lines.js?v=20261005-lines"></script>
+  <script src="js/phone-push.js?v=20261127-push"></script>
+  <script src="js/orbit-menu.js?v=20261205-curate"></script>
+  <script src="js/orbit-studio-door.js?v=20261224-app-save"></script>
+  <script src="js/orbit-feedback.js?v=20261211-talk"></script>
+  <script src="js/orbit-recorder.js?v=20261225-watchers"></script>
+  <script src="js/four-places.js?v=20261225-open"></script>
+  <script src="js/orbit-guide.js?v=20261205-help"></script>
+  <!-- Before orbiting-prototype.js, so it hears the orbit open even when the profile loads instantly. -->
+  <script src="js/page-memory.js?v=20261205-curate"></script>
+  <script src="js/orbit-fresh.js?v=20261123-one-card"></script>
+  <script src="js/orbit-state.js?v=20261113-source-status"></script>
+  <script src="js/instagram-saves.js?v=20261207-sandbox"></script>
+  <script src="js/orbiting-prototype.js?v=20261207-sandbox-igs"></script>
+  <script src="js/sky-words.js?v=20261108-night-cards"></script>
+  <script src="js/depth-line.js?v=20261119-slide"></script>
+  <script src="js/preview-toggle.js?v=20261104-folded"></script>
+  <script src="js/star-tasks.js?v=20261205-curate"></script>
+  <script src="js/setup-star.js?v=20261205-curate"></script>
+  <script src="js/test-walk.js?v=20261205-curate"></script>
+  <script src="js/password-eye.js?v=20261030-eye"></script>
+  <script src="js/account-settings.js?v=20261105-names"></script>
+  <script src="js/chart-consent.js?v=20261205-curate"></script>
+  <script src="js/agent-settings.js?v=20261205-curate"></script>
+  <script src="js/public-page-settings.js?v=20261203-visits2"></script>
+  <script src="js/ether-sources.js?v=20261220-museum-set"></script>
+  <script src="js/ether.js?v=20261210-artists"></script>
+  <script src="js/ether-drift.js?v=20261220-museum-set"></script>
+  <script src="js/beta-testers.js?v=20261205-curate"></script>
+  <script src="js/report-block.js?v=20261219-pieces"></script>
+  <script src="js/test-walk-admin.js?v=20261118-still"></script>
+  <script src="js/recordings-admin.js?v=20261225-watchers"></script>
+  <script src="js/readings-admin.js?v=20261224-suggest-all"></script>
+  <script src="js/my-recordings.js?v=20261212-delete"></script>
+  <script src="js/voice-intent.js?v=20261221-guide"></script>
+  <script src="js/ether-facets.js?v=20261113-ether-search"></script>
+  <script src="js/ether-search.js?v=20261120-peoples-orbits"></script>
+  <script src="js/orbit-voice.js?v=20261205-curate-b"></script>
+  <script src="js/orbit-reading.js?v=20261205-stripe-calm"></script>
+  <script src="js/orbit-reading-entry.js?v=20261207-face-tap"></script>
+  <script src="js/settings-groups.js?v=20261216-reading"></script>
+  <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
+  <section class="sr-only" aria-label="about orbit">
+    <h2>about orbit</h2>
+    <p>orbit (what orbits you) turns your taste into a living portrait of you. it pulls the images, music and video you already save, from pinterest, are.na, cosmos, behance, spotify, apple music, youtube, instagram and your own photos, into rings that orbit a portrait of you.</p>
+    <p>friends orbit you too: wander into their worlds and send each other stars, comets and signals. there are no likes and no follower counts.</p>
+    <p>the ether is an endless drift of public art, space photography and orbit's picks that learns your taste as you go. anyone can try it without an account at <a href="https://whatorbitsyou.com/ether.html">whatorbitsyou.com/ether.html</a>.</p>
+    <p>you can ask orbit to find, open or arrange things, have it analyze why a picture pulls you in, and, with your permission, let an ai assistant like claude read your orbit and help you set it up.</p>
+    <p>orbit is in an open beta: anyone can make their own orbit. more for ai readers: <a href="https://whatorbitsyou.com/llms.txt">whatorbitsyou.com/llms.txt</a></p>
+  </section>
+  <script src="js/sandbox-switch.js?v=20261207-a"></script>
+</body>
+</html>
