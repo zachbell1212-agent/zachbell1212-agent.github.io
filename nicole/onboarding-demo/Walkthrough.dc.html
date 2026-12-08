@@ -121,8 +121,25 @@ body{margin:0;background:#000}
 <button type="button" onClick="{{chooseFace}}" style="position: absolute; left: 54px; top: 326px; width: 170px; height: 56px; border: 0; background: #edf1f4; color: #08090d; font-size: 15px">choose a photo</button>
 <p style="position: absolute; left: 54px; top: 400px; width: 326px; margin: 0; font-size: 13px; line-height: 1.5; color: #c4c9cf">{{faceNote}}</p>
 <button type="button" class="ghost" onClick="{{toSpot}}" style="position: absolute; left: 54px; top: 800px">back</button>
-<button type="button" class="pill" onClick="{{toPlaces}}" style="position: absolute; left: 250px; top: 796px; width: 150px">continue</button>
+<button type="button" class="pill" onClick="{{toInto}}" style="position: absolute; left: 250px; top: 796px; width: 150px">continue</button>
 </sc-if>
+
+<sc-if value="{{isInto}}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; left: 54px; top: 120px; width: 336px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.02">WHAT ARE YOU INTO?</h1>
+<p style="position: absolute; left: 54px; top: 222px; width: 336px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">pick up to five. the ether will follow.</p>
+<div role="group" aria-label="what you’re into, pick up to five" style="position: absolute; left: 54px; top: 290px; width: 336px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+<sc-for list="{{intoTiles}}" as="t" hint-placeholder-count="12">
+<button type="button" aria-pressed="{{t.on}}" onClick="{{t.flip}}" style="position: relative; height: 98px; padding: 0; border: 2px solid {{t.border}}; border-radius: 2px; overflow: hidden; background: #08090d">
+<img src="{{t.src}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{t.op}}">
+<span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 7px 6px; background: linear-gradient(rgba(8,9,13,0), rgba(8,9,13,.92)); color: #edf1f4; font-size: 12px; line-height: 1.2; text-align: left">{{t.mark}}{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+<p role="status" style="position: absolute; left: 54px; top: 730px; width: 336px; margin: 0; font-size: 13px; line-height: 1.45; color: #c4c9cf">{{intoNote}}</p>
+<button type="button" class="ghost" onClick="{{toFaceBack}}" style="position: absolute; left: 54px; top: 800px">back</button>
+<button type="button" class="pill" onClick="{{toPlaces}}" style="position: absolute; left: 250px; top: 796px; width: 150px">{{intoNextLabel}}</button>
+</sc-if>
+
 
 <sc-if value="{{isPlaces}}" hint-placeholder-val="{{ false }}">
 <h1 style="position: absolute; left: 54px; top: 120px; width: 340px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">WHAT ORBITS YOU?</h1>
@@ -196,7 +213,7 @@ body{margin:0;background:#000}
 </div>
 </div>
 </sc-if>
-<button type="button" class="ghost" onClick="{{toFace}}" style="position: absolute; left: 54px; top: 800px">back</button>
+<button type="button" class="ghost" onClick="{{toInto}}" style="position: absolute; left: 54px; top: 800px">back</button>
 <button type="button" class="pill" onClick="{{placesContinue}}" style="position: absolute; left: 250px; top: 796px; width: 150px">{{placesNextLabel}}</button>
 <sc-if value="{{tuneOpen}}" hint-placeholder-val="{{ false }}">
 <div role="dialog" aria-label="fine-tune {{tuneName}}" style="position: absolute; left: 424px; top: 84px; width: 600px; height: 800px; background: #08090d; border: 1px solid rgba(237,241,244,.18); border-radius: 16px; z-index: 2">
@@ -360,19 +377,18 @@ body{margin:0;background:#000}
 <button type="button" class="pill">save a picture of my orbit</button>
 <button type="button" onClick="{{restart}}" style="min-height: 48px; padding: 0 26px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 15px; font-weight: 500">start over</button>
 </div>
-<button type="button" class="rise" onClick="{{openHello}}" aria-label="play a hello from nicole" style="position: absolute; left: 1196px; top: 660px; width: 200px; padding: 0; border: 0; background: transparent; color: #edf1f4; text-align: center; animation-delay: 3.4s">
+<button type="button" class="rise" onClick="{{openHello}}" aria-label="open a note from nicole" style="position: absolute; left: 1196px; top: 660px; width: 200px; padding: 0; border: 0; background: transparent; color: #edf1f4; text-align: center; animation-delay: 3.4s">
 <span class="hglow" style="display: block; position: relative; width: 112px; height: 112px; margin: 0 auto; border-radius: 50%; overflow: hidden">
 <img src="./_blob/211a18c21d6dde1ba4ea8f1c383a548e" alt="" style="position: absolute; left: -244px; top: -110px; width: 600px; height: 332px">
-<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.25); font-size: 26px">▶</span>
 </span>
 <span style="display: block; margin-top: 10px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px">a hello from nicole</span>
-<span style="display: block; margin-top: 2px; font-size: 12px; color: #c4c9cf">0:40</span>
+<span style="display: block; margin-top: 2px; font-size: 12px; color: #c4c9cf">a note for now · video soon</span>
 </button>
 <sc-if value="{{helloOpen}}" hint-placeholder-val="{{ false }}">
 <div class="rise" role="dialog" aria-label="a hello from nicole" style="position: absolute; left: 960px; top: 300px; width: 440px; padding: 26px 28px; border-radius: 18px; background: rgba(8,9,13,.92); border: 1px solid rgba(237,241,244,.2)">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2.5px; color: #d39aa8">YOUR VIDEO PLAYS HERE</p>
-<p style="margin: 12px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; line-height: 1.45">“hi, it’s nicole. i made orbit because… thank you so much for being here. your orbit keeps changing as you save new things, so come back and see what moved.”</p>
-<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #c4c9cf">a short selfie video, your face in a bubble like hey clicky. it shows once, after the welcome, and lives in settings after that.</p>
+<p style="margin: 0; font-family: \'IBM Plex Mono\', monospace; font-size: 11px; letter-spacing: 2.5px; color: #d39aa8">A NOTE FROM NICOLE</p>
+<p style="margin: 12px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; line-height: 1.45">“hi, it’s nicole. thank you so much for being here. your orbit keeps changing as you save new things, so come back and see what moved.”</p>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #c4c9cf">her video hello is on its way. you’ll find it in settings when it lands.</p>
 <button type="button" class="ghost" onClick="{{closeHello}}" style="margin-top: 6px">close</button>
 </div>
 </sc-if>
@@ -427,14 +443,20 @@ const pic = (i) => './_blob/' + ART[((i % 8) + 8) % 8];
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', voice: 'heart', hello: false, skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', listening: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null };
+this.state = { step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', voice: 'heart', hello: false, skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', listening: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null, into: [], intoFull: false };
 this.timers = [];
 this.lastKey = '';
 }
-componentWillUnmount() { this.timers.forEach(clearTimeout); this.stopVoice(); if (this.sets) Object.values(this.sets).forEach((set) => Object.values(set).forEach((u) => URL.revokeObjectURL(u))); }
+componentWillUnmount() { if (this.onTyping) document.removeEventListener('input', this.onTyping, true); this.timers.forEach(clearTimeout); this.stopVoice(); if (this.sets) Object.values(this.sets).forEach((set) => Object.values(set).forEach((u) => URL.revokeObjectURL(u))); }
 later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
 stopVoice() { if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; } }
 componentDidMount() {
+this.onTyping = (e) => {
+const t = e.target; if (!t || !/^(INPUT|TEXTAREA)$/.test(t.tagName) || /^(checkbox|radio|range|file|button)$/.test(t.type)) return;
+this.typingUntil = Date.now() + 1300; const n = (this.typeN || 0) + 1; this.typeN = n;
+this.later(1350, () => { if (this.typeN === n) this.setState({ typedAt: Date.now() }); });
+};
+document.addEventListener('input', this.onTyping, true);
 this.sets = {};
 const load = (who, url) => fetch(url).then((res) => res.json()).then((data) => {
 const urls = {};
@@ -445,7 +467,8 @@ urls[k] = URL.createObjectURL(new Blob([bytes], { type: data.type }));
 });
 this.sets[who] = urls;
 }).catch(() => { this.sets[who] = {}; });
-load('heart', './_blob/6497c5a2eb78eda646be908de086778c');
+load('heart', './_blob/bf488364b252634df91e879bad4f0f7a');
+fetch('./_blob/da569233cba6f9dc639be49b6051322c').then((res) => res.json()).then((d) => { this.intoPics = d.into || []; this.setState({ intoReady: true }); }).catch(() => { this.intoPics = []; });
 }
 play(nums) {
 if (!this.state.guide) return;
@@ -516,9 +539,21 @@ userTaken() { return ['maya', 'orbit', 'nicole', 'admin', 'test', 'hello'].inclu
 emailOk() { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(this.state.email.trim()); }
 spotOk() { return this.userOk() && this.emailOk() && this.state.pass.length >= 8; }
 userOk() { if (!this.state.userMode) return false; if (this.state.userMode === 'name') return true; return /^[a-z0-9_]{3,20}$/.test(this.state.user || '') && !this.userTaken(); }
+intoPool() {
+const groups = (this.intoPics || []).filter((g) => this.state.into.includes(g.id));
+const out = [];
+for (let k = 0; k < 6 && out.length < 8; k++) groups.forEach((g) => { if (out.length < 8 && g.pics[k]) out.push(g.pics[k]); });
+return out.length ? out : null;
+}
+etherPic(i) { const p = this.intoPool(); const n = ((i % 8) + 8) % 8; return p && p[n] ? p[n] : pic(i); }
 focus() {
+const typing = this.typingUntil && Date.now() < this.typingUntil;
+if (typing && this.held && this.heldStep === this.state.step) return this.held;
+const f = this.focusNow(); this.held = f; this.heldStep = this.state.step; return f;
+}
+focusNow() {
 const s = this.state;
-const R = { choice: [46, 304, 350, 128], custom: [46, 424, 350, 84], begin: [600, 600, 240, 56], name: [46, 308, 342, 72], bday: [46, 418, 342, 68], next: [244, 790, 162, 60], age: [46, 490, 342, 72], pass: [46, 618, 350, 84], email: [46, 532, 350, 80], choose: [46, 318, 186, 72], pin: [46, 478, 350, 90], placeBtn: [46, 492, 236, 64], grid: [46, 262, 350, 196], gridNext: [46, 262, 350, 600], preview: [418, 100, 1006, 780], read: [610, 630, 220, 68], finale: [0, 60, 1440, 840] };
+const R = { into: [46, 282, 350, 432], choice: [46, 304, 350, 128], custom: [46, 424, 350, 84], begin: [600, 600, 240, 56], name: [46, 308, 342, 72], bday: [46, 418, 342, 68], next: [244, 790, 162, 60], age: [46, 490, 342, 72], pass: [46, 618, 350, 84], email: [46, 532, 350, 80], choose: [46, 318, 186, 72], pin: [46, 478, 350, 90], placeBtn: [46, 492, 236, 64], grid: [46, 262, 350, 196], gridNext: [46, 262, 350, 600], preview: [418, 100, 1006, 780], read: [610, 630, 220, 68], finale: [0, 60, 1440, 840] };
 const out = (key, r, doLine, say, extra) => Object.assign({ key, r: R[r], doLine, say }, extra || {});
 if (s.step === 'intro') return out('intro', 'begin', 'tap “make your own orbit”', 'hi. i’m your guide. follow my glow and i’ll show you around.');
 if (s.step === 'name' && !s.greeted) return out('hello', 'name', 'hi, i’m your guide', 'i can talk you through it, or you can go on your own.', { clips: ['73'], dimLevel: 0.3 });
@@ -534,7 +569,7 @@ if (s.step === 'spot') {
 if (!s.userMode) return out('userChoice', 'choice', 'choose your username', 'how should friends find you? use your name, or make up your own username.', { clips: ['69'] });
 if (!this.userOk()) return this.userTaken() ? out('userTaken', 'custom', 'that one’s taken', 'that one’s taken. try one of these.', { clips: ['21'] }) : out('userCustom', 'custom', 'type your username', 'make it yours. letters, numbers and underscores.', { clips: ['70'] });
 if (!this.emailOk() || (s.emailIdle === false && !s.pass)) return out('email', 'email', 'add your email', 'now add your email, so you can always get back in.', { clips: ['07'] });
-if (s.pass.length < 8) return out('pass', 'pass', 'add a password', 'and a password, at least eight characters. made up is fine here.');
+if (s.pass.length < 8) return out('pass', 'pass', 'add a password', 'and a password, at least eight characters. made up is fine here.', { clips: ['83'] });
 return out('spotNext', 'next', 'tap continue', 'saved. from here, your orbit saves as you build it.');
 }
 if (s.step === 'face') {
@@ -542,13 +577,14 @@ if (!s.faceOn) return out('choose', 'choose', 'tap “choose a photo”', 'now y
 if (!s.faceDone) return out('reveal', 'preview', 'there you are', 'there you are.', { dimLevel: 0.15 });
 return out('faceNext', 'next', 'tap continue', 'beautiful. now let’s fill your rings.');
 }
+if (s.step === 'into') return s.into.length >= 5 ? out('intoNext', 'next', 'tap continue', 'nice picks. tap continue when you’re ready.', { clips: ['85'] }) : out('into', 'into', 'pick what you’re into', 'what are you into? pick up to five, and i’ll fill your ether with things that fit.', { clips: ['84'] });
 if (s.step === 'places') {
 const P = PLACES.find((q) => q.id === s.place);
 if (s.tuning) return Object.assign(out('tuning', 'next', 'switch off what you don’t want', 'switch off anything you don’t want. you can change it any time in settings.', { clips: s.tuneCount === 1 ? ['72'] : [] }), { r: [440, 204, 568, 104], dimLevel: 0.35 });
 if (s.emptyAsk) return Object.assign(out('emptyAsk', 'next', 'pick a couple?', 'your orbit is empty. pick a couple from the ether, so you don’t start in the dark.', { clips: ['82'] }), { r: [46, 590, 350, 140] });
 if (s.scanned && !s.scanDone) return out('flying', 'preview', 'here it comes', 'here it comes.', { dimLevel: 0.15 });
 if (P && s.fail[P.id] && !s.added.includes(P.id)) { const f = s.fail[P.id]; return out('fail-' + f + '-' + P.id, 'pin', f === 'isyou' ? 'is this you?' : f === 'noanswer' ? 'try again in a moment' : f === 'notme' ? 'paste your profile link' : 'check the link', f === 'isyou' ? 'is this you? open the profile to check. if it isn’t, paste your profile link instead.' : f === 'noanswer' ? 'it didn’t answer yet. your other places are fine. try again in a moment.' : f === 'wrong' ? 'that link doesn’t look right. paste the whole link.' : f === 'notme' ? 'on spotify, open your profile, tap the three dots, then share, then copy link to profile.' : 'nothing public came back. check the spelling, or paste the full link.', { clips: f === 'isyou' ? ['81'] : f === 'noanswer' ? ['79'] : f === 'wrong' ? ['80'] : f === 'notme' ? ['52'] : ['78'] }); }
-if (P && P.id === 'ether' && (!s.added.includes('ether') || s.etherMore)) return s.etherPicks.length < 2 ? Object.assign(out('etherPick', 'next', 'tap the ones you love', 'nothing to link? pick a few from the ether. keep the ones you love.', { clips: ['15'] }), { r: [46, 486, 350, 216] }) : out('etherKeep', 'next', 'tap “keep”', 'keep as many as you like. you can swap them any time.');
+if (P && P.id === 'ether' && (!s.added.includes('ether') || s.etherMore)) return s.etherPicks.length < 2 ? Object.assign(this.intoPool() ? out('etherPick', 'next', 'tap the ones you love', 'these are from the ether, picked for what you’re into. keep the ones you love.', { clips: ['86'] }) : out('etherPick', 'next', 'tap the ones you love', 'nothing to link? pick a few from the ether. keep the ones you love.', { clips: ['15'] }), { r: [46, 490, 350, 210] }) : out('etherKeep', 'next', 'tap “keep”', 'keep as many as you like. you can swap them any time.');
 if (P && !s.added.includes(P.id)) return out('place-' + P.id, P.action ? 'placeBtn' : 'pin', P.action ? 'tap “' + P.action + '”' : 'type it. it looks on its own', P.say, { clips: P.clips });
 if (s.added.length && !s.tuneSeen) { const top = 504; return Object.assign(out('tune', 'next', 'tap “fine-tune”', 'want only some of it? tap fine-tune to choose what comes in.', { clips: ['71'] }), { r: [300, top + 10, 96, 48] }); }
 if (!s.added.length) return out('pick', 'grid', 'pick a place', 'where do you keep what you love? pick a place to start. you can add more after.', { clips: ['66'] });
@@ -586,7 +622,7 @@ if (outcome !== 'found') { this.setState({ scanDone: true, scanned: false }); se
 this.setState((st) => ({ scanDone: true, scanned: false, added: st.added.includes(id) ? st.added : st.added.concat(id) }));
 });
 }
-go(step) { this.stopVoice(); this.setState({ step }); }
+go(step) { this.typingUntil = 0; this.stopVoice(); this.setState({ step }); }
 renderVals() {
 const s = this.state;
 const f = this.focus();
@@ -599,7 +635,7 @@ const bubY = Math.min(preview ? (f.key === 'reading' ? 620 : (f.key === 'finale'
 const a = this.age(s.birthday);
 const young = a !== null && a < 16;
 const step = s.step;
-const order = { intro: '', name: '1 OF 6 · WHO YOU ARE', spot: '2 OF 6 · CLAIM YOUR SPOT', face: '3 OF 6 · YOUR FACE', places: '4 OF 6 · YOUR PLACES', rings: '5 OF 6 · YOUR RINGS', sky: '6 OF 6 · YOUR SKY', reading: 'YOUR READING', finale: 'YOUR ORBIT' };
+const order = { intro: '', name: '1 OF 7 · WHO YOU ARE', spot: '2 OF 7 · CLAIM YOUR SPOT', face: '3 OF 7 · YOUR FACE', into: '4 OF 7 · WHAT YOU’RE INTO', places: '5 OF 7 · YOUR PLACES', rings: '6 OF 7 · YOUR RINGS', sky: '7 OF 7 · YOUR SKY', reading: 'YOUR READING', finale: 'YOUR ORBIT' };
 const art = ['abc6da6aebea909eac08ad79094239ec', '28f96c00de0a03c117bf7eac2c09180d', '8811b1b78a5c22912302a7a83ef61385', '69136329c7d3fc5a203fc499917864fa', 'c14472fbd8974e1630152b6b57cf1332', 'c69051d1deceec471758012308ffd6bd', '69af71dae5bdd9c2fafcdb82adb7d2bf', 'bb74f12ac505df4db7fa7de257a864ea'];
 const nTiles = Math.min(32, (s.added.length + (s.scanned && !s.scanDone ? 1 : 0)) * 8);
 const tiles = (step === 'places' || step === 'rings') ? Array.from({ length: nTiles }, (_, i) => {
@@ -610,7 +646,7 @@ return { src: './_blob/' + art[i % 8], x: Math.round(tx), y: Math.round(ty), fx:
 const reading = ['you collect texture before colour.', 'white, then a sudden flash of chrome.', 'you keep things that look handmade.'];
 const nameBlocked = !s.name.trim() || a === null || young;
 return {
-progress: order[step], savedNote: (step === 'face' || step === 'places' || step === 'rings' || step === 'sky') ? 'saved to @' + this.username() + ' ✓' : '',
+progress: order[step], savedNote: (step === 'face' || step === 'into' || step === 'places' || step === 'rings' || step === 'sky') ? 'saved to @' + this.username() + ' ✓' : '',
 soundLabel: s.voice === 'off' ? 'sound: off' : 'sound: on',
 muteLabel: s.voice === 'off' ? 'unmute' : 'mute', muteAria: s.voice === 'off' ? 'turn the guide’s voice on' : 'mute the guide’s voice',
 isHello: f.key === 'hello', notHello: f.key !== 'hello',
@@ -620,9 +656,9 @@ guideOn: s.guide && step !== 'intro', guideLabel: s.guide ? 'guide: on' : 'guide
 toggleGuide: () => { this.stopVoice(); this.lastKey = ''; this.setState({ guide: !s.guide, greeted: true }); },
 beginSolo: () => { this.lastKey = 'name'; this.setState({ guide: false, step: 'name' }); },
 toggleSound: () => { this.stopVoice(); this.setState({ voice: s.voice === 'off' ? 'heart' : 'off' }); },
-restart: () => { this.timers.forEach(clearTimeout); this.timers = []; this.stopVoice(); this.lastKey = ''; this.setState({ step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', hello: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null }); },
+restart: () => { this.timers.forEach(clearTimeout); this.timers = []; this.stopVoice(); this.lastKey = ''; this.setState({ step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', hello: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null, into: [], intoFull: false }); },
 showPanel: step !== 'intro' && step !== 'reading' && step !== 'finale',
-isIntro: step === 'intro', isName: step === 'name', isSpot: step === 'spot', isFace: step === 'face', isPlaces: step === 'places', isRings: step === 'rings', isReading: step === 'reading', isSky: step === 'sky', isFinale: step === 'finale',
+isIntro: step === 'intro', isName: step === 'name', isSpot: step === 'spot', isFace: step === 'face', isInto: step === 'into', isPlaces: step === 'places', isRings: step === 'rings', isReading: step === 'reading', isSky: step === 'sky', isFinale: step === 'finale',
 skyOpacity: a !== null && !young ? 0.95 : 0,
 titleText: s.name.trim() || 'your name', titleColor: s.name.trim() ? '#edf1f4' : 'rgba(237,241,244,.28)',
 noFace: !s.faceOn, faceOn: s.faceOn, tiles, showCount: (step === 'places' && (s.added.length > 0 || s.scanned)) || step === 'rings' || step === 'sky',
@@ -643,8 +679,8 @@ addedLine: s.added.length ? 'in your orbit: ' + s.added.map((id) => { const q = 
 const picking = step === 'places' && s.place === 'ether' && (!s.added.includes('ether') || s.etherMore) && !s.tuning && !(s.scanned && !s.scanDone);
 const XS = [54,140,226,312,54,140,226,312], YS = [494,494,494,494,598,598,598,598];
 return { etherPicking: picking, noneQuiet: !s.added.length && !s.emptyAsk && !picking && !(s.scanned && !s.scanDone) && !Object.values(s.fail).some((f) => f && f !== 'notme'), emptyAsk: s.emptyAsk && step === 'places',
-etherNote: s.etherPicks.length ? s.etherPicks.length + ' kept. tap more, or keep these.' : 'tap the ones you love. even two is enough.',
-etherTiles: picking ? ART.map((_, i) => { const on = s.etherPicks.includes(i); return { x: XS[i], y: YS[i], src: pic(i), on: String(on), op: on ? 1 : 0.55, border: on ? '#d39aa8' : 'transparent', mark: on ? '✓ kept' : '', kept: on, label: (on ? 'let go of ' : 'keep ') + 'picture ' + (i + 1), flip: () => this.setState((st) => ({ etherPicks: st.etherPicks.includes(i) ? st.etherPicks.filter((x) => x !== i) : st.etherPicks.concat(i) })) }; }) : [],
+etherNote: s.etherPicks.length ? s.etherPicks.length + ' kept. tap more, or keep these.' : this.intoPool() ? 'picked for what you’re into. tap the ones you love.' : 'tap the ones you love. even two is enough.',
+etherTiles: picking ? ART.map((_, i) => { const on = s.etherPicks.includes(i); return { x: XS[i], y: YS[i], src: this.etherPic(i), on: String(on), op: on ? 1 : 0.55, border: on ? '#d39aa8' : 'transparent', mark: on ? '✓ kept' : '', kept: on, label: (on ? 'let go of ' : 'keep ') + 'picture ' + (i + 1), flip: () => this.setState((st) => ({ etherPicks: st.etherPicks.includes(i) ? st.etherPicks.filter((x) => x !== i) : st.etherPicks.concat(i) })) }; }) : [],
 placesNextLabel: picking ? (s.etherPicks.length ? 'keep ' + s.etherPicks.length + ' →' : 'keep') : s.added.length ? 'continue' : 'skip for now',
 emptyPick: () => this.setState({ emptyAsk: false, place: 'ether', pin: '' }),
 emptySkip: () => { this.setState({ emptyAsk: false }); this.go('sky'); },
@@ -680,7 +716,7 @@ const rows = [], thumbs = [], ghosts = [];
 ids.forEach((id, i) => {
 const P = this.P(id), broken = failed.includes(id), scanning = !s.added.includes(id) && !broken, top = i * 70;
 rows.push({ top, name: P.name, status: scanning ? 'scanning your ' + P.name + '…' : broken ? this.failRow(id) : this.placeStatus(id), statusColor: scanning || broken ? '#c4c9cf' : '#d39aa8', canTune: !scanning, act: broken ? 'fix link' : 'fine-tune', tune: () => (broken ? this.setState({ place: id, pin: s.failText[id] || '', tuning: null }) : this.openTune(id)), label: (broken ? 'fix the link for ' : 'fine-tune ') + P.name, more: !scanning && !broken && this.count(id) > 6 ? '+' + (this.count(id) - 6) : '', moreX: 6 * (26 + 4) + 2, moreY: top + 34 + 8 });
-if (!broken) for (let k = 0; k < (scanning ? 6 : Math.min(6, this.count(id))); k++) (scanning ? ghosts : thumbs).push({ x: k * (26 + 4), y: top + 34, src: id === 'ether' ? pic(s.etherPicks[k]) : pic(i * 3 + k) });
+if (!broken) for (let k = 0; k < (scanning ? 6 : Math.min(6, this.count(id))); k++) (scanning ? ghosts : thumbs).push({ x: k * (26 + 4), y: top + 34, src: id === 'ether' ? this.etherPic(s.etherPicks[k]) : pic(i * 3 + k) });
 });
 return { shelfRows: rows, shelfThumbs: thumbs.slice(0, Math.max(0, thumbs.length)), shelfGhosts: ghosts, shelfInner: ids.length * 70 };
 })(),
@@ -710,7 +746,7 @@ const out = t.out || [];
 const N = id === 'ether' ? s.etherPicks.length : P.n;
 for (let i = 0; i < N; i++) {
 const isOut = out.includes(i), c = i % 6, r = Math.floor(i / 6);
-grid.push({ x: 24 + c * 92, y: r * (104 + 8) + 8, src: pic(id === 'ether' ? s.etherPicks[i] : i), on: String(!isOut), op: isOut ? 0.3 : 1, mark: isOut ? 'left out' : '✓', label: (isOut ? 'add ' : 'leave out ') + sing + ' ' + (i + 1), flip: () => { const now = this.tuneOf(id).out || []; this.setTune(id, { out: now.includes(i) ? now.filter((x) => x !== i) : now.concat(i) }); } });
+grid.push({ x: 24 + c * 92, y: r * (104 + 8) + 8, src: (id === 'ether' ? this.etherPic(s.etherPicks[i]) : pic(i)), on: String(!isOut), op: isOut ? 0.3 : 1, mark: isOut ? 'left out' : '✓', label: (isOut ? 'add ' : 'leave out ') + sing + ' ' + (i + 1), flip: () => { const now = this.tuneOf(id).out || []; this.setTune(id, { out: now.includes(i) ? now.filter((x) => x !== i) : now.concat(i) }); } });
 }
 inner = Math.ceil(N / 6) * (104 + 8) + 16;
 }
@@ -758,7 +794,11 @@ r.onend = () => this.setState({ listening: false });
 this.stopVoice(); r.start(); this.setState({ listening: true, micNote: '' });
 } catch (err) { this.setState({ micNote: 'talking isn’t available in this preview. type it instead.' }); }
 },
-toName: () => this.go('name'), toSpot: () => this.go('spot'), toFace: () => { if (!this.spotOk()) return; this.go('face'); }, toPlaces: () => this.go('places'),
+toName: () => this.go('name'), toSpot: () => this.go('spot'), toFace: () => { if (!this.spotOk()) return; this.go('face'); }, toPlaces: () => this.go('places'), toInto: () => this.go('into'), toFaceBack: () => this.go('face'),
+intoTiles: (this.intoPics && this.intoPics.length ? this.intoPics : []).map((g, i) => { const on = s.into.includes(g.id); return { src: g.pics[0] || pic(i), label: g.label, mark: on ? '✓ ' : '', on: String(on), border: on ? '#d39aa8' : 'rgba(237,241,244,.18)', op: on ? 1 : (s.into.length >= 5 ? 0.35 : 0.75),
+flip: () => this.setState((st) => { if (st.into.includes(g.id)) return { into: st.into.filter((x) => x !== g.id), intoFull: false }; if (st.into.length >= 5) return { intoFull: true }; return { into: st.into.concat(g.id), intoFull: false }; }) }; }),
+intoNote: s.intoFull ? 'five is the most. let one go to pick another.' : s.into.length ? s.into.length + ' of 5 · you can change these any time in settings.' : (this.intoPics && !this.intoPics.length ? 'pictures didn’t load. you can skip this.' : 'not sure? skip it. you can tell us later.'),
+intoNextLabel: s.into.length ? 'continue' : 'skip for now',
 nameHandle: this.nameHandle(), useName: String(s.userMode === 'name'), useCustom: String(s.userMode === 'custom'), useCustomBool: s.userMode === 'custom', customUser: s.user || '',
 nameOptBorder: s.userMode === 'name' ? '#d39aa8' : 'rgba(237,241,244,.25)', nameOptBg: s.userMode === 'name' ? 'rgba(124,64,80,.45)' : 'transparent',
 customOptBorder: s.userMode === 'custom' ? '#d39aa8' : 'rgba(237,241,244,.25)', customOptBg: s.userMode === 'custom' ? 'rgba(124,64,80,.45)' : 'transparent',
