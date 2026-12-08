@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>orbit · onboarding run-through (staging)</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.demo-bar{position:fixed;z-index:50;right:10px;bottom:8px;display:flex;gap:14px;font:12px Inter,system-ui,sans-serif}
+.demo-bar a{color:rgba(196,201,207,.75);text-decoration:underline}
+.demo-bar a:focus-visible{outline:2px solid #d39aa8;outline-offset:2px}
+.demo-bar[hidden]{display:none}
+#err{color:#edf1f4;font:15px Inter,system-ui,sans-serif;padding:24px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<nav class="demo-bar" id="bar" aria-label="run-through options" hidden>
+  <a id="swap" href="#"></a>
+  <a href="../">back to the sandbox</a>
+</nav>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('v');
+  const phone = wanted ? wanted === 'phone' : window.innerWidth < 760;
+  const file = phone ? 'PhoneWalkthrough.dc.html' : 'Walkthrough.dc.html';
+  const W = phone ? 390 : 1440;
+  const H = phone ? 844 : 900;
+  const stage = document.getElementById('stage');
+
+  let src;
+  try {
+    const res = await fetch(file, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    src = await res.text();
+  } catch (e) {
+    stage.innerHTML = '<p id="err">the run-through could not load. try reloading the page.</p>';
+    return;
+  }
+
+  const doc = new DOMParser().parseFromString(src, 'text/html');
+  const dc = doc.querySelector('x-dc');
+  const helmet = dc.querySelector('helmet');
+  if (helmet) { [...helmet.children].forEach((n) => document.head.appendChild(n.cloneNode(true))); helmet.remove(); }
+  const code = src.split('data-dc-script')[1].replace(/^[^>]*>/, '').split('<\/script>')[0];
+  const tpl = [...dc.childNodes];
+
+  // --- tiny template renderer: {{holes}}, <sc-if>, <sc-for>, on* handlers ---
+  const get = (scope, path) => path.trim().split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+  const sub = (str, scope) => str.replace(/\{\{([^}]*)\}\}/g, (_, p) => { const v = get(scope, p); return v == null ? '' : String(v); });
+  function build(nodes, scope, parent) {
+    for (const n of nodes) {
+      if (n.nodeType === 3) { parent.appendChild(document.createTextNode(sub(n.textContent, scope))); continue; }
+      if (n.nodeType !== 1) continue;
+      const tag = n.tagName.toLowerCase();
+      if (tag === 'script') continue;
+      if (tag === 'sc-if') { const p = /\{\{([^}]*)\}\}/.exec(n.getAttribute('value'))[1]; if (get(scope, p)) build([...n.childNodes], scope, parent); continue; }
+      if (tag === 'sc-for') { const p = /\{\{([^}]*)\}\}/.exec(n.getAttribute('list'))[1]; const as = n.getAttribute('as'); (get(scope, p) || []).forEach((it) => build([...n.childNodes], Object.assign(Object.create(scope), { [as]: it }), parent)); continue; }
+      const el = document.createElement(tag);
+      el.__h = {};
+      for (const a of n.attributes) {
+        if (/^on/i.test(a.name) && /\{\{/.test(a.value)) {
+          const fn = get(scope, /\{\{([^}]*)\}\}/.exec(a.value)[1]);
+          const ev = a.name.slice(2).toLowerCase();
+          if (typeof fn === 'function') el.__h[ev === 'change' ? 'input' : ev] = fn;
+          continue;
+        }
+        if (a.name.startsWith('hint-')) continue;
+        if (a.name === 'disabled' || a.name === 'checked') { if (sub(a.value, scope) === 'true') el.setAttribute(a.name, ''); continue; }
+        el.setAttribute(a.name, sub(a.value, scope));
+      }
+      build([...n.childNodes], scope, el);
+      parent.appendChild(el);
+    }
+  }
+
+  // --- patch the page in place, so typing, focus, scroll and animations survive each update ---
+  function bind(el, handlers) {
+    el.__h = handlers || {};
+    el.__bound = el.__bound || {};
+    for (const ev of Object.keys(el.__h)) {
+      if (el.__bound[ev]) continue;
+      el.__bound[ev] = true;
+      el.addEventListener(ev, (e) => { const fn = el.__h[ev]; if (fn) fn(e); });
+    }
+  }
+  function syncAttrs(el, next) {
+    for (const a of [...el.attributes]) if (!next.hasAttribute(a.name)) el.removeAttribute(a.name);
+    for (const a of next.attributes) if (el.getAttribute(a.name) !== a.value) el.setAttribute(a.name, a.value);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      const v = next.getAttribute('value') || '';
+      if (el.type !== 'file' && el.value !== v && next.hasAttribute('value')) el.value = v;
+      el.disabled = next.hasAttribute('disabled');
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = next.hasAttribute('checked');
+    }
+    if (el.tagName === 'BUTTON') el.disabled = next.hasAttribute('disabled');
+  }
+  function fresh(node) {
+    if (node.nodeType === 1) { bind(node, node.__h); node.querySelectorAll('*').forEach((c) => bind(c, c.__h)); }
+    return node;
+  }
+  function morph(parent, nextKids) {
+    const old = [...parent.childNodes];
+    nextKids.forEach((nk, i) => {
+      const ok = old[i];
+      if (!ok) { parent.appendChild(fresh(nk)); return; }
+      const same = ok.nodeType === nk.nodeType && (ok.nodeType !== 1 || (ok.tagName === nk.tagName && (ok.id || '') === (nk.id || '')));
+      if (!same) { parent.replaceChild(fresh(nk), ok); return; }
+      if (ok.nodeType === 3) { if (ok.nodeValue !== nk.nodeValue) ok.nodeValue = nk.nodeValue; return; }
+      if (ok.nodeType !== 1) return;
+      syncAttrs(ok, nk);
+      bind(ok, nk.__h);
+      morph(ok, [...nk.childNodes]);
+    });
+    for (let i = old.length - 1; i >= nextKids.length; i--) old[i].remove();
+  }
+
+  window.DCLogic = class {
+    constructor(p) { this.props = p || {}; }
+    setState(u) { const v = typeof u === 'function' ? u(this.state) : u; this.state = Object.assign({}, this.state, v); schedule(); }
+  };
+  let C;
+  try { C = new Function(code + '; return Component;')(); } catch (e) {
+    stage.innerHTML = '<p id="err">the run-through could not start. try reloading the page.</p>';
+    return;
+  }
+  const comp = new C({});
+  let queued = false;
+  function schedule() { if (queued) return; queued = true; queueMicrotask(() => { queued = false; render(); }); }
+  function render() {
+    const tmp = document.createElement('div');
+    build(tpl, comp.renderVals(), tmp);
+    morph(stage, [...tmp.childNodes]);
+  }
+
+  function fit() {
+    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    stage.style.width = W + 'px';
+    stage.style.height = H + 'px';
+    stage.style.transform = 'translate(' + Math.max(0, (window.innerWidth - W * s) / 2) + 'px,' + Math.max(0, (window.innerHeight - H * s) / 2) + 'px) scale(' + s + ')';
+    // the small links only show where there is spare room beside the frame
+    const bar = document.getElementById('bar');
+    bar.hidden = window.innerWidth - W * s < 220 && window.innerHeight - H * s < 60;
+  }
+  const swap = document.getElementById('swap');
+  swap.textContent = phone ? 'see it on desktop' : 'see it on a phone';
+  swap.href = '?v=' + (phone ? 'desktop' : 'phone');
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeunload', () => { if (comp.componentWillUnmount) comp.componentWillUnmount(); });
+  fit();
+  render();
+  if (comp.componentDidMount) comp.componentDidMount();
+  window.comp = comp;
+  window.ready = true;
+})();
+</script>
+</body>
+</html>

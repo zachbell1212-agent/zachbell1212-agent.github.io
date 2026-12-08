@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walkthrough: set up your orbit with the guide star</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.wt *{box-sizing:border-box}
+.wt input{background:transparent;border:0;border-bottom:1px solid rgba(237,241,244,.4);color:#edf1f4;padding:8px 0 10px;width:100%;color-scheme:dark}
+.wt input:focus{outline:none;border-bottom-color:#d39aa8}
+.wt input::placeholder{color:rgba(237,241,244,.35)}
+.wt button{cursor:pointer;font-family:Inter,sans-serif}
+.pill{min-height:44px;padding:0 22px;border-radius:2px;border:0;background:#7c4050;color:#fff;font-size:14px;font-weight:500}
+.ghost{background:transparent;border:0;color:#c4c9cf;text-decoration:underline;font-size:14px;padding:10px 0}
+.mv{transition:left .8s cubic-bezier(.4,0,.2,1),top .8s cubic-bezier(.4,0,.2,1),width .8s cubic-bezier(.4,0,.2,1),height .8s cubic-bezier(.4,0,.2,1)}
+.fade{transition:opacity 2.4s ease}
+@keyframes reveal{from{opacity:0;transform:scale(1.06);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fly{from{opacity:0;transform:translate(var(--fx),var(--fy)) scale(1.8)}to{opacity:1;transform:none}}
+@keyframes pull{from{transform:scale(2.3)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px rgba(211,154,168,.9),0 0 18px rgba(211,154,168,.45)}50%{box-shadow:0 0 0 1px rgba(211,154,168,.9),0 0 30px rgba(211,154,168,.7)}}
+.reveal{animation:reveal 1.6s ease both}
+.fly{animation:fly 1.1s cubic-bezier(.2,.7,.2,1) both}
+.pull{animation:pull 2.6s cubic-bezier(.3,0,.1,1) both}
+.rise{animation:rise .9s ease both}
+.spot{animation:glow 2.4s ease-in-out infinite}
+.hglow{animation:glow 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.mv,.fade{transition:none}.reveal,.fly,.pull,.rise,.spot,.hglow{animation:none}}
+</style>
+</helmet>
+<div class="wt" style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #000; color: #edf1f4; font-family: Inter, system-ui, sans-serif">
+
+<header style="position: absolute; left: 0; top: 0; right: 0; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; border-bottom: 1px solid rgba(237,241,244,.14); z-index: 1">
+<span style="font-family: 'Climate Crisis', sans-serif; font-size: 30px">ORBIT</span>
+<span style="display: flex; align-items: center; gap: 20px; font-size: 12px">
+<span style="letter-spacing: 2.5px; color: #c4c9cf">{{progress}}</span>
+<span style="font-size: 12px; color: #d39aa8">{{savedNote}}</span>
+<sc-if value="{{guideOn}}" hint-placeholder-val="{{ true }}"><button type="button" class="ghost" onClick="{{toggleSound}}" style="font-size: 12px; min-height: 44px">{{soundLabel}}</button></sc-if>
+<button type="button" class="ghost" onClick="{{toggleGuide}}" style="font-size: 12px; min-height: 44px">{{guideLabel}}</button>
+<button type="button" class="ghost" onClick="{{restart}}" style="font-size: 12px; min-height: 44px">start over</button>
+</span>
+</header>
+
+<sc-if value="{{showPanel}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 402px; top: 60px; bottom: 0; border-left: 1px solid rgba(237,241,244,.14)"></div>
+<span style="position: absolute; left: 424px; top: 82px; font-size: 12px; letter-spacing: 2.5px; color: #c4c9cf">LIVE PREVIEW</span>
+<img class="fade" src="./_blob/7bd947efc8e9bd99401b7b2128e1ce13" alt="" style="position: absolute; left: 403px; top: 120px; width: 1037px; height: 790px; object-fit: cover; opacity: {{skyOpacity}}">
+<div style="position: absolute; left: 434px; top: 112px; width: 640px; font-family: 'Climate Crisis', sans-serif; font-size: 44px; line-height: 1.05; text-transform: uppercase; color: {{titleColor}}; border-bottom: 1px dashed rgba(237,241,244,.3); padding-bottom: 6px">{{titleText}}</div>
+<sc-if value="{{noFace}}" hint-placeholder-val="{{ true }}">
+<img src="./_blob/2f15f6ea362333c6bd21acef229559c7" alt="Your planet, empty" style="position: absolute; left: 540px; top: 270px; width: 760px; height: 420px; mix-blend-mode: screen">
+</sc-if>
+<sc-if value="{{faceOn}}" hint-placeholder-val="{{ false }}">
+<img class="reveal" src="./_blob/211a18c21d6dde1ba4ea8f1c383a548e" alt="Your face in the middle of your planet" style="position: absolute; left: 540px; top: 270px; width: 760px; height: 420px; mix-blend-mode: screen">
+</sc-if>
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="0">
+<img class="{{t.cls}}" src="{{t.src}}" alt="" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 38px; height: 50px; object-fit: cover; border-radius: 2px; --fx: {{t.fx}}px; --fy: {{t.fy}}px; animation-delay: {{t.delay}}s">
+</sc-for>
+<sc-for list="{{skyMarks}}" as="m" hint-placeholder-count="0">
+<span class="rise" aria-hidden="true" style="position: absolute; left: {{m.x}}px; top: {{m.y}}px; width: {{m.d}}px; height: {{m.d}}px; border-radius: 50%; background: #fff; border: {{m.ring}}; box-shadow: 0 0 12px 4px rgba(211,154,168,.7)"></span>
+<span class="rise" style="position: absolute; left: {{m.lx}}px; top: {{m.ly}}px; font-size: 12px; color: #edf1f4; white-space: nowrap; text-shadow: 0 1px 4px #000">{{m.label}}</span>
+</sc-for>
+<sc-if value="{{showCount}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="position: absolute; left: 434px; top: 196px; font-size: 14px; color: #c4c9cf">{{countLine}}</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ false }}">
+<img src="./_blob/c81853ad7161710f084bd38f56b01c50" alt="" style="position: absolute; left: 0; top: 60px; width: 1440px; height: 840px; object-fit: cover; opacity: .35">
+<div style="position: absolute; left: 0; right: 0; top: 330px; text-align: center">
+<h1 style="margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 64px">WHAT ORBITS YOU?</h1>
+<p style="margin: 14px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; color: #c4c9cf">a living portrait of your taste. it takes about two minutes.</p>
+</div>
+<button type="button" class="pill" onClick="{{begin}}" style="position: absolute; left: 600px; top: 600px; width: 240px; height: 56px">make your own orbit</button>
+</sc-if>
+
+<sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; left: 54px; top: 120px; width: 340px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">WHAT DO PEOPLE CALL YOU?</h1>
+<p style="position: absolute; left: 54px; top: 222px; width: 330px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">every universe needs a center. let’s start with yours.</p>
+<label for="wtName" style="position: absolute; left: 54px; top: 296px; font-size: 12px; letter-spacing: 2.5px; color: #c4c9cf">YOUR NAME</label>
+<input id="wtName" type="text" autocomplete="name" maxlength="60" placeholder="first and last, or just one" value="{{name}}" onChange="{{onName}}" style="position: absolute; left: 54px; top: 316px; width: 230px; height: 56px; font-family: 'Playfair Display', serif; font-size: 24px">
+<button type="button" onClick="{{listen}}" aria-label="Say your name" style="position: absolute; left: 296px; top: 322px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 13px; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#edf1f4" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>{{micLabel}}</button>
+<p style="position: absolute; left: 54px; top: 378px; width: 330px; margin: 0; font-size: 12px; color: #d39aa8">{{micNote}}</p>
+<label for="wtBday" style="position: absolute; left: 54px; top: 406px; font-size: 12px; letter-spacing: 2.5px; color: #c4c9cf">YOUR BIRTHDAY</label>
+<input id="wtBday" type="date" autocomplete="bday" value="{{birthday}}" onChange="{{onBday}}" style="position: absolute; left: 54px; top: 426px; width: 326px; height: 52px; font-size: 18px">
+<p style="position: absolute; left: 54px; top: 498px; width: 326px; margin: 0; font-size: 14px; line-height: 1.5; color: {{ageColor}}">{{ageNote}}</p>
+<button type="button" class="pill" onClick="{{toSpot}}" disabled="{{nameBlocked}}" style="position: absolute; left: 250px; top: 796px; width: 150px; opacity: {{nameOpacity}}">continue</button>
+</sc-if>
+
+<sc-if value="{{isSpot}}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; left: 54px; top: 120px; width: 340px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">CLAIM YOUR SPOT.</h1>
+<p style="position: absolute; left: 54px; top: 204px; width: 330px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">hi, {{first}}. how should friends find you?</p>
+<p style="position: absolute; left: 54px; top: 290px; margin: 0; font-size: 12px; letter-spacing: 2.5px; color: #c4c9cf">YOUR USERNAME</p>
+<div role="radiogroup" aria-label="your username" style="position: absolute; left: 54px; top: 312px; width: 336px; display: flex; flex-direction: column; gap: 8px">
+<button type="button" role="radio" aria-checked="{{useName}}" onClick="{{chooseName}}" style="height: 52px; padding: 0 18px; border-radius: 12px; border: 1px solid {{nameOptBorder}}; background: {{nameOptBg}}; color: #edf1f4; text-align: left; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">use my name <span style="color: #c4c9cf">· @{{nameHandle}}</span></button>
+<button type="button" role="radio" aria-checked="{{useCustom}}" onClick="{{chooseCustom}}" style="height: 52px; padding: 0 18px; border-radius: 12px; border: 1px solid {{customOptBorder}}; background: {{customOptBg}}; color: #edf1f4; text-align: left; font-size: 15px">make my own</button>
+</div>
+<sc-if value="{{useCustomBool}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; left: 54px; top: 446px; font-size: 18px; color: #c4c9cf">@</span>
+<input id="wtUser" type="text" aria-label="your own username" placeholder="yourname" value="{{customUser}}" onChange="{{onUser}}" style="position: absolute; left: 74px; top: 432px; width: 306px; height: 48px; font-size: 18px">
+</sc-if>
+<p style="position: absolute; left: 54px; top: 488px; width: 336px; margin: 0; font-size: 13px; color: {{userNoteColor}}">{{userNote}}</p>
+<label for="wtEmail" style="position: absolute; left: 54px; top: 542px; font-size: 12px; letter-spacing: 2.5px; color: #c4c9cf">EMAIL</label>
+<input id="wtEmail" type="email" placeholder="you@example.com" value="{{email}}" onChange="{{onEmail}}" style="position: absolute; left: 54px; top: 560px; width: 326px; height: 48px; font-size: 18px">
+<label for="wtPass" style="position: absolute; left: 54px; top: 628px; font-size: 12px; letter-spacing: 2.5px; color: #c4c9cf">PASSWORD</label>
+<input id="wtPass" type="password" value="{{pass}}" onChange="{{onPass}}" placeholder="at least 8 characters · made up is fine here" autocomplete="off" style="position: absolute; left: 54px; top: 646px; width: 326px; height: 48px; font-size: 16px">
+<p style="position: absolute; left: 54px; top: 714px; width: 326px; margin: 0; font-size: 12px; line-height: 1.5; color: rgba(196,201,207,.8)">we’ll email you a link to confirm it. you can keep going meanwhile. (preview: nothing is sent or saved.)</p>
+<button type="button" class="ghost" onClick="{{toName}}" style="position: absolute; left: 54px; top: 800px">back</button>
+<button type="button" class="pill" onClick="{{toFace}}" disabled="{{spotBlocked}}" style="position: absolute; left: 250px; top: 796px; width: 150px; opacity: {{spotOpacity}}">continue</button>
+</sc-if>
+
+<sc-if value="{{isFace}}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; left: 54px; top: 120px; width: 340px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">NOW, YOUR FACE.</h1>
+<p style="position: absolute; left: 54px; top: 204px; width: 330px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">you sit at the heart of your orbit.</p>
+<button type="button" onClick="{{chooseFace}}" style="position: absolute; left: 54px; top: 326px; width: 170px; height: 56px; border: 0; background: #edf1f4; color: #08090d; font-size: 15px">choose a photo</button>
+<p style="position: absolute; left: 54px; top: 400px; width: 326px; margin: 0; font-size: 13px; line-height: 1.5; color: #c4c9cf">{{faceNote}}</p>
+<button type="button" class="ghost" onClick="{{toSpot}}" style="position: absolute; left: 54px; top: 800px">back</button>
+<button type="button" class="pill" onClick="{{toPlaces}}" style="position: absolute; left: 250px; top: 796px; width: 150px">continue</button>
+</sc-if>
+
+<sc-if value="{{isPlaces}}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; left: 54px; top: 120px; width: 340px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">WHAT ORBITS YOU?</h1>
+<p style="position: absolute; left: 54px; top: 204px; width: 330px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">pick where you keep what you love. add as many as you like.</p>
+<div style="position: absolute; left: 54px; top: 270px; width: 336px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="12">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 40px; border-radius: 2px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: #edf1f4; font-size: 13px; padding: 0 6px; white-space: nowrap">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hasPlace}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{placeTyped}}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 560px; top: 84px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(196,201,207,.6)">preview: type “nobody” or “slow” to see a scan that fails.</p>
+<label for="wtPin" style="position: absolute; left: 54px; top: 484px; font-size: 12px; letter-spacing: 2.5px; color: #c4c9cf">{{placeLabel}}</label>
+<input id="wtPin" type="text" value="{{pin}}" onChange="{{onPin}}" placeholder="{{placeHolder}}" style="position: absolute; left: 54px; top: 504px; width: {{pinW}}px; height: 56px; font-size: 18px">
+<sc-if value="{{scanAgain}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="pill" onClick="{{scan}}" style="position: absolute; left: 286px; top: 508px; width: 100px; padding: 0">scan again</button>
+</sc-if>
+</sc-if>
+<sc-if value="{{placeButton}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="pill" onClick="{{scan}}" style="position: absolute; left: 54px; top: 500px; width: 220px">{{placeAction}}</button>
+</sc-if>
+<p style="position: absolute; left: 54px; top: 580px; width: 336px; margin: 0; font-size: 13px; line-height: 1.5; color: {{hintColor}}">{{placeHint}}</p>
+</sc-if>
+<sc-if value="{{failBtns}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 54px; top: 642px; width: 336px; display: flex; gap: 8px">
+<button type="button" onClick="{{failGoA}}" style="flex: 1; height: 40px; padding: 0 10px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 13px; font-weight: 500; white-space: nowrap">{{failA}}</button>
+<button type="button" onClick="{{failGoB}}" style="flex: 1; height: 40px; padding: 0 10px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 13px; font-weight: 500; white-space: nowrap">{{failB}}</button>
+</div>
+</sc-if>
+<sc-if value="{{placeConnect}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="ghost" onClick="{{connectIg}}" style="position: absolute; left: 54px; top: 566px; min-height: 44px; color: #edf1f4">or connect your instagram account →</button>
+<p style="position: absolute; left: 54px; top: 612px; width: 336px; margin: 0; font-size: 12px; line-height: 1.5; color: #c4c9cf">a creator or business account. no posts come in until you choose them.</p>
+</sc-if>
+<sc-if value="{{noneQuiet}}" hint-placeholder-val="{{ true }}">
+<p style="position: absolute; left: 54px; top: 690px; width: 336px; margin: 0; font-size: 13px; line-height: 1.6; color: #c4c9cf">not ready? skip for now. you can fill your orbit any time.</p>
+</sc-if>
+<sc-if value="{{etherPicking}}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 54px; top: 470px; width: 336px; margin: 0; font-size: 13px; line-height: 1.5; color: #c4c9cf">{{etherNote}}</p>
+<sc-for list="{{etherTiles}}" as="e" hint-placeholder-count="8">
+<button type="button" aria-pressed="{{e.on}}" aria-label="{{e.label}}" onClick="{{e.flip}}" style="position: absolute; left: {{e.x}}px; top: {{e.y}}px; width: 78px; height: 96px; padding: 0; border: 2px solid {{e.border}}; border-radius: 6px; overflow: hidden; background: #08090d">
+<img src="{{e.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: {{e.op}}">
+<sc-if value="{{e.kept}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 5px; bottom: 5px; padding: 1px 7px; border-radius: 2px; background: rgba(8,9,13,.8); color: #edf1f4; font-size: 11px">{{e.mark}}</span></sc-if>
+</button>
+</sc-for>
+<p style="position: absolute; left: 54px; top: 706px; width: 336px; margin: 0; font-size: 12px; line-height: 1.5; color: rgba(196,201,207,.8)">they land in a ring called saved finds. swap them any time.</p>
+</sc-if>
+<sc-if value="{{emptyAsk}}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 54px; top: 600px; width: 336px; margin: 0; font-size: 14px; line-height: 1.5; color: #edf1f4">your orbit is empty. pick a couple from the ether so you don’t start in the dark. you can swap them any time.</p>
+<button type="button" onClick="{{emptyPick}}" style="position: absolute; left: 54px; top: 672px; width: 200px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(237,241,244,.4); border-radius: 2px; background: transparent; color: #edf1f4; font-size: 14px; font-weight: 500">pick from the ether</button>
+<button type="button" class="ghost" onClick="{{emptySkip}}" style="position: absolute; left: 270px; top: 676px; min-height: 44px">skip anyway</button>
+</sc-if>
+<sc-if value="{{hasShelf}}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 54px; top: {{shelfTop}}px; margin: 0; font-size: 11px; letter-spacing: 2.5px; color: #c4c9cf">COMING IN TO YOUR ORBIT</p>
+<div role="list" aria-label="coming in to your orbit" style="position: absolute; left: 54px; top: {{shelfTop}}px; margin-top: 18px; width: 336px; height: {{shelfH}}px; overflow-y: auto">
+<div style="position: relative; height: {{shelfInner}}px">
+<sc-for list="{{shelfRows}}" as="row" hint-placeholder-count="1">
+<div role="listitem" style="position: absolute; left: 0; top: {{row.top}}px; width: 336px; height: 70px; border-top: 1px solid rgba(237,241,244,.14)">
+<span style="position: absolute; left: 0; top: 9px; width: 244px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px"><strong style="font-weight: 500">{{row.name}}</strong> <span style="font-size: 12px; color: {{row.statusColor}}">{{row.status}}</span></span>
+<sc-if value="{{row.canTune}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{row.tune}}" aria-label="{{row.label}}" style="position: absolute; left: 252px; top: 14px; width: 84px; height: 44px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 13px; font-weight: 500; padding: 0">{{row.act}}</button>
+<span style="position: absolute; left: {{row.moreX}}px; top: 42px; font-size: 11px; color: #c4c9cf">{{row.more}}</span>
+</sc-if>
+</div>
+</sc-for>
+<sc-for list="{{shelfThumbs}}" as="t" hint-placeholder-count="6">
+<img src="{{t.src}}" alt="" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 26px; height: 32px; object-fit: cover; border-radius: 2px; pointer-events: none">
+</sc-for>
+<sc-for list="{{shelfGhosts}}" as="g" hint-placeholder-count="0">
+<span aria-hidden="true" style="position: absolute; left: {{g.x}}px; top: {{g.y}}px; width: 26px; height: 32px; border-radius: 2px; background: rgba(237,241,244,.1)"></span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<button type="button" class="ghost" onClick="{{toFace}}" style="position: absolute; left: 54px; top: 800px">back</button>
+<button type="button" class="pill" onClick="{{placesContinue}}" style="position: absolute; left: 250px; top: 796px; width: 150px">{{placesNextLabel}}</button>
+<sc-if value="{{tuneOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="fine-tune {{tuneName}}" style="position: absolute; left: 424px; top: 84px; width: 600px; height: 800px; background: #08090d; border: 1px solid rgba(237,241,244,.18); border-radius: 16px; z-index: 2">
+<p style="position: absolute; left: 24px; top: 22px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2.5px; color: #d39aa8">FINE-TUNE</p>
+<p style="position: absolute; left: 24px; top: 40px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-size: 28px; text-transform: uppercase">{{tuneName}}</p>
+<p style="position: absolute; left: 24px; top: 86px; margin: 0; font-size: 13px; color: #d39aa8">{{tuneStatus}}</p>
+<button type="button" class="pill" onClick="{{closeTune}}" style="position: absolute; left: 476px; top: 24px; width: 100px; padding: 0">done</button>
+<div style="position: absolute; left: 0; top: 120px; width: 600px; height: 410px; overflow-y: auto; border-top: 1px solid rgba(237,241,244,.12)">
+<div style="position: relative; height: {{tuneInner}}px">
+<sc-for list="{{tuneBlocks}}" as="b" hint-placeholder-count="0">
+<div style="position: absolute; left: 24px; top: {{b.top}}px; width: 552px; height: 104px; border-bottom: 1px solid rgba(237,241,244,.1)"></div>
+<span style="position: absolute; left: 24px; top: {{b.nameTop}}px; width: 484px; font-size: 15px; font-weight: 500">{{b.name}}</span>
+<span style="position: absolute; left: 24px; top: {{b.lineTop}}px; width: 484px; font-size: 12px; color: #c4c9cf">{{b.line}}</span>
+<button type="button" role="switch" aria-checked="{{b.on}}" aria-label="{{b.swLabel}}" onClick="{{b.flip}}" style="position: absolute; left: 520px; top: {{b.swTop}}px; width: 56px; height: 32px; border-radius: 999px; border: 1px solid rgba(237,241,244,.3); background: {{b.track}}; padding: 0"><span style="position: absolute; left: {{b.knob}}px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #edf1f4"></span></button>
+<sc-if value="{{b.peekable}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{b.peek}}" style="position: absolute; left: 24px; top: {{b.peekTop}}px; height: 40px; padding: 0 16px; border-radius: 2px; border: 1px dashed rgba(237,241,244,.35); background: transparent; color: #edf1f4; font-size: 13px; font-weight: 500">{{b.peekLabel}}</button>
+</sc-if>
+</sc-for>
+<sc-for list="{{tunePics}}" as="p" hint-placeholder-count="0">
+<img src="{{p.src}}" alt="" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: 52px; height: 44px; object-fit: cover; border-radius: 3px; opacity: {{p.op}}">
+</sc-for>
+<sc-if value="{{tuneShowMore}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="ghost" onClick="{{tuneShowMoreGo}}" style="position: absolute; left: 24px; top: {{tuneMoreTop}}px; min-height: 44px">{{tuneMoreLabel}}</button>
+</sc-if>
+<sc-for list="{{tuneGrid}}" as="g" hint-placeholder-count="0">
+<button type="button" aria-pressed="{{g.on}}" aria-label="{{g.label}}" onClick="{{g.flip}}" style="position: absolute; left: {{g.x}}px; top: {{g.y}}px; width: 84px; height: 104px; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: #08090d">
+<img src="{{g.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; opacity: {{g.op}}">
+<span style="position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 2px; background: rgba(8,9,13,.8); color: #edf1f4; font-size: 11px">{{g.mark}}</span>
+</button>
+</sc-for>
+<sc-for list="{{tunePhotoRows}}" as="r" hint-placeholder-count="0">
+<img src="{{r.src}}" alt="" style="position: absolute; left: 24px; top: {{r.top}}px; width: 40px; height: 52px; object-fit: cover; border-radius: 3px">
+<input type="text" aria-label="caption" value="{{r.cap}}" onChange="{{r.onCap}}" placeholder="{{r.placeholder}}" style="position: absolute; left: 76px; top: {{r.top}}px; width: 380px; height: 44px; font-size: 14px">
+<button type="button" onClick="{{r.remove}}" aria-label="{{r.label}}" style="position: absolute; left: 500px; top: {{r.top}}px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(237,241,244,.3); background: transparent; color: #edf1f4; font-size: 16px; padding: 0">×</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{tuneHasLink}}" hint-placeholder-val="{{ true }}">
+<label for="tuneLinkD" style="position: absolute; left: 24px; top: 540px; font-size: 11px; letter-spacing: 2.5px; color: #c4c9cf">{{tuneLinkLabel}}</label>
+<input id="tuneLinkD" type="text" inputmode="url" value="{{tuneLink}}" onChange="{{onTuneLink}}" style="position: absolute; left: 24px; top: 558px; width: 440px; height: 44px; font-size: 15px">
+<button type="button" onClick="{{tuneScan}}" style="position: absolute; left: 476px; top: 558px; width: 100px; height: 44px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 14px; font-weight: 500; padding: 0">{{tuneScanLabel}}</button>
+<p style="position: absolute; left: 24px; top: 718px; width: 552px; margin: 0; font-size: 12px; line-height: 1.45; color: #c4c9cf">paste a public link. we never sign in to your accounts or see anything private.</p>
+</sc-if>
+<sc-if value="{{tuneIsPhotos}}" hint-placeholder-val="{{ false }}">
+<button type="button" style="position: absolute; left: 24px; top: 540px; height: 44px; padding: 0 20px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 14px; font-weight: 500">choose more photos</button>
+<p style="position: absolute; left: 24px; top: 596px; width: 552px; margin: 0; font-size: 12px; line-height: 1.45; color: #c4c9cf">friends see the caption when they open the photo. leave one blank to keep its file name.</p>
+</sc-if>
+<sc-if value="{{tuneIsEther}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{pickMoreEther}}" style="position: absolute; left: 24px; top: 540px; height: 44px; padding: 0 20px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 14px; font-weight: 500">pick more from the ether</button>
+</sc-if>
+<sc-if value="{{tuneHasLink}}" hint-placeholder-val="{{ true }}">
+<label for="tuneAddD" style="position: absolute; left: 24px; top: 612px; font-size: 11px; letter-spacing: 2.5px; color: #c4c9cf">{{tuneAddLabel}}</label>
+<input id="tuneAddD" type="text" inputmode="url" value="{{tuneAddDraft}}" onChange="{{onTuneAdd}}" placeholder="{{tuneAddPh}}" style="position: absolute; left: 24px; top: 630px; width: 440px; height: 44px; font-size: 15px">
+<button type="button" onClick="{{tuneAddGo}}" style="position: absolute; left: 476px; top: 630px; width: 100px; height: 44px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 14px; font-weight: 500; padding: 0">add</button>
+<div style="position: absolute; left: 24px; top: 682px; width: 552px; height: 32px; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap">
+<sc-for list="{{tuneExtras}}" as="x" hint-placeholder-count="0">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 4px 0 12px; border-radius: 2px; background: rgba(124,64,80,.35); font-size: 12px">{{x.label}}<button type="button" onClick="{{x.remove}}" aria-label="{{x.aria}}" style="width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; color: #edf1f4; padding: 0">×</button></span>
+</sc-for>
+<span style="font-size: 12px; line-height: 30px; color: #d39aa8">{{tuneAddError}}</span>
+</div>
+</sc-if>
+<sc-if value="{{tuneIgConnected}}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 24px; top: 540px; width: 552px; margin: 0; font-size: 13px; line-height: 1.5; color: #edf1f4">{{tuneIgNote}}</p>
+<button type="button" onClick="{{disconnectIg}}" style="position: absolute; left: 24px; top: 604px; height: 44px; padding: 0 20px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 14px; font-weight: 500">disconnect instagram</button>
+<p style="position: absolute; left: 24px; top: 658px; width: 552px; margin: 0; font-size: 12px; line-height: 1.45; color: #c4c9cf">saved collections stay private to instagram.</p>
+</sc-if>
+<button type="button" class="ghost" onClick="{{tuneRemove}}" style="position: absolute; left: 24px; top: 748px; min-height: 44px; font-size: 13px">{{tuneRemoveLabel}}</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isRings}}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; left: 54px; top: 120px; width: 340px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 30px; line-height: 1">YOUR RINGS.</h1>
+<p style="position: absolute; left: 54px; top: 172px; width: 336px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">{{ringsSub}}</p>
+<div style="position: absolute; left: 0; top: 254px; width: 430px; height: 530px; overflow-y: auto">
+<div style="position: relative; height: {{ringInner}}px">
+<sc-for list="{{ringRows}}" as="r" hint-placeholder-count="2">
+<div style="position: absolute; left: 54px; top: {{r.yIn}}px; width: 336px; height: {{r.h}}px; border-top: 1px solid rgba(237,241,244,.14)">
+<span aria-hidden="true" style="position: absolute; left: -16px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: {{r.swatch}}"></span>
+<button type="button" onClick="{{r.toggle}}" aria-expanded="{{r.expanded}}" style="position: absolute; left: 0; top: 0; width: 262px; height: 52px; padding: 0; border: 0; background: transparent; color: #edf1f4; text-align: left">
+<span style="display: block; margin-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; color: #d39aa8">{{r.label}}</span>
+<span style="display: block; margin-top: 3px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><strong style="font-weight: 500">{{r.title}}</strong> <span style="color: #c4c9cf; font-size: 13px">· {{r.summary}}</span></span>
+</button>
+<button type="button" onClick="{{r.up}}" aria-disabled="{{r.upOff}}" aria-label="{{r.upLabel}}" style="position: absolute; left: 270px; top: 6px; width: 32px; height: 40px; border-radius: 8px; border: 1px solid rgba(237,241,244,.25); background: transparent; color: #edf1f4; opacity: {{r.upOpacity}}">↑</button>
+<button type="button" onClick="{{r.down}}" aria-disabled="{{r.downOff}}" aria-label="{{r.downLabel}}" style="position: absolute; left: 304px; top: 6px; width: 32px; height: 40px; border-radius: 8px; border: 1px solid rgba(237,241,244,.25); background: transparent; color: #edf1f4; opacity: {{r.downOpacity}}">↓</button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ true }}">
+<label style="position: absolute; left: 0; top: 68px; font-size: 11px; letter-spacing: 2px; color: #c4c9cf">1 · NAME IT
+<input type="text" value="{{r.name}}" onChange="{{r.onName}}" maxlength="32" placeholder="inspiration, inner world, daily life…" style="display: block; width: 336px; height: 44px; margin-top: 4px; font-size: 17px; letter-spacing: 0">
+</label>
+<p style="position: absolute; left: 0; top: 140px; margin: 0; font-size: 11px; letter-spacing: 2px; color: #c4c9cf">2 · WHAT FILLS IT</p>
+<p style="position: absolute; left: 0; top: 158px; margin: 0; font-size: 13px; color: #edf1f4">{{r.fills}}</p>
+<p style="position: absolute; left: 0; top: 188px; margin: 0; font-size: 11px; letter-spacing: 2px; color: #c4c9cf">3 · WHO SEES IT</p>
+<div role="radiogroup" aria-label="who sees this ring" style="position: absolute; left: 0; top: 206px; display: flex; gap: 6px">
+<button type="button" role="radio" aria-checked="{{r.isFriends}}" onClick="{{r.toFriends}}" style="height: 40px; padding: 0 18px; border-radius: 2px; border: 1px solid {{r.friendsBorder}}; background: {{r.friendsBg}}; color: #edf1f4; font-size: 13px">friends</button>
+<button type="button" role="radio" aria-checked="{{r.isAnyone}}" onClick="{{r.toAnyone}}" style="height: 40px; padding: 0 18px; border-radius: 2px; border: 1px solid {{r.anyoneBorder}}; background: {{r.anyoneBg}}; color: #edf1f4; font-size: 13px">anyone</button>
+</div>
+<sc-if value="{{r.canJoin}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{r.join}}" style="position: absolute; left: 200px; top: 206px; width: 136px; height: 40px; padding: 0; border-radius: 2px; border: 1px dashed rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 13px; font-weight: 500">{{r.joinLabel}}</button>
+</sc-if>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<button type="button" class="ghost" onClick="{{toPlaces}}" style="position: absolute; left: 54px; top: 800px">back</button>
+<button type="button" class="pill" onClick="{{toSky}}" style="position: absolute; left: 250px; top: 796px; width: 150px">continue</button>
+</sc-if>
+
+<sc-if value="{{isSky}}" hint-placeholder-val="{{ false }}">
+<h1 style="position: absolute; left: 54px; top: 120px; width: 336px; margin: 0; font-family: 'Climate Crisis', sans-serif; font-weight: 400; font-size: 34px; line-height: 1">YOUR SKY.</h1>
+<p style="position: absolute; left: 54px; top: 204px; width: 336px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">choose which stars reveal pieces of you. all of this is optional.</p>
+<label for="skyTimeD" style="position: absolute; left: 54px; top: 270px; font-size: 11px; letter-spacing: 2.5px; color: #c4c9cf">BIRTH TIME</label>
+<input id="skyTimeD" type="time" value="{{birthTime}}" onChange="{{onTime}}" style="position: absolute; left: 54px; top: 290px; width: 146px; height: 44px; font-size: 16px">
+<label for="skyPlaceD" style="position: absolute; left: 214px; top: 270px; font-size: 11px; letter-spacing: 2.5px; color: #c4c9cf">BIRTH PLACE</label>
+<input id="skyPlaceD" type="text" value="{{birthPlace}}" onChange="{{onPlace}}" placeholder="city, country" style="position: absolute; left: 214px; top: 290px; width: 176px; height: 44px; font-size: 16px">
+<p style="position: absolute; left: 54px; top: 342px; width: 336px; margin: 0; font-size: 13px; color: #c4c9cf">{{timeNote}}</p>
+<p style="position: absolute; left: 54px; top: 384px; margin: 0; font-size: 11px; letter-spacing: 2.5px; color: #c4c9cf">STARS THAT STAND OUT</p>
+<div style="position: absolute; left: 54px; top: 404px; width: 336px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+<sc-for list="{{skyChips}}" as="c" hint-placeholder-count="8">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height: 40px; border-radius: 2px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: #edf1f4; font-size: 13px; padding: 0 4px; white-space: nowrap">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hasStar}}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 54px; top: 556px; margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #d39aa8">{{starTitle}}</p>
+<button type="button" class="ghost" onClick="{{unfeature}}" style="position: absolute; left: 270px; top: 542px; width: 120px; min-height: 40px; padding: 0; text-align: right; font-size: 12px">back to the sky</button>
+<button type="button" role="switch" aria-checked="{{starOpen}}" onClick="{{toggleOpen}}" style="position: absolute; left: 54px; top: 576px; width: 336px; height: 48px; padding: 0; border: 0; background: transparent; color: #edf1f4; text-align: left">
+<span style="display: block; font-size: 14px">make it open</span>
+<span style="display: block; font-size: 12px; color: #c4c9cf">friends can tap it to find a message</span>
+<span style="position: absolute; right: 0; top: 8px; width: 56px; height: 32px; border-radius: 999px; border: 1px solid rgba(237,241,244,.3); background: {{openTrack}}"><span style="position: absolute; left: {{openKnob}}px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #edf1f4"></span></span>
+</button>
+<sc-if value="{{starOpenBool}}" hint-placeholder-val="{{ false }}">
+<input type="text" aria-label="what this star reveals" value="{{starMsg}}" onChange="{{onStarMsg}}" maxlength="180" placeholder="what does this star reveal?" style="position: absolute; left: 54px; top: 636px; width: 336px; height: 44px; font-size: 15px">
+</sc-if>
+</sc-if>
+<button type="button" role="switch" aria-checked="{{signsOn}}" onClick="{{toggleSigns}}" style="position: absolute; left: 54px; top: 724px; width: 336px; height: 48px; padding: 0; border: 0; border-top: 1px solid rgba(237,241,244,.14); background: transparent; color: #edf1f4; text-align: left">
+<span style="display: block; font-size: 13px">show my signs to people who orbit me</span>
+<span style="display: block; font-size: 11px; color: #c4c9cf">never your birth date, time or place</span>
+<span style="position: absolute; right: 0; top: 10px; width: 56px; height: 32px; border-radius: 999px; border: 1px solid rgba(237,241,244,.3); background: {{signsTrack}}"><span style="position: absolute; left: {{signsKnob}}px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #edf1f4"></span></span>
+</button>
+<button type="button" class="ghost" onClick="{{skyBack}}" style="position: absolute; left: 54px; top: 800px">back</button>
+<button type="button" class="pill" onClick="{{toReading}}" style="position: absolute; left: 250px; top: 796px; width: 150px">{{skyNextLabel}}</button>
+</sc-if>
+
+<sc-if value="{{isReading}}" hint-placeholder-val="{{ false }}">
+<img src="./_blob/c81853ad7161710f084bd38f56b01c50" alt="" style="position: absolute; left: 0; top: 60px; width: 1440px; height: 840px; object-fit: cover; opacity: .22">
+<div style="position: absolute; left: 0; right: 0; top: 260px; text-align: center">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #d39aa8">YOUR READING</p>
+<sc-for list="{{readingLines}}" as="line" hint-placeholder-count="0">
+<p class="rise" style="margin: 22px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 34px">{{line}}</p>
+</sc-for>
+</div>
+<button type="button" class="pill" onClick="{{toFinale}}" style="position: absolute; left: 620px; top: 640px; width: 200px; opacity: {{readOpacity}}">see my orbit</button>
+</sc-if>
+
+<sc-if value="{{isFinale}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 60px; width: 1440px; height: 840px; overflow: hidden">
+<img class="pull" src="./_blob/c81853ad7161710f084bd38f56b01c50" alt="Your whole orbit: your face with rings of pictures around it" style="width: 1440px; height: 840px; object-fit: cover; transform-origin: 50% 45%">
+</div>
+<div class="rise" style="position: absolute; left: 0; right: 0; top: 690px; text-align: center; font-family: 'Climate Crisis', sans-serif; font-size: 34px; animation-delay: 2.2s">WELCOME TO YOUR ORBIT, {{firstUpper}}.</div>
+<div class="rise" style="position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; gap: 14px; animation-delay: 2.6s">
+<button type="button" class="pill">save a picture of my orbit</button>
+<button type="button" onClick="{{restart}}" style="min-height: 48px; padding: 0 26px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 15px; font-weight: 500">start over</button>
+</div>
+<button type="button" class="rise" onClick="{{openHello}}" aria-label="play a hello from nicole" style="position: absolute; left: 1196px; top: 660px; width: 200px; padding: 0; border: 0; background: transparent; color: #edf1f4; text-align: center; animation-delay: 3.4s">
+<span class="hglow" style="display: block; position: relative; width: 112px; height: 112px; margin: 0 auto; border-radius: 50%; overflow: hidden">
+<img src="./_blob/211a18c21d6dde1ba4ea8f1c383a548e" alt="" style="position: absolute; left: -244px; top: -110px; width: 600px; height: 332px">
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.25); font-size: 26px">▶</span>
+</span>
+<span style="display: block; margin-top: 10px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px">a hello from nicole</span>
+<span style="display: block; margin-top: 2px; font-size: 12px; color: #c4c9cf">0:40</span>
+</button>
+<sc-if value="{{helloOpen}}" hint-placeholder-val="{{ false }}">
+<div class="rise" role="dialog" aria-label="a hello from nicole" style="position: absolute; left: 960px; top: 300px; width: 440px; padding: 26px 28px; border-radius: 18px; background: rgba(8,9,13,.92); border: 1px solid rgba(237,241,244,.2)">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2.5px; color: #d39aa8">YOUR VIDEO PLAYS HERE</p>
+<p style="margin: 12px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; line-height: 1.45">“hi, it’s nicole. i made orbit because… thank you so much for being here. your orbit keeps changing as you save new things, so come back and see what moved.”</p>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: #c4c9cf">a short selfie video, your face in a bubble like hey clicky. it shows once, after the welcome, and lives in settings after that.</p>
+<button type="button" class="ghost" onClick="{{closeHello}}" style="margin-top: 6px">close</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{guideOn}}" hint-placeholder-val="{{ true }}">
+<div class="mv spot" aria-hidden="true" style="position: absolute; z-index: 3; left: {{sx}}px; top: {{sy}}px; width: {{sw}}px; height: {{sh}}px; border-radius: 12px; pointer-events: none; box-shadow: 0 0 0 1px rgba(211,154,168,.9), 0 0 0 3000px rgba(0,0,0,{{dim}})"></div>
+
+<div class="mv" style="position: absolute; z-index: 3; left: {{starX}}px; top: {{starY}}px; width: 30px; height: 30px; pointer-events: none">
+<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#fff"></path></svg>
+</div>
+<div class="mv" role="status" aria-live="polite" style="position: absolute; z-index: 3; left: {{bubX}}px; top: {{bubY}}px; width: 290px; border: 1px solid #7c4050; background: #0b0c11; padding: 14px 16px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; color: #d39aa8">{{bubbleLabel}}</div>
+<div style="margin-top: 7px; font-size: 19px; font-weight: 500; color: #fff">{{doLine}}</div>
+<div style="margin-top: 5px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; line-height: 1.4">{{sayLine}}</div>
+<sc-if value="{{isHello}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; pointer-events: auto">
+<button type="button" onClick="{{guideMe}}" style="min-height: 40px; padding: 0 18px; border-radius: 2px; border: 0; background: #7c4050; color: #fff; font-size: 13px; font-weight: 500; font-weight: 500">guide me</button>
+<button type="button" onClick="{{quietGuide}}" style="min-height: 36px; padding: 0 14px; border-radius: 2px; border: 1px solid rgba(237,241,244,.35); background: transparent; color: #edf1f4; font-size: 12px; font-weight: 500; min-height: 40px">guide me, no voice</button>
+<button type="button" onClick="{{toggleGuide}}" style="min-height: 36px; padding: 0 14px; border-radius: 2px; border: 1px solid rgba(237,241,244,.35); background: transparent; color: #edf1f4; font-size: 12px; font-weight: 500; min-height: 40px">i’ll go on my own</button>
+</div>
+</sc-if>
+<sc-if value="{{notHello}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; margin-top: 10px; pointer-events: auto">
+<button type="button" onClick="{{toggleSound}}" aria-label="{{muteAria}}" style="min-height: 36px; padding: 0 14px; border-radius: 2px; border: 1px solid rgba(237,241,244,.35); background: transparent; color: #edf1f4; font-size: 12px; font-weight: 500">{{muteLabel}}</button>
+<button type="button" onClick="{{toggleGuide}}" style="min-height: 36px; padding: 0 14px; border-radius: 2px; border: 1px solid rgba(237,241,244,.35); background: transparent; color: #edf1f4; font-size: 12px; font-weight: 500">skip the guide</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const PLACES = [
+{ id: 'pinterest', name: 'pinterest', clips: ['43', '44'], say: 'pinterest brings in your boards. pick the ones you want in your orbit. type your username, or paste a board link.', ph: 'username or a board link', hint: 'names are case sensitive, so type capitals exactly as they appear.', n: 34, unit: 'boards', boards: [{ name: 'inspiration', n: 12 }, { name: 'textures', n: 9 }, { name: 'rooms', n: 8 }, { name: 'wardrobe', n: 5 }, { name: 'recipes', n: 7, off: true }, { name: 'colour', n: 6, more: true }, { name: 'travel', n: 10, more: true }], link: 'pinterest.com/{u}' },
+{ id: 'instagram', connect: true, name: 'instagram', clips: ['59'], say: 'type a public instagram username. no sign-in needed. then choose the posts you want.', ph: 'a public username', hint: 'no instagram sign-in is needed. you choose which posts show after they load.', n: 12, unit: 'posts', mode: 'pics', link: 'instagram.com/{u}' },
+{ id: 'spotify', name: 'spotify', clips: ['51', '52'], say: 'spotify brings in your playlists, or your own music if you make it. open your profile, tap the three dots, then share, then copy link to profile.', ph: 'a profile or playlist link', hint: 'tap a cover in your orbit to hear a little of each song.', n: 20, unit: 'playlists', boards: [{ name: 'late nights', n: 8 }, { name: 'sunday', n: 7 }, { name: 'on repeat', n: 5 }, { name: 'gym', n: 6, off: true }, { name: 'cooking', n: 4, more: true }, { name: 'summer', n: 9, more: true }], link: 'open.spotify.com/user/{u}' },
+{ id: 'applemusic', name: 'apple music', clips: ['53', '54'], say: 'apple music brings in playlists, one link at a time. open a playlist, tap share, then copy link.', ph: 'a playlist link', hint: 'apple music has no public profiles, so add playlists one at a time.', n: 24, unit: 'songs', mode: 'pics', link: 'music.apple.com/playlist/{u}' },
+{ id: 'youtube', name: 'youtube', clips: ['55', '56'], say: 'youtube brings in a playlist, a channel or one video. paste the link, or just type the channel’s at-name.', ph: 'a link, or @name', hint: 'a playlist or channel brings in its 15 newest videos.', n: 15, unit: 'videos', mode: 'pics', link: 'youtube.com/@{u}' },
+{ id: 'substack', name: 'substack', clips: ['57', '58'], say: 'substack brings in a newsletter’s newest posts, and any post you liked. type its name, or paste its link.', ph: 'a name or a link', hint: 'brings in the 20 newest posts. paste a post you liked to add that too.', n: 20, unit: 'posts', mode: 'pics', link: '{u}.substack.com' },
+{ id: 'arena', name: 'are.na', clips: ['47', '48'], say: 'are.na brings in your channels. open your profile, or a channel you love, and copy the link.', ph: 'a profile or channel link', hint: 'or type just your profile name.', n: 40, unit: 'channels', boards: [{ name: 'found images', n: 14 }, { name: 'architecture', n: 11 }, { name: 'notes on light', n: 9 }, { name: 'type', n: 6 }, { name: 'reading list', n: 8, off: true }, { name: 'maps', n: 7, more: true }, { name: 'archive', n: 12, more: true }], link: 'are.na/{u}' },
+{ id: 'cosmos', name: 'cosmos', clips: ['45', '46'], say: 'cosmos brings in your collections. copy your profile link, or just type your username.', ph: 'username or a link', hint: 'names are case sensitive.', n: 30, unit: 'collections', boards: [{ name: 'moodboard', n: 12 }, { name: 'objects', n: 10 }, { name: 'colour', n: 8 }, { name: 'faces', n: 9, off: true }, { name: 'shapes', n: 6, more: true }, { name: 'gardens', n: 5, more: true }], link: 'cosmos.so/{u}' },
+{ id: 'behance', name: 'behance', clips: ['49', '50'], say: 'behance brings in your projects. copy your profile link, or type your username.', ph: 'username or a link', hint: 'names are case sensitive.', n: 18, unit: 'projects', boards: [{ name: 'lookbook', n: 8 }, { name: 'poster series', n: 6 }, { name: 'identity work', n: 4 }, { name: 'sketches', n: 5, off: true }, { name: 'type tests', n: 3, more: true }], link: 'behance.net/{u}' },
+{ id: 'photos', name: 'my photos', clips: ['60'], say: 'your photos come straight from your phone or computer. pick a few, or a whole folder.', action: 'choose photos', hint: 'photos up to 10 MB, videos up to 500 MB. in this preview, sample pictures stand in for yours.', n: 12, unit: 'photos', mode: 'photos', link: '' },
+{ id: 'shop', name: 'my shop', clips: ['61'], say: 'for a business, type your shop’s address and choose which collections come in.', ph: 'yourstore.com', hint: 'each product links back to its page in your store.', n: 24, unit: 'collections', boards: [{ name: 'new in', n: 10 }, { name: 'bestsellers', n: 8 }, { name: 'home', n: 6 }, { name: 'sale', n: 7, off: true }, { name: 'archive', n: 11, more: true }], link: 'yourstore.com' },
+{ id: 'ether', ring: 'saved finds', name: 'the ether', clips: ['15'], say: 'nothing to link? pick a few from the ether. keep the ones you love.', action: 'pick from the ether', hint: 'a sky of art, maps and photographs. keep what you love.', n: 16, unit: 'pictures', mode: 'pics', link: '' },
+];
+const ART = ['abc6da6aebea909eac08ad79094239ec', '28f96c00de0a03c117bf7eac2c09180d', '8811b1b78a5c22912302a7a83ef61385', '69136329c7d3fc5a203fc499917864fa', 'c14472fbd8974e1630152b6b57cf1332', 'c69051d1deceec471758012308ffd6bd', '69af71dae5bdd9c2fafcdb82adb7d2bf', 'bb74f12ac505df4db7fa7de257a864ea'];
+const STARS = [{ name: 'sun', sign: 'scorpio' }, { name: 'moon', sign: 'pisces' }, { name: 'mercury', sign: 'sagittarius' }, { name: 'venus', sign: 'libra' }, { name: 'mars', sign: 'leo' }, { name: 'jupiter', sign: 'taurus' }, { name: 'saturn', sign: 'capricorn' }, { name: 'rising', sign: 'gemini', time: true }];
+const STAR_POS = { sun: [520, 250], moon: [760, 232], mercury: [1000, 256], venus: [1240, 236], mars: [470, 740], jupiter: [700, 770], saturn: [1020, 752], rising: [1300, 720] };
+const pic = (i) => './_blob/' + ART[((i % 8) + 8) % 8];
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', voice: 'heart', hello: false, skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', listening: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null };
+this.timers = [];
+this.lastKey = '';
+}
+componentWillUnmount() { this.timers.forEach(clearTimeout); this.stopVoice(); if (this.sets) Object.values(this.sets).forEach((set) => Object.values(set).forEach((u) => URL.revokeObjectURL(u))); }
+later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+stopVoice() { if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; } }
+componentDidMount() {
+this.sets = {};
+const load = (who, url) => fetch(url).then((res) => res.json()).then((data) => {
+const urls = {};
+Object.keys(data.lines).forEach((k) => {
+const bin = atob(data.lines[k]); const bytes = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+urls[k] = URL.createObjectURL(new Blob([bytes], { type: data.type }));
+});
+this.sets[who] = urls;
+}).catch(() => { this.sets[who] = {}; });
+load('heart', './_blob/6497c5a2eb78eda646be908de086778c');
+}
+play(nums) {
+if (!this.state.guide) return;
+const clips = this.sets && this.sets[this.state.voice];
+if (!clips) return;
+this.stopVoice();
+const spare = {};
+const list = nums.filter((n) => clips[n] || spare[n]);
+const next = () => {
+const n = list.shift(); if (!n) return;
+const a = new Audio(clips[n] || spare[n]); this.audio = a;
+a.onended = () => { if (this.audio === a) next(); };
+a.play().catch(() => {});
+};
+next();
+}
+componentDidUpdate() {
+const f = this.focus();
+if (f.key !== this.lastKey) { this.lastKey = f.key; const CLIP = { intro: '01', name: '02', bday: '03', sky: '04', young: '05', nameNext: '06', email: '07', spotNext: '08', choose: '09', reveal: '10', faceNext: '11', pin: '12', flying: '14', placesNext: '16', reading: '17', finale: '67' }; const c = f.clips || (CLIP[f.key] ? [CLIP[f.key]] : []); if (c.length) this.play(c); }
+}
+age(value) {
+const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || ''); if (!m) return null;
+const now = new Date(); let a = now.getFullYear() - Number(m[1]);
+if (now.getMonth() + 1 < Number(m[2]) || (now.getMonth() + 1 === Number(m[2]) && now.getDate() < Number(m[3]))) a -= 1;
+return a;
+}
+P(id) { return PLACES.find((q) => q.id === id); }
+tuneOf(id) { return this.state.tune[id] || {}; }
+boardList(id) { const t = this.tuneOf(id); return (this.P(id).boards || []).filter((b) => !b.more || t.more); }
+boardOn(id, b) { const t = this.tuneOf(id); return t.on ? t.on.includes(b.name) : !b.off && !b.more; }
+boardSeen(id, b) { return !b.more || this.boardOn(id, b) || (this.tuneOf(id).seen || []).includes(b.name); }
+count(id) { const P = this.P(id), more = (this.state.extra[id] || []).length * 6; if (P.boards) return this.boardList(id).reduce((a, b) => a + (this.boardOn(id, b) ? b.n : 0), 0) + more; return (id === 'ether' ? this.state.etherPicks.length : P.n) - (this.tuneOf(id).out || []).length + more; }
+setTune(id, patch) { this.setState((st) => ({ tune: Object.assign({}, st.tune, { [id]: Object.assign({}, st.tune[id] || {}, patch) }) })); }
+placeStatus(id) {
+const P = this.P(id), t = this.tuneOf(id);
+if (t.scanning) return 'scanning your ' + P.name + '…';
+if (P.boards) { const list = this.boardList(id), on = list.filter((b) => this.boardOn(id, b)).length; return on ? '✓ ' + on + ' of ' + list.length + ' ' + P.unit + ' · ' + this.count(id) + ' images' : list.length + ' ' + P.unit + ' found, all switched off'; }
+if (P.mode === 'photos') return '✓ ' + this.count(id) + ' photos';
+if (id === 'ether') return '✓ ' + this.count(id) + ' kept from the ether';
+if (id === 'instagram' && this.state.igConnected) return 'connected · ✓ ' + this.count(id) + ' posts';
+return '✓ ' + this.count(id) + ' of ' + P.n + ' ' + P.unit;
+}
+linkFor(id) { const P = this.P(id), v = this.state.links[id]; if (v && /[./]/.test(v)) return v; return P.link.replace('{u}', (v || this.username() || 'yourname').replace(/^@/, '')); }
+openTune(id) { this.stopVoice(); this.setState((st) => ({ tuning: id, tuneSeen: true, tuneCount: st.tuneCount + 1 })); }
+badLink(id, raw) {
+if (id === 'applemusic' && raw && !/music\.apple\.com\/.*playlist/i.test(raw)) return true;
+if (!/[a-z0-9-]\.[a-z]{2,}/i.test(raw) || id === 'shop' || id === 'substack') return false;
+const ok = { pinterest: /pinterest\.|pin\.it/i, instagram: /instagram\.com/i, spotify: /spotify\.(com|link)/i, youtube: /youtube\.com|youtu\.be/i, arena: /are\.na/i, cosmos: /cosmos\.so/i, behance: /behance\.net/i }[id];
+return ok ? !ok.test(raw) : false;
+}
+failMessage(id) {
+const P = this.P(id), f = this.state.fail[id], raw = this.state.failText[id] || '';
+if (f === 'empty') return 'nothing public came back for “' + raw + '”. check the spelling and that it’s public, or paste the full link.';
+if (f === 'noanswer') return P.name + ' is taking too long to answer. your other places are fine. tap scan again in a moment.';
+if (f === 'wrong') return id === 'applemusic' ? 'apple music needs a playlist link, like music.apple.com/…/playlist/…' : 'that link doesn’t look right. paste the whole ' + P.name + ' link, like ' + P.link.replace('{u}', 'yourname') + '.';
+if (f === 'isyou') return 'found a spotify profile called “' + raw + '”. display names can match strangers. is this you?';
+if (f === 'notme') return 'paste your profile link instead. on spotify: your profile, then ⋯, share, copy link to profile.';
+return '';
+}
+failRow(id) { const f = this.state.fail[id], P = this.P(id); return f === 'noanswer' ? P.name + ' didn’t answer yet' : f === 'wrong' ? 'that link doesn’t look right' : f === 'isyou' ? 'is this you?' : 'nothing public came back yet'; }
+defWho(id) { return id === 'ether' || id === 'photos' ? 'friends' : 'everyone'; }
+ringTitle(r) { return r.name.trim() || r.places.map((id) => { const q = PLACES.find((x) => x.id === id); return q.ring || q.name; }).join(' + '); }
+ringY(i) { return 262 + i * 58 + (i > this.state.openRing ? 194 : 0); }
+first() { return (this.state.name.trim().split(/\s+/)[0] || 'friend').toLowerCase(); }
+nameHandle() { return this.state.name.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'yourname'; }
+username() { return this.state.userMode === 'custom' ? (this.state.user || '') : this.nameHandle(); }
+userTaken() { return ['maya', 'orbit', 'nicole', 'admin', 'test', 'hello'].includes(this.state.user || ''); }
+emailOk() { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(this.state.email.trim()); }
+spotOk() { return this.userOk() && this.emailOk() && this.state.pass.length >= 8; }
+userOk() { if (!this.state.userMode) return false; if (this.state.userMode === 'name') return true; return /^[a-z0-9_]{3,20}$/.test(this.state.user || '') && !this.userTaken(); }
+focus() {
+const s = this.state;
+const R = { choice: [46, 304, 350, 128], custom: [46, 424, 350, 84], begin: [600, 600, 240, 56], name: [46, 308, 342, 72], bday: [46, 418, 342, 68], next: [244, 790, 162, 60], age: [46, 490, 342, 72], pass: [46, 618, 350, 84], email: [46, 532, 350, 80], choose: [46, 318, 186, 72], pin: [46, 478, 350, 90], placeBtn: [46, 492, 236, 64], grid: [46, 262, 350, 196], gridNext: [46, 262, 350, 600], preview: [418, 100, 1006, 780], read: [610, 630, 220, 68], finale: [0, 60, 1440, 840] };
+const out = (key, r, doLine, say, extra) => Object.assign({ key, r: R[r], doLine, say }, extra || {});
+if (s.step === 'intro') return out('intro', 'begin', 'tap “make your own orbit”', 'hi. i’m your guide. follow my glow and i’ll show you around.');
+if (s.step === 'name' && !s.greeted) return out('hello', 'name', 'hi, i’m your guide', 'i can talk you through it, or you can go on your own.', { clips: ['73'], dimLevel: 0.3 });
+if (s.step === 'name') {
+const a = this.age(s.birthday);
+if (!s.name.trim()) return out('name', 'name', 'write your name', 'what do people call you? type it, or just say it.');
+if (a === null) return out('bday', 'bday', 'add your birthday', 'nice to meet you. now your birthday. it stays private.');
+if (a < 16) return out('young', 'age', 'orbit is 16+', 'orbit is for people sixteen and over. we’ll be here when you are.');
+if (!s.skyDone) return out('sky', 'preview', 'that’s your sky', 'these are the stars the night you were born.', { dimLevel: 0.25 });
+return out('nameNext', 'next', 'tap continue', 'next, let’s save your spot.');
+}
+if (s.step === 'spot') {
+if (!s.userMode) return out('userChoice', 'choice', 'choose your username', 'how should friends find you? use your name, or make up your own username.', { clips: ['69'] });
+if (!this.userOk()) return this.userTaken() ? out('userTaken', 'custom', 'that one’s taken', 'that one’s taken. try one of these.', { clips: ['21'] }) : out('userCustom', 'custom', 'type your username', 'make it yours. letters, numbers and underscores.', { clips: ['70'] });
+if (!this.emailOk() || (s.emailIdle === false && !s.pass)) return out('email', 'email', 'add your email', 'now add your email, so you can always get back in.', { clips: ['07'] });
+if (s.pass.length < 8) return out('pass', 'pass', 'add a password', 'and a password, at least eight characters. made up is fine here.');
+return out('spotNext', 'next', 'tap continue', 'saved. from here, your orbit saves as you build it.');
+}
+if (s.step === 'face') {
+if (!s.faceOn) return out('choose', 'choose', 'tap “choose a photo”', 'now your face. you sit at the heart of your orbit.');
+if (!s.faceDone) return out('reveal', 'preview', 'there you are', 'there you are.', { dimLevel: 0.15 });
+return out('faceNext', 'next', 'tap continue', 'beautiful. now let’s fill your rings.');
+}
+if (s.step === 'places') {
+const P = PLACES.find((q) => q.id === s.place);
+if (s.tuning) return Object.assign(out('tuning', 'next', 'switch off what you don’t want', 'switch off anything you don’t want. you can change it any time in settings.', { clips: s.tuneCount === 1 ? ['72'] : [] }), { r: [440, 204, 568, 104], dimLevel: 0.35 });
+if (s.emptyAsk) return Object.assign(out('emptyAsk', 'next', 'pick a couple?', 'your orbit is empty. pick a couple from the ether, so you don’t start in the dark.', { clips: ['82'] }), { r: [46, 590, 350, 140] });
+if (s.scanned && !s.scanDone) return out('flying', 'preview', 'here it comes', 'here it comes.', { dimLevel: 0.15 });
+if (P && s.fail[P.id] && !s.added.includes(P.id)) { const f = s.fail[P.id]; return out('fail-' + f + '-' + P.id, 'pin', f === 'isyou' ? 'is this you?' : f === 'noanswer' ? 'try again in a moment' : f === 'notme' ? 'paste your profile link' : 'check the link', f === 'isyou' ? 'is this you? open the profile to check. if it isn’t, paste your profile link instead.' : f === 'noanswer' ? 'it didn’t answer yet. your other places are fine. try again in a moment.' : f === 'wrong' ? 'that link doesn’t look right. paste the whole link.' : f === 'notme' ? 'on spotify, open your profile, tap the three dots, then share, then copy link to profile.' : 'nothing public came back. check the spelling, or paste the full link.', { clips: f === 'isyou' ? ['81'] : f === 'noanswer' ? ['79'] : f === 'wrong' ? ['80'] : f === 'notme' ? ['52'] : ['78'] }); }
+if (P && P.id === 'ether' && (!s.added.includes('ether') || s.etherMore)) return s.etherPicks.length < 2 ? Object.assign(out('etherPick', 'next', 'tap the ones you love', 'nothing to link? pick a few from the ether. keep the ones you love.', { clips: ['15'] }), { r: [46, 486, 350, 216] }) : out('etherKeep', 'next', 'tap “keep”', 'keep as many as you like. you can swap them any time.');
+if (P && !s.added.includes(P.id)) return out('place-' + P.id, P.action ? 'placeBtn' : 'pin', P.action ? 'tap “' + P.action + '”' : 'type it. it looks on its own', P.say, { clips: P.clips });
+if (s.added.length && !s.tuneSeen) { const top = 504; return Object.assign(out('tune', 'next', 'tap “fine-tune”', 'want only some of it? tap fine-tune to choose what comes in.', { clips: ['71'] }), { r: [300, top + 10, 96, 48] }); }
+if (!s.added.length) return out('pick', 'grid', 'pick a place', 'where do you keep what you love? pick a place to start. you can add more after.', { clips: ['66'] });
+return out('more-' + s.added.length, 'gridNext', 'add another, or continue', 'add another place, or carry on.', { clips: ['36'] });
+}
+if (s.step === 'rings') {
+const y = this.ringY(s.openRing);
+if (!s.named) return Object.assign(out('ringName', 'next', 'name this ring', 'these are your rings. give this one a name.', { clips: ['29'] }), { r: [46, y + 62, 350, 72] });
+if (!s.whoSet) return Object.assign(out('ringWho', 'next', 'who sees it?', 'choose who sees each ring: friends, or anyone.', { clips: ['31'] }), { r: [46, y + 184, 196, 70] });
+if (s.rings.length > 1 && !s.moved) return Object.assign(out('ringMove', 'next', 'try the arrows', 'use the arrows to change the order. ring one sits closest to you.', { clips: ['30'] }), { r: [318, y, 80, 52] });
+return out('ringsNext', 'next', 'tap continue', 'your rings are set. last, your sky.', { clips: ['77'] });
+}
+if (s.step === 'sky') {
+const sel = s.stars.find((x) => x.name === s.starSel);
+if (!s.stars.length) return Object.assign(out('skyStars', 'next', 'pick a star', 'this is your sky. pick a star to make it stand out.', { clips: ['74'] }), { r: [46, 398, 350, 152] });
+if (sel && !sel.open && !s.skyAsked) return Object.assign(out('skyOpen', 'next', 'make it open?', 'make it open, and hide a message inside, for someone curious enough to find it.', { clips: ['75'] }), { r: [46, 570, 350, 60] });
+if (sel && sel.open && !sel.msg.trim()) return Object.assign(out('skyMsg', 'next', 'write what it reveals', 'a thought, a link, an invitation. only someone who taps it will see.'), { r: [46, 630, 350, 56] });
+return out('skyNext', 'next', 'tap continue', 'that’s your sky. now, let’s see what your orbit says about you.', { clips: ['76'] });
+}
+if (s.step === 'reading') return out('reading', 'read', 'your reading', s.lines < 3 ? 'here’s what’s in your orbit.' : 'that’s you. ready?', { dimLevel: 0 });
+return out('finale', 'finale', 'welcome home', 'welcome to your orbit. nicole left you a little hello.', { dimLevel: 0 });
+}
+runScan() {
+const s = this.state;
+if (!s.place || (s.scanned && !s.scanDone) || s.opening) return;
+const id = s.place, raw = s.pin.trim();
+const setFail = (f) => this.setState((st) => ({ fail: Object.assign({}, st.fail, { [id]: f }), failText: Object.assign({}, st.failText, { [id]: raw }) }));
+if (this.badLink(id, raw)) { setFail('wrong'); return; }
+if (/^(https?:\/\/)?(pin\.it|spotify\.link|youtu\.be)\//i.test(raw) && this.openedRaw !== raw) { this.setState({ opening: id }); this.later(1300, () => { this.openedRaw = raw; this.setState({ opening: null }); this.runScan(); }); return; }
+const outcome = /nobody|private/i.test(raw) ? 'empty' : /slow/i.test(raw) ? 'noanswer' : (id === 'spotify' && raw && !/[./]/.test(raw) && s.fail.spotify !== 'isyou') ? 'isyou' : 'found';
+if (id === 'instagram') this.setState({ igConnected: false });
+this.setState((st) => ({ fail: Object.assign({}, st.fail, { [id]: null }), scanned: true, scanDone: false, tuneSeen: st.tuneSeen || st.added.length > 0, links: Object.assign({}, st.links, { [id]: st.pin.trim() }) }));
+this.later(outcome === 'noanswer' ? 2400 : 3600, () => {
+if (outcome !== 'found') { this.setState({ scanDone: true, scanned: false }); setFail(outcome); return; }
+this.setState((st) => ({ scanDone: true, scanned: false, added: st.added.includes(id) ? st.added : st.added.concat(id) }));
+});
+}
+go(step) { this.stopVoice(); this.setState({ step }); }
+renderVals() {
+const s = this.state;
+const f = this.focus();
+const [x, y, w, h] = f.r;
+const preview = f.key === 'sky' || f.key === 'reveal' || f.key === 'flying' || f.key === 'reading' || f.key === 'finale';
+const starX = preview ? (f.key === 'reading' ? 590 : 440) : Math.min(x + w - 10, 1400);
+const starY = preview ? (f.key === 'reading' ? 618 : (f.key === 'finale' ? 92 : 724)) : y - 14;
+const bubX = preview ? (f.key === 'reading' ? 860 : 470) : Math.min(x + w + 24, 1130);
+const bubY = Math.min(preview ? (f.key === 'reading' ? 620 : (f.key === 'finale' ? 90 : 720)) : Math.max(y - 10, 76), 736);
+const a = this.age(s.birthday);
+const young = a !== null && a < 16;
+const step = s.step;
+const order = { intro: '', name: '1 OF 6 · WHO YOU ARE', spot: '2 OF 6 · CLAIM YOUR SPOT', face: '3 OF 6 · YOUR FACE', places: '4 OF 6 · YOUR PLACES', rings: '5 OF 6 · YOUR RINGS', sky: '6 OF 6 · YOUR SKY', reading: 'YOUR READING', finale: 'YOUR ORBIT' };
+const art = ['abc6da6aebea909eac08ad79094239ec', '28f96c00de0a03c117bf7eac2c09180d', '8811b1b78a5c22912302a7a83ef61385', '69136329c7d3fc5a203fc499917864fa', 'c14472fbd8974e1630152b6b57cf1332', 'c69051d1deceec471758012308ffd6bd', '69af71dae5bdd9c2fafcdb82adb7d2bf', 'bb74f12ac505df4db7fa7de257a864ea'];
+const nTiles = Math.min(32, (s.added.length + (s.scanned && !s.scanDone ? 1 : 0)) * 8);
+const tiles = (step === 'places' || step === 'rings') ? Array.from({ length: nTiles }, (_, i) => {
+const ang = (i / Math.max(nTiles, 16)) * Math.PI * 2 + 0.2;
+const tx = 900 + Math.cos(ang) * 330 - 19, ty = 470 + Math.sin(ang) * 92 - Math.cos(ang) * 40 - 25;
+return { src: './_blob/' + art[i % 8], x: Math.round(tx), y: Math.round(ty), fx: Math.round(Math.cos(ang) * 700), fy: Math.round(Math.sin(ang) * 500 - 200), delay: ((i % 8) * 0.14).toFixed(2), cls: step === 'places' ? 'fly' : '' };
+}) : [];
+const reading = ['you collect texture before colour.', 'white, then a sudden flash of chrome.', 'you keep things that look handmade.'];
+const nameBlocked = !s.name.trim() || a === null || young;
+return {
+progress: order[step], savedNote: (step === 'face' || step === 'places' || step === 'rings' || step === 'sky') ? 'saved to @' + this.username() + ' ✓' : '',
+soundLabel: s.voice === 'off' ? 'sound: off' : 'sound: on',
+muteLabel: s.voice === 'off' ? 'unmute' : 'mute', muteAria: s.voice === 'off' ? 'turn the guide’s voice on' : 'mute the guide’s voice',
+isHello: f.key === 'hello', notHello: f.key !== 'hello',
+guideMe: () => { this.lastKey = ''; this.setState({ greeted: true }); },
+quietGuide: () => { this.stopVoice(); this.lastKey = 'name'; this.setState({ greeted: true, voice: 'off' }); },
+guideOn: s.guide && step !== 'intro', guideLabel: s.guide ? 'guide: on' : 'guide: off',
+toggleGuide: () => { this.stopVoice(); this.lastKey = ''; this.setState({ guide: !s.guide, greeted: true }); },
+beginSolo: () => { this.lastKey = 'name'; this.setState({ guide: false, step: 'name' }); },
+toggleSound: () => { this.stopVoice(); this.setState({ voice: s.voice === 'off' ? 'heart' : 'off' }); },
+restart: () => { this.timers.forEach(clearTimeout); this.timers = []; this.stopVoice(); this.lastKey = ''; this.setState({ step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', hello: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null }); },
+showPanel: step !== 'intro' && step !== 'reading' && step !== 'finale',
+isIntro: step === 'intro', isName: step === 'name', isSpot: step === 'spot', isFace: step === 'face', isPlaces: step === 'places', isRings: step === 'rings', isReading: step === 'reading', isSky: step === 'sky', isFinale: step === 'finale',
+skyOpacity: a !== null && !young ? 0.95 : 0,
+titleText: s.name.trim() || 'your name', titleColor: s.name.trim() ? '#edf1f4' : 'rgba(237,241,244,.28)',
+noFace: !s.faceOn, faceOn: s.faceOn, tiles, showCount: (step === 'places' && (s.added.length > 0 || s.scanned)) || step === 'rings' || step === 'sky',
+countLine: step === 'sky' ? (s.stars.length ? 'standing out · ' + s.stars.map((x) => x.name).join(' · ') : 'your sky the night you were born') : step === 'rings' ? 'your rings, inside out · ' + s.rings.map((r) => this.ringTitle(r)).join(' · ') : (() => { const P = PLACES.find((q) => q.id === s.place); if (s.scanned && !s.scanDone && P) return P.name + ' · ' + P.n + ' pictures coming in'; if (!s.added.length) return ''; return 'in your rings · ' + s.added.map((id) => PLACES.find((q) => q.id === id).name + ' ' + this.count(id)).join(' · '); })(),
+chips: PLACES.map((q) => { const done = s.added.includes(q.id), on = s.place === q.id; return { label: (done ? '✓ ' : '') + q.name, on: String(on), border: on ? '#d39aa8' : (done ? 'rgba(211,154,168,.5)' : 'rgba(237,241,244,.25)'), bg: on ? 'rgba(124,64,80,.45)' : 'transparent', pick: () => { if (s.scanned && !s.scanDone) return; this.setState({ place: q.id, pin: '', scanned: false, tuning: null, emptyAsk: false, etherMore: false, tuneSeen: s.tuneSeen || s.added.length > 0 }); } }; }),
+hasPlace: !!s.place && s.place !== 'ether' && !s.added.includes(s.place),
+placeTyped: !!s.place && !PLACES.find((q) => q.id === s.place).action,
+placeButton: !!s.place && !!PLACES.find((q) => q.id === s.place).action,
+placeLabel: s.place ? 'YOUR ' + PLACES.find((q) => q.id === s.place).name.toUpperCase() : '',
+placeHolder: s.place ? (PLACES.find((q) => q.id === s.place).ph || '') : '',
+placeAction: s.place ? (PLACES.find((q) => q.id === s.place).action || '') : '',
+placeHint: s.opening && s.opening === s.place ? 'opening your short link…' : s.place && s.fail[s.place] && !s.added.includes(s.place) ? this.failMessage(s.place) : s.place && s.place !== 'instagram' ? PLACES.find((q) => q.id === s.place).hint : '',
+hintColor: s.place && s.fail[s.place] && !s.added.includes(s.place) ? '#d39aa8' : '#c4c9cf',
+placeConnect: s.place === 'instagram' && !s.added.includes('instagram') && !s.fail.instagram,
+connectIg: () => { if (s.scanned && !s.scanDone) return; this.setState((st) => ({ igConnected: true, scanned: true, scanDone: false, tuneSeen: st.tuneSeen || st.added.length > 0, links: Object.assign({}, st.links, { instagram: '@' + this.username() }) })); this.later(3600, () => this.setState((st) => ({ scanDone: true, scanned: false, added: st.added.includes('instagram') ? st.added : st.added.concat('instagram') }))); },
+addedLine: s.added.length ? 'in your orbit: ' + s.added.map((id) => { const q = PLACES.find((x) => x.id === id); return q.name + ' · ' + q.n; }).join('   ') : 'not ready? skip for now. you can fill your orbit any time.',
+...(() => {
+const picking = step === 'places' && s.place === 'ether' && (!s.added.includes('ether') || s.etherMore) && !s.tuning && !(s.scanned && !s.scanDone);
+const XS = [54,140,226,312,54,140,226,312], YS = [494,494,494,494,598,598,598,598];
+return { etherPicking: picking, noneQuiet: !s.added.length && !s.emptyAsk && !picking && !(s.scanned && !s.scanDone) && !Object.values(s.fail).some((f) => f && f !== 'notme'), emptyAsk: s.emptyAsk && step === 'places',
+etherNote: s.etherPicks.length ? s.etherPicks.length + ' kept. tap more, or keep these.' : 'tap the ones you love. even two is enough.',
+etherTiles: picking ? ART.map((_, i) => { const on = s.etherPicks.includes(i); return { x: XS[i], y: YS[i], src: pic(i), on: String(on), op: on ? 1 : 0.55, border: on ? '#d39aa8' : 'transparent', mark: on ? '✓ kept' : '', kept: on, label: (on ? 'let go of ' : 'keep ') + 'picture ' + (i + 1), flip: () => this.setState((st) => ({ etherPicks: st.etherPicks.includes(i) ? st.etherPicks.filter((x) => x !== i) : st.etherPicks.concat(i) })) }; }) : [],
+placesNextLabel: picking ? (s.etherPicks.length ? 'keep ' + s.etherPicks.length + ' →' : 'keep') : s.added.length ? 'continue' : 'skip for now',
+emptyPick: () => this.setState({ emptyAsk: false, place: 'ether', pin: '' }),
+emptySkip: () => { this.setState({ emptyAsk: false }); this.go('sky'); },
+pickMoreEther: () => this.setState({ tuning: null, place: 'ether', etherMore: true }),
+keepEther: () => { if (!s.etherPicks.length) return; this.setState((st) => ({ tune: Object.assign({}, st.tune, { ether: Object.assign({}, st.tune.ether || {}, { out: [] }) }) })); if (s.added.includes('ether')) { this.setState({ etherMore: false }); return; } this.setState((st) => ({ scanned: true, scanDone: false, tuneSeen: st.tuneSeen || st.added.length > 0 })); this.later(1800, () => this.setState((st) => ({ scanDone: true, scanned: false, etherMore: false, added: st.added.includes('ether') ? st.added : st.added.concat('ether') }))); },
+}; })(),
+isSkyStep: step === 'sky',
+birthTime: s.birthTime, birthPlace: s.birthPlace,
+onTime: (e) => this.setState({ birthTime: e.target.value }), onPlace: (e) => this.setState({ birthPlace: e.target.value.slice(0, 80) }),
+timeNote: s.birthTime ? 'your rising and houses are unlocked.' : 'both optional. time and place unlock your rising and houses.',
+skyChips: STARS.filter((st) => !st.time || s.birthTime).map((st) => { const on = s.stars.some((x) => x.name === st.name), sel = s.starSel === st.name; return { label: (on ? '✦ ' : '') + st.name, on: String(on), border: sel ? '#d39aa8' : on ? 'rgba(211,154,168,.5)' : 'rgba(237,241,244,.25)', bg: sel ? 'rgba(124,64,80,.45)' : 'transparent',
+  pick: () => { if (!on) this.setState((st2) => ({ stars: st2.stars.concat({ name: st.name, open: false, msg: '' }), starSel: st.name, skyAsked: st2.skyAsked || st2.stars.length > 0 })); else if (!sel) this.setState({ starSel: st.name }); else this.setState((st2) => { const rest = st2.stars.filter((x) => x.name !== st.name); return { stars: rest, starSel: rest.length ? rest[rest.length - 1].name : null }; }); } }; }),
+...(() => {
+const sel = s.stars.find((x) => x.name === s.starSel);
+const setSel = (patch, extra) => this.setState((st2) => Object.assign({ stars: st2.stars.map((x) => (x.name === st2.starSel ? Object.assign({}, x, patch) : x)) }, extra || {}));
+const sign = sel ? STARS.find((x) => x.name === sel.name).sign : '';
+return { hasStar: !!sel, starTitle: sel ? (sel.name + ' in ' + sign).toUpperCase() : '', starOpen: String(!!(sel && sel.open)), starOpenBool: !!(sel && sel.open), openTrack: sel && sel.open ? '#7c4050' : 'rgba(237,241,244,.18)', openKnob: sel && sel.open ? 26 : 3,
+  toggleOpen: () => setSel({ open: !(sel && sel.open) }, { skyAsked: true }), starMsg: sel ? sel.msg : '', onStarMsg: (e) => setSel({ msg: e.target.value.slice(0, 180) }),
+  unfeature: () => this.setState((st2) => { const rest = st2.stars.filter((x) => x.name !== st2.starSel); return { stars: rest, starSel: rest.length ? rest[rest.length - 1].name : null }; }) };
+})(),
+signsOn: String(s.showSigns), signsTrack: s.showSigns ? '#7c4050' : 'rgba(237,241,244,.18)', signsKnob: s.showSigns ? 26 : 3, toggleSigns: () => this.setState({ showSigns: !s.showSigns }),
+skyMarks: step === 'sky' ? s.stars.map((x) => { const p = STAR_POS[x.name], sign = STARS.find((y) => y.name === x.name).sign, d = x.name === s.starSel ? 12 : 9; return { x: p[0] - d / 2, y: p[1] - d / 2, d, ring: x.open ? '2px solid #d39aa8' : '0', lx: p[0] + 10, ly: p[1] - 8, label: x.name + ' in ' + sign + (x.open ? ' · opens' : '') }; }) : [],
+skyBack: () => this.go(s.rings.length ? 'rings' : 'places'), toSky: () => this.go('sky'),
+skyNextLabel: s.stars.length || s.birthTime || s.birthPlace ? 'continue' : 'skip for now',
+faceNote: s.faceDone ? 'background removed. we zoomed in on your face so it fills the planet. you can touch up the edges any time in settings.' : s.faceOn ? 'removing your background… the first one may take a moment.' : 'in this preview, the demo face stands in for your photo.',
+noneAdded: !s.added.length, hasShelf: (s.added.length > 0 || (s.scanned && !s.scanDone) || Object.values(s.fail).some((f) => f && f !== 'notme')) && !s.emptyAsk && !(s.place === 'ether' && (!s.added.includes('ether') || s.etherMore)),
+shelfTop: (s.place && !s.added.includes(s.place)) ? (s.fail[s.place] ? 694 : s.place === 'instagram' ? 670 : 624) : 484,
+shelfH: (s.place && !s.added.includes(s.place)) ? (s.fail[s.place] ? 76 : s.place === 'instagram' ? 84 : 130) : 270,
+...(() => {
+const failed = Object.keys(s.fail).filter((k) => s.fail[k] && s.fail[k] !== 'notme' && !s.added.includes(k) && !(s.scanned && !s.scanDone && s.place === k));
+const ids = s.added.concat(failed, s.scanned && !s.scanDone && s.place && !s.added.includes(s.place) ? [s.place] : []);
+const rows = [], thumbs = [], ghosts = [];
+ids.forEach((id, i) => {
+const P = this.P(id), broken = failed.includes(id), scanning = !s.added.includes(id) && !broken, top = i * 70;
+rows.push({ top, name: P.name, status: scanning ? 'scanning your ' + P.name + '…' : broken ? this.failRow(id) : this.placeStatus(id), statusColor: scanning || broken ? '#c4c9cf' : '#d39aa8', canTune: !scanning, act: broken ? 'fix link' : 'fine-tune', tune: () => (broken ? this.setState({ place: id, pin: s.failText[id] || '', tuning: null }) : this.openTune(id)), label: (broken ? 'fix the link for ' : 'fine-tune ') + P.name, more: !scanning && !broken && this.count(id) > 6 ? '+' + (this.count(id) - 6) : '', moreX: 6 * (26 + 4) + 2, moreY: top + 34 + 8 });
+if (!broken) for (let k = 0; k < (scanning ? 6 : Math.min(6, this.count(id))); k++) (scanning ? ghosts : thumbs).push({ x: k * (26 + 4), y: top + 34, src: id === 'ether' ? pic(s.etherPicks[k]) : pic(i * 3 + k) });
+});
+return { shelfRows: rows, shelfThumbs: thumbs.slice(0, Math.max(0, thumbs.length)), shelfGhosts: ghosts, shelfInner: ids.length * 70 };
+})(),
+...(() => {
+const id = s.tuning;
+if (!id) return { tuneOpen: false, tuneBlocks: [], tunePics: [], tuneGrid: [], tunePhotoRows: [], tuneShowMore: false, tuneInner: 0 };
+const P = this.P(id), t = this.tuneOf(id), sing = P.unit.replace(/s$/, '');
+const blocks = [], pics = [], grid = [], photoRows = [];
+let inner = 0;
+if (P.boards) {
+this.boardList(id).forEach((b, i) => {
+const on = this.boardOn(id, b), seen = this.boardSeen(id, b), top = i * 104, peeking = s.peeking === id + '/' + b.name;
+const flip = () => { const now = this.boardList(id).filter((x) => this.boardOn(id, x)).map((x) => x.name); this.setTune(id, { on: on ? now.filter((n) => n !== b.name) : now.concat(b.name) }); };
+blocks.push({ top, name: b.name, line: peeking ? 'peeking…' : on ? b.n + ' images · in your orbit' : seen ? b.n + ' images · left out' : 'not in your orbit yet', on: String(on), flip, swLabel: b.name + ' in your orbit', track: on ? '#7c4050' : 'rgba(237,241,244,.18)', knob: on ? 26 : 3, peekable: !seen && !peeking, peekLabel: 'tap to peek at this ' + sing, peek: () => { this.setState({ peeking: id + '/' + b.name }); this.later(900, () => { this.setState({ peeking: null }); this.setTune(id, { seen: (this.tuneOf(id).seen || []).concat(b.name) }); }); }, swTop: top + 10, nameTop: top + 12, lineTop: top + 34, peekTop: top + 56 });
+if (seen) for (let k = 0; k < Math.min(8, b.n); k++) pics.push({ x: 24 + k * 58, y: top + 58, src: pic(i * 2 + k), op: on ? 1 : 0.3 });
+});
+inner = this.boardList(id).length * 104 + 56;
+} else if (P.mode === 'photos') {
+const out = t.out || [];
+Array.from({ length: P.n }, (_, i) => i).filter((i) => !out.includes(i)).forEach((i, r) => {
+const caps = t.caps || {};
+photoRows.push({ top: r * 66 + 6, src: pic(i), cap: caps[i] || '', placeholder: 'what it is, who made it…', onCap: (e) => this.setTune(id, { caps: Object.assign({}, this.tuneOf(id).caps || {}, { [i]: e.target.value.slice(0, 120) }) }), remove: () => this.setTune(id, { out: (this.tuneOf(id).out || []).concat(i) }), label: 'take photo ' + (i + 1) + ' out' });
+});
+inner = photoRows.length * 66 + 12;
+} else {
+const out = t.out || [];
+const N = id === 'ether' ? s.etherPicks.length : P.n;
+for (let i = 0; i < N; i++) {
+const isOut = out.includes(i), c = i % 6, r = Math.floor(i / 6);
+grid.push({ x: 24 + c * 92, y: r * (104 + 8) + 8, src: pic(id === 'ether' ? s.etherPicks[i] : i), on: String(!isOut), op: isOut ? 0.3 : 1, mark: isOut ? 'left out' : '✓', label: (isOut ? 'add ' : 'leave out ') + sing + ' ' + (i + 1), flip: () => { const now = this.tuneOf(id).out || []; this.setTune(id, { out: now.includes(i) ? now.filter((x) => x !== i) : now.concat(i) }); } });
+}
+inner = Math.ceil(N / 6) * (104 + 8) + 16;
+}
+return {
+tuneOpen: true, tuneName: P.name, tuneStatus: this.placeStatus(id), tuneBlocks: blocks, tunePics: pics, tuneGrid: grid, tunePhotoRows: photoRows, tuneInner: inner,
+tuneIsBoards: !!P.boards, tuneShowMore: !!P.boards && P.boards.some((b) => b.more) && !t.more, tuneMoreTop: this.boardList(id).length * 104 + 8, tuneMoreLabel: 'show more ' + P.unit, tuneShowMoreGo: () => this.setTune(id, { more: true }),
+tuneHasLink: !!P.link && !(id === 'instagram' && s.igConnected), tuneIgConnected: id === 'instagram' && s.igConnected,
+tuneIgNote: 'connected as @' + this.username() + '. only the posts you tick are in this ring; new posts wait here until you tick them.',
+disconnectIg: () => this.setState((st) => ({ igConnected: false, tuning: null, added: st.added.filter((x) => x !== 'instagram'), place: 'instagram', tune: Object.assign({}, st.tune, { instagram: undefined }) })),
+tuneAddLabel: id === 'instagram' ? 'ADD POST OR REEL LINKS' : id === 'substack' ? 'ADD POSTS YOU LIKED' : 'ADD ANOTHER ' + P.name.toUpperCase() + ' LINK',
+tuneAddPh: id === 'spotify' ? 'a song, album or playlist link' : (id === 'instagram' || id === 'substack') ? 'paste links, one or more' : 'paste a public link',
+tuneAddDraft: s.addDraft[id] || '', onTuneAdd: (e) => this.setState((st) => ({ addError: '', addDraft: Object.assign({}, st.addDraft, { [id]: e.target.value }) })),
+tuneAddGo: () => { const raw = (s.addDraft[id] || '').trim(); if (!/[a-z0-9-]\.[a-z]{2,}/i.test(raw)) { this.setState({ addError: 'enter a valid public link.' }); return; } const links = raw.split(/[\s,]+/).filter(Boolean); this.setState((st) => ({ addError: '', addDraft: Object.assign({}, st.addDraft, { [id]: '' }), extra: Object.assign({}, st.extra, { [id]: (st.extra[id] || []).concat(links) }) })); },
+tuneAddError: s.addError,
+tuneExtras: (s.extra[id] || []).map((u, k) => ({ label: u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 34), aria: 'take out ' + u, remove: () => this.setState((st) => ({ extra: Object.assign({}, st.extra, { [id]: (st.extra[id] || []).filter((_, j) => j !== k) }) })) })),
+tuneIsPhotos: P.mode === 'photos', tuneIsEther: id === 'ether',
+tuneLinkLabel: 'YOUR ' + P.name.toUpperCase() + ' LINK', tuneLink: t.draft != null ? t.draft : this.linkFor(id),
+onTuneLink: (e) => this.setTune(id, { draft: e.target.value }),
+tuneScan: () => { if (t.scanning) return; this.setTune(id, { scanning: true }); this.later(1500, () => { const now = this.tuneOf(id); this.setTune(id, { scanning: false, draft: null }); this.setState((st) => ({ links: Object.assign({}, st.links, { [id]: now.draft != null ? now.draft : st.links[id] }) })); }); },
+tuneScanLabel: t.scanning ? 'scanning…' : 'scan',
+tuneRemoveLabel: 'take ' + P.name + ' out of my orbit',
+tuneRemove: () => { this.stopVoice(); this.setState((st) => ({ tuning: null, added: st.added.filter((x) => x !== id), place: null, tune: Object.assign({}, st.tune, { [id]: undefined }) })); },
+closeTune: () => this.setState({ tuning: null }),
+};
+})(),
+
+name: s.name, birthday: s.birthday, email: s.email, username: this.username(), pin: s.pin, first: this.first(), firstUpper: this.first().toUpperCase(),
+micLabel: s.listening ? 'listening…' : 'say it', micNote: s.micNote,
+ageNote: young ? 'orbit is for people 16 and over. we’ll be here when you are.' : 'only to check you’re 16 or over, and to start your night sky. never shown to anyone.',
+ageColor: young ? '#d39aa8' : '#c4c9cf', nameBlocked, nameOpacity: nameBlocked ? 0.4 : 1,
+readingLines: reading.slice(0, s.lines), readOpacity: s.lines >= 3 ? 1 : 0,
+sx: x - 6, sy: y - 6, sw: w + 12, sh: h + 12, dim: f.dimLevel != null ? f.dimLevel : 0.58,
+starX, starY, bubX, bubY, bubbleLabel: s.voice === 'off' ? 'YOUR GUIDE · FOLLOW THE GLOW' : 'YOUR GUIDE', doLine: f.doLine, sayLine: f.say,
+begin: () => { this.lastKey = 'hello'; this.play(['73']); this.setState({ step: 'name' }); },
+onName: (e) => this.setState({ name: e.target.value }),
+onBday: (e) => { const v = e.target.value; this.setState({ birthday: v, skyDone: false }); const ag = this.age(v); if (ag !== null && ag >= 16) this.later(4200, () => this.setState({ skyDone: true })); },
+listen: () => {
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Rec) { this.setState({ micNote: 'talking isn’t available in this preview. type it instead.' }); return; }
+try {
+const r = new Rec(); r.lang = 'en-US'; r.interimResults = false;
+r.onresult = (ev) => { const t = ev.results[0][0].transcript.replace(/^(my name is|i'm|i am|it's|call me)\s+/i, '').replace(/[.!?]$/, ''); this.setState({ name: t, micNote: '' }); };
+r.onerror = () => this.setState({ micNote: 'i couldn’t hear you in this preview. type it instead.', listening: false });
+r.onend = () => this.setState({ listening: false });
+this.stopVoice(); r.start(); this.setState({ listening: true, micNote: '' });
+} catch (err) { this.setState({ micNote: 'talking isn’t available in this preview. type it instead.' }); }
+},
+toName: () => this.go('name'), toSpot: () => this.go('spot'), toFace: () => { if (!this.spotOk()) return; this.go('face'); }, toPlaces: () => this.go('places'),
+nameHandle: this.nameHandle(), useName: String(s.userMode === 'name'), useCustom: String(s.userMode === 'custom'), useCustomBool: s.userMode === 'custom', customUser: s.user || '',
+nameOptBorder: s.userMode === 'name' ? '#d39aa8' : 'rgba(237,241,244,.25)', nameOptBg: s.userMode === 'name' ? 'rgba(124,64,80,.45)' : 'transparent',
+customOptBorder: s.userMode === 'custom' ? '#d39aa8' : 'rgba(237,241,244,.25)', customOptBg: s.userMode === 'custom' ? 'rgba(124,64,80,.45)' : 'transparent',
+chooseName: () => this.setState({ userMode: 'name' }), chooseCustom: () => this.setState({ userMode: 'custom', user: s.user || '' }),
+userNote: !s.userMode ? 'you can change it later in settings.' : s.userMode === 'name' ? 'friends find you as @' + this.nameHandle() + ', or by your name. it’s free ✓' : this.userTaken() ? '@' + s.user + ' is taken. try @' + s.user + '_' + ((s.name.trim().split(/\s+/).slice(1).pop() || 'orbit').toLowerCase().replace(/[^a-z0-9]/g, '')) + ' or @' + s.user + 'orbits.' : this.userOk() ? '@' + s.user + ' is free ✓' : '3 to 20 letters, numbers or underscores.',
+userNoteColor: s.userMode && (this.userOk() || this.userTaken()) ? '#d39aa8' : '#c4c9cf',
+spotBlocked: !this.spotOk(), spotOpacity: this.spotOk() ? 1 : 0.4, pass: s.pass,
+onUser: (e) => this.setState({ user: e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20) }),
+onEmail: (e) => { const n = (this.emailN || 0) + 1; this.emailN = n; this.setState({ email: e.target.value, emailIdle: false }); this.later(1400, () => { if (this.emailN === n) this.setState({ emailIdle: true }); }); },
+onPass: (e) => this.setState({ pass: e.target.value, emailIdle: true }),
+chooseFace: () => { this.setState({ faceOn: true, faceDone: false }); this.later(3200, () => this.setState({ faceDone: true })); },
+onPin: (e) => { const v = e.target.value; this.setState((st) => ({ pin: v, fail: st.fail[st.place] && st.fail[st.place] !== 'notme' && st.fail[st.place] !== 'noanswer' ? Object.assign({}, st.fail, { [st.place]: null }) : st.fail })); const tok = (this.pinTok = (this.pinTok || 0) + 1); if (v.trim().length >= 3) this.later(650, () => { if (this.pinTok === tok) this.runScan(); }); },
+scan: () => this.runScan(),
+failOn: !!(s.place && s.fail[s.place] && !s.added.includes(s.place)),
+failMsg: s.place && s.fail[s.place] ? this.failMessage(s.place) : '',
+failBtns: !!(s.place && s.fail[s.place] && s.fail[s.place] !== 'notme' && !s.added.includes(s.place)),
+failA: s.fail[s.place] === 'isyou' ? 'yes, that’s me' : 'fill it from the ether →',
+failB: s.fail[s.place] === 'isyou' ? 'not me' : 'use my own photos',
+failGoA: () => { const id = s.place; if (s.fail[id] === 'isyou') { this.setState((st) => ({ fail: Object.assign({}, st.fail, { [id]: null }), added: st.added.includes(id) ? st.added : st.added.concat(id) })); return; } this.setState({ place: 'ether', pin: '' }); },
+failGoB: () => { const id = s.place; if (s.fail[id] === 'isyou') { this.setState((st) => ({ pin: '', fail: Object.assign({}, st.fail, { [id]: 'notme' }) })); return; } this.setState({ place: 'photos', pin: '' }); },
+scanAgain: !!(s.place && s.fail[s.place] === 'noanswer'), pinW: s.place && s.fail[s.place] === 'noanswer' ? 220 : 332,
+toReading: () => { this.go('reading'); [1, 2, 3].forEach((n) => this.later(600 + n * 2400, () => { this.setState({ lines: n }); })); },
+toFinale: () => this.go('finale'),
+placesContinue: () => {
+if (s.scanned && !s.scanDone) return;
+if (step === 'places' && s.place === 'ether' && (!s.added.includes('ether') || s.etherMore) && !s.tuning) { this.renderVals().keepEther(); return; }
+if (!s.added.length) { if (!s.emptyAsk) { this.stopVoice(); this.setState({ emptyAsk: true, place: null, tuning: null }); } else { this.setState({ emptyAsk: false }); this.go('sky'); } return; }
+const keep = s.rings.length && s.rings.flatMap((r) => r.places).sort().join() === s.added.slice().sort().join();
+const rings = keep ? s.rings : s.added.map((id) => ({ id: 'r-' + id, places: [id], name: '', who: this.defWho(id) }));
+this.stopVoice(); this.setState({ step: 'rings', tuning: null, rings, openRing: keep ? s.openRing : 0 });
+},
+ringsSub: s.rings.length > 5 ? 'lots of rings. open one and tap “join with next” to share a ring, or keep them all.' : 'each place you added is a ring around you. name them, order them, choose who sees them.',
+ringInner: s.rings.length ? this.ringY(s.rings.length - 1) - 254 + (s.rings.length - 1 === s.openRing ? 268 : 70) : 0,
+ringRows: s.rings.map((r, i) => {
+const open = i === s.openRing, n = s.rings.length;
+const count = r.places.reduce((a, id) => a + this.count(id), 0);
+const setRing = (patch, extra) => this.setState((st) => Object.assign({ rings: st.rings.map((x, j) => (j === i ? Object.assign({}, x, patch) : x)) }, extra || {}));
+const move = (d) => { const j = i + d; if (j < 0 || j >= n) return; const next = s.rings.slice(); [next[i], next[j]] = [next[j], next[i]]; this.setState({ rings: next, openRing: j, moved: true }); };
+const friends = r.who === 'friends';
+return {
+yIn: this.ringY(i) - 254,
+y: this.ringY(i), h: open ? 252 : 58, open, expanded: String(open), swatch: ['#7c4050', '#c4c9cf', '#3a3f46'][i % 3],
+label: 'RING ' + (i + 1) + (i === 0 ? ' · CLOSEST TO YOU' : ''), title: this.ringTitle(r), summary: count + ' pictures · ' + (friends ? 'friends' : 'anyone'),
+toggle: () => this.setState({ openRing: i }),
+name: r.name, onName: (e) => setRing({ name: e.target.value.slice(0, 32) }, e.target.value.trim() ? { named: true } : {}),
+fills: r.places.map((id) => PLACES.find((q) => q.id === id).name).join(' + ') + ' · ' + count + ' pictures',
+isFriends: String(friends), isAnyone: String(!friends),
+friendsBorder: friends ? '#d39aa8' : 'rgba(237,241,244,.25)', friendsBg: friends ? 'rgba(124,64,80,.45)' : 'transparent',
+anyoneBorder: !friends ? '#d39aa8' : 'rgba(237,241,244,.25)', anyoneBg: !friends ? 'rgba(124,64,80,.45)' : 'transparent',
+toFriends: () => setRing({ who: 'friends' }, { whoSet: true }), toAnyone: () => setRing({ who: 'everyone' }, { whoSet: true }),
+up: () => move(-1), down: () => move(1), upOff: String(i === 0), downOff: String(i === n - 1), upOpacity: i === 0 ? 0.3 : 1, downOpacity: i === n - 1 ? 0.3 : 1,
+canJoin: open && (r.places.length > 1 || i < n - 1), joinLabel: r.places.length > 1 ? 'pull apart' : 'join with next ↓',
+join: () => this.setState((st) => { const x = st.rings[i]; if (!x) return {}; if (x.places.length > 1) return { rings: st.rings.flatMap((y, j) => (j === i ? y.places.map((id, k) => ({ id: 'r-' + id, places: [id], name: k === 0 ? y.name : '', who: this.defWho(id) })) : [y])), openRing: i }; const b = st.rings[i + 1]; if (!b) return {}; const next = st.rings.slice(); next.splice(i, 2, Object.assign({}, x, { id: x.id + '+' + b.id, places: x.places.concat(b.places) })); return { rings: next, openRing: i }; }),
+upLabel: 'move ' + this.ringTitle(r) + ' up', downLabel: 'move ' + this.ringTitle(r) + ' down',
+};
+}),
+helloOpen: s.hello, helloClosed: !s.hello,
+openHello: () => { this.stopVoice(); this.setState({ hello: true }); }, closeHello: () => this.setState({ hello: false }),
+};
+}
+}
+</script>
+</body>
+</html>
