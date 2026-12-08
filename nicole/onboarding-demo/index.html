@@ -134,6 +134,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
     const tmp = document.createElement('div');
     build(tpl, comp.renderVals(), tmp);
     morph(stage, [...tmp.childNodes]);
+    // Like the canvas, run the after-update hook: it starts each step's voice line.
+    if (mounted && comp.componentDidUpdate) comp.componentDidUpdate();
   }
 
   function fit() {
@@ -151,9 +153,11 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 
   window.addEventListener('resize', fit);
   window.addEventListener('beforeunload', () => { if (comp.componentWillUnmount) comp.componentWillUnmount(); });
+  let mounted = false;
   fit();
   render();
   if (comp.componentDidMount) comp.componentDidMount();
+  mounted = true;
   window.comp = comp;
   window.ready = true;
 })();
