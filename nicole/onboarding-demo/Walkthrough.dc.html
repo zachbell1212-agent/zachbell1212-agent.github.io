@@ -129,13 +129,20 @@ body{margin:0;background:#000}
 <p style="position: absolute; left: 54px; top: 222px; width: 336px; margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.3">pick up to five. the ether will follow.</p>
 <div role="group" aria-label="what you’re into, pick up to five" style="position: absolute; left: 54px; top: 290px; width: 336px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
 <sc-for list="{{intoTiles}}" as="t" hint-placeholder-count="12">
-<button type="button" aria-pressed="{{t.on}}" onClick="{{t.flip}}" style="position: relative; height: 98px; padding: 0; border: 2px solid {{t.border}}; border-radius: 2px; overflow: hidden; background: #08090d">
+<button type="button" aria-pressed="{{t.on}}" onClick="{{t.flip}}" style="position: relative; height: 84px; padding: 0; border: 2px solid {{t.border}}; border-radius: 2px; overflow: hidden; background: #08090d">
 <img src="{{t.src}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{t.op}}">
 <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 7px 6px; background: linear-gradient(rgba(8,9,13,0), rgba(8,9,13,.92)); color: #edf1f4; font-size: 12px; line-height: 1.2; text-align: left">{{t.mark}}{{t.label}}</span>
 </button>
 </sc-for>
 </div>
-<p role="status" style="position: absolute; left: 54px; top: 730px; width: 336px; margin: 0; font-size: 13px; line-height: 1.45; color: #c4c9cf">{{intoNote}}</p>
+<input id="wtOwn" type="text" autocomplete="off" aria-label="add your own, up to three" value="{{ownDraft}}" onChange="{{onOwn}}" placeholder="{{ownPh}}" disabled="{{ownFull}}" style="position: absolute; left: 54px; top: 660px; width: 250px; height: 40px; font-size: 16px">
+<button type="button" class="ghost" onClick="{{addOwnGo}}" disabled="{{ownFull}}" style="position: absolute; left: 318px; top: 664px; width: 72px">add</button>
+<div aria-label="your own words" style="position: absolute; left: 54px; top: 708px; width: 336px; display: flex; gap: 6px; overflow: hidden">
+<sc-for list="{{ownChips}}" as="c" hint-placeholder-count="0">
+<button type="button" onClick="{{c.drop}}" aria-label="{{c.aria}}" style="height: 26px; padding: 0 8px; border: 1px solid #d39aa8; border-radius: 2px; background: rgba(124,64,80,.25); color: #edf1f4; font-size: 12px; white-space: nowrap">{{c.word}} ×</button>
+</sc-for>
+</div>
+<p role="status" style="position: absolute; left: 54px; top: 748px; width: 336px; margin: 0; font-size: 13px; line-height: 1.45; color: #c4c9cf">{{intoNote}}</p>
 <button type="button" class="ghost" onClick="{{toFaceBack}}" style="position: absolute; left: 54px; top: 800px">back</button>
 <button type="button" class="pill" onClick="{{toPlaces}}" style="position: absolute; left: 250px; top: 796px; width: 150px">{{intoNextLabel}}</button>
 </sc-if>
@@ -373,7 +380,13 @@ body{margin:0;background:#000}
 <img class="pull" src="./_blob/c81853ad7161710f084bd38f56b01c50" alt="Your whole orbit: your face with rings of pictures around it" style="width: 1440px; height: 840px; object-fit: cover; transform-origin: 50% 45%">
 </div>
 <div class="rise" style="position: absolute; left: 0; right: 0; top: 690px; text-align: center; font-family: 'Climate Crisis', sans-serif; font-size: 34px; animation-delay: 2.2s">WELCOME TO YOUR ORBIT, {{firstUpper}}.</div>
-<div class="rise" style="position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; gap: 14px; animation-delay: 2.6s">
+<sc-if value="{{hasIntoLine}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="position: absolute; left: 370px; right: 370px; top: 742px; text-align: center; padding: 8px 12px; background: rgba(8,9,13,.86); animation-delay: 2.4s">
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 17px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">into: {{intoLine}}</p>
+<p style="margin: 3px 0 0; font-size: 11px; color: #c4c9cf">on your profile · hide it or change it in settings</p>
+</div>
+</sc-if>
+<div class="rise" style="position: absolute; left: 0; right: 0; top: 812px; display: flex; justify-content: center; gap: 14px; animation-delay: 2.6s">
 <button type="button" class="pill">save a picture of my orbit</button>
 <button type="button" onClick="{{restart}}" style="min-height: 48px; padding: 0 26px; border-radius: 2px; border: 1px solid rgba(237,241,244,.4); background: transparent; color: #edf1f4; font-size: 15px; font-weight: 500">start over</button>
 </div>
@@ -443,11 +456,11 @@ const pic = (i) => './_blob/' + ART[((i % 8) + 8) % 8];
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', voice: 'heart', hello: false, skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', listening: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null, into: [], intoFull: false };
+this.state = { step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', voice: 'heart', hello: false, skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', listening: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null, into: [], intoFull: false, intoOwn: [], ownDraft: '' };
 this.timers = [];
 this.lastKey = '';
 }
-componentWillUnmount() { if (this.onTyping) document.removeEventListener('input', this.onTyping, true); this.timers.forEach(clearTimeout); this.stopVoice(); if (this.sets) Object.values(this.sets).forEach((set) => Object.values(set).forEach((u) => URL.revokeObjectURL(u))); }
+componentWillUnmount() { if (this.onTyping) document.removeEventListener('input', this.onTyping, true); if (this.onOwnKey) document.removeEventListener('keydown', this.onOwnKey, true); this.timers.forEach(clearTimeout); this.stopVoice(); if (this.sets) Object.values(this.sets).forEach((set) => Object.values(set).forEach((u) => URL.revokeObjectURL(u))); }
 later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
 stopVoice() { if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; } }
 componentDidMount() {
@@ -457,6 +470,8 @@ this.typingUntil = Date.now() + 1300; const n = (this.typeN || 0) + 1; this.type
 this.later(1350, () => { if (this.typeN === n) this.setState({ typedAt: Date.now() }); });
 };
 document.addEventListener('input', this.onTyping, true);
+this.onOwnKey = (e) => { if (e.key === 'Enter' && e.target && /Own$/.test(e.target.id || '')) { e.preventDefault(); this.addOwn(); } };
+document.addEventListener('keydown', this.onOwnKey, true);
 this.sets = {};
 const load = (who, url) => fetch(url).then((res) => res.json()).then((data) => {
 const urls = {};
@@ -544,6 +559,20 @@ userTaken() { return ['maya', 'orbit', 'nicole', 'admin', 'test', 'hello'].inclu
 emailOk() { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(this.state.email.trim()); }
 spotOk() { return this.userOk() && this.emailOk() && this.state.pass.length >= 8; }
 userOk() { if (!this.state.userMode) return false; if (this.state.userMode === 'name') return true; return /^[a-z0-9_]{3,20}$/.test(this.state.user || '') && !this.userTaken(); }
+addOwn(raw) {
+// your own words, up to three, beside the picture topics; lowercase, short, no repeats of a topic you can tap
+const text = raw === undefined ? this.state.ownDraft : raw;
+const words = String(text || '').split(',').map((w) => w.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 24)).filter(Boolean);
+const topics = (this.intoPics || []).map((g) => String(g.label).toLowerCase());
+const own = this.state.intoOwn.slice();
+words.forEach((w) => { if (own.length < 3 && !own.includes(w) && !topics.includes(w)) own.push(w); });
+this.setState({ intoOwn: own, ownDraft: '' });
+}
+intoWords() {
+const s = this.state;
+const topics = s.into.map((id) => ((this.intoPics || []).find((g) => g.id === id) || {}).label).filter(Boolean);
+return topics.concat(s.intoOwn);
+}
 intoPool() {
 const groups = (this.intoPics || []).filter((g) => this.state.into.includes(g.id));
 const out = [];
@@ -558,7 +587,7 @@ const f = this.focusNow(); this.held = f; this.heldStep = this.state.step; retur
 }
 focusNow() {
 const s = this.state;
-const R = { into: [46, 282, 350, 432], choice: [46, 304, 350, 128], custom: [46, 424, 350, 84], begin: [600, 600, 240, 56], name: [46, 308, 342, 72], bday: [46, 418, 342, 68], next: [244, 790, 162, 60], age: [46, 490, 342, 72], pass: [46, 618, 350, 84], email: [46, 532, 350, 80], choose: [46, 318, 186, 72], pin: [46, 478, 350, 90], placeBtn: [46, 492, 236, 64], grid: [46, 262, 350, 196], gridNext: [46, 262, 350, 600], preview: [418, 100, 1006, 780], read: [610, 630, 220, 68], finale: [0, 60, 1440, 840] };
+const R = { into: [46, 282, 350, 458], choice: [46, 304, 350, 128], custom: [46, 424, 350, 84], begin: [600, 600, 240, 56], name: [46, 308, 342, 72], bday: [46, 418, 342, 68], next: [244, 790, 162, 60], age: [46, 490, 342, 72], pass: [46, 618, 350, 84], email: [46, 532, 350, 80], choose: [46, 318, 186, 72], pin: [46, 478, 350, 90], placeBtn: [46, 492, 236, 64], grid: [46, 262, 350, 196], gridNext: [46, 262, 350, 600], preview: [418, 100, 1006, 780], read: [610, 630, 220, 68], finale: [0, 60, 1440, 840] };
 const out = (key, r, doLine, say, extra) => Object.assign({ key, r: R[r], doLine, say }, extra || {});
 if (s.step === 'intro') return out('intro', 'begin', 'tap “make your own orbit”', 'hi. i’m your guide. follow my glow and i’ll show you around.');
 if (s.step === 'name' && !s.greeted) return out('hello', 'name', 'hi, i’m your guide', 'i can talk you through it, or you can go on your own.', { clips: ['73'], dimLevel: 0.3 });
@@ -664,7 +693,7 @@ guideOn: s.guide && step !== 'intro', guideLabel: s.guide ? 'guide: on' : 'guide
 toggleGuide: () => { this.stopVoice(); this.lastKey = ''; this.setState({ guide: !s.guide, greeted: true }); },
 beginSolo: () => { this.lastKey = 'name'; this.setState({ guide: false, step: 'name' }); },
 toggleSound: () => { this.stopVoice(); this.setState({ voice: s.voice === 'off' ? 'heart' : 'off' }); },
-restart: () => { this.timers.forEach(clearTimeout); this.timers = []; this.stopVoice(); this.lastKey = ''; this.setState({ step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', hello: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null, into: [], intoFull: false }); },
+restart: () => { this.timers.forEach(clearTimeout); this.timers = []; this.stopVoice(); this.lastKey = ''; this.setState({ step: 'intro', name: '', birthday: '', email: '', pass: '', user: null, userMode: null, pin: '', skyDone: false, faceOn: false, faceDone: false, scanned: false, scanDone: false, place: null, added: [], rings: [], openRing: 0, named: false, whoSet: false, moved: false, lines: 0, micNote: '', hello: false, greeted: false, guide: true, tune: {}, links: {}, tuning: null, tuneSeen: false, tuneCount: 0, peeking: null, extra: {}, addDraft: {}, addError: '', igConnected: false, stars: [], starSel: null, birthTime: '', birthPlace: '', showSigns: true, skyAsked: false, fail: {}, failText: {}, etherPicks: [], etherMore: false, emptyAsk: false, opening: null, into: [], intoFull: false, intoOwn: [], ownDraft: '' }); },
 showPanel: step !== 'intro' && step !== 'reading' && step !== 'finale',
 isIntro: step === 'intro', isName: step === 'name', isSpot: step === 'spot', isFace: step === 'face', isInto: step === 'into', isPlaces: step === 'places', isRings: step === 'rings', isReading: step === 'reading', isSky: step === 'sky', isFinale: step === 'finale',
 skyOpacity: a !== null && !young ? 0.95 : 0,
@@ -807,7 +836,12 @@ igSoonOpen: String(!!s.igSoon), igConnectLabel: s.igSoon ? 'connecting instagram
 intoTiles: (this.intoPics && this.intoPics.length ? this.intoPics : []).map((g, i) => { const on = s.into.includes(g.id); return { src: g.pics[0] || pic(i), label: g.label, mark: on ? '✓ ' : '', on: String(on), border: on ? '#d39aa8' : 'rgba(237,241,244,.18)', op: on ? 1 : (s.into.length >= 5 ? 0.35 : 0.75),
 flip: () => this.setState((st) => { if (st.into.includes(g.id)) return { into: st.into.filter((x) => x !== g.id), intoFull: false }; if (st.into.length >= 5) return { intoFull: true }; return { into: st.into.concat(g.id), intoFull: false }; }) }; }),
 intoNote: s.intoFull ? 'five is the most. let one go to pick another.' : s.into.length ? s.into.length + ' of 5 · you can change these any time in settings.' : (this.intoPics && !this.intoPics.length ? 'pictures didn’t load. you can skip this.' : 'not sure? skip it. you can tell us later.'),
-intoNextLabel: s.into.length ? 'continue' : 'skip for now',
+intoNextLabel: s.into.length || s.intoOwn.length ? 'continue' : 'skip for now',
+ownDraft: s.ownDraft, ownFull: s.intoOwn.length >= 3, ownPh: s.intoOwn.length >= 3 ? 'three of your own is the most' : 'add your own · ceramics, 70s sci-fi…',
+onOwn: (e) => { const v = e.target.value; if (/,\s*$/.test(v)) this.addOwn(v); else this.setState({ ownDraft: v.slice(0, 60) }); },
+addOwnGo: () => this.addOwn(),
+ownChips: s.intoOwn.map((w) => ({ word: w, aria: 'remove ' + w, drop: () => this.setState((st) => ({ intoOwn: st.intoOwn.filter((x) => x !== w) })) })),
+intoLine: this.intoWords().join(' · '), hasIntoLine: this.intoWords().length > 0,
 nameHandle: this.nameHandle(), useName: String(s.userMode === 'name'), useCustom: String(s.userMode === 'custom'), useCustomBool: s.userMode === 'custom', customUser: s.user || '',
 nameOptBorder: s.userMode === 'name' ? '#d39aa8' : 'rgba(237,241,244,.25)', nameOptBg: s.userMode === 'name' ? 'rgba(124,64,80,.45)' : 'transparent',
 customOptBorder: s.userMode === 'custom' ? '#d39aa8' : 'rgba(237,241,244,.25)', customOptBg: s.userMode === 'custom' ? 'rgba(124,64,80,.45)' : 'transparent',
