@@ -460,7 +460,7 @@ urls[k] = URL.createObjectURL(new Blob([bytes], { type: data.type }));
 });
 this.sets[who] = urls;
 }).catch(() => { this.sets[who] = {}; });
-load('heart', './_blob/bf488364b252634df91e879bad4f0f7a');
+load('heart', './_blob/b957b052a6abc7237f55666a27db4445');
 fetch('./_blob/da569233cba6f9dc639be49b6051322c').then((res) => res.json()).then((d) => { this.intoPics = d.into || []; this.setState({ intoReady: true }); }).catch(() => { this.intoPics = []; });
 }
 play(nums) {
@@ -481,6 +481,11 @@ next();
 componentDidUpdate() {
 const f = this.focus();
 if (f.key !== this.lastKey) { this.lastKey = f.key; const CLIP = { intro: '01', name: '02', bday: '03', sky: '04', young: '05', nameNext: '06', email: '07', spotNext: '08', choose: '09', reveal: '10', faceNext: '11', pin: '12', flying: '14', placesNext: '16', reading: '17', finale: '67' }; const c = f.clips || (CLIP[f.key] ? [CLIP[f.key]] : []); if (c.length) this.play(c); }
+}
+bdayBad(value) {
+const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || ''); if (!m) return false;
+const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+return Number(m[1]) < 1900 || d.getTime() > Date.now();
 }
 age(value) {
 const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || ''); if (!m) return null;
@@ -553,6 +558,7 @@ if (s.step === 'name' && !s.greeted) return out('hello', 'name', 'hi, i’m your
 if (s.step === 'name') {
 const a = this.age(s.birthday);
 if (!s.name.trim()) return out('name', 'name', 'write your name', 'what do people call you? type it, or just say it.');
+if (this.bdayBad(s.birthday)) return out('bdayCheck', 'bday', 'check the year', 'hmm, that date doesn’t look right. check the year?', { clips: ['87'] });
 if (a === null) return out('bday', 'bday', 'add your birthday', 'nice to meet you. now your birthday. it stays private.');
 if (a < 16) return out('young', 'age', 'orbit is 16+', 'orbit is for people sixteen and over. we’ll be here when you are.');
 if (!s.skyDone) return out('sky', 'preview', 'that’s your sky', 'these are the stars the night you were born.', { dimLevel: 0.25 });
@@ -627,7 +633,9 @@ const starY = preview && f.key !== 'reading' ? (f.key === 'finale' ? 70 : y + 8)
 const bubX = 18;
 const bubY = f.key === 'tuning' ? 700 : (low ? 60 : 632);
 const a = this.age(s.birthday);
-const young = a !== null && a < 16;
+const typingNow = this.typingUntil && Date.now() < this.typingUntil;
+const badDay = this.bdayBad(s.birthday) && !typingNow;
+const young = a !== null && a < 16 && !this.bdayBad(s.birthday);
 const step = s.step;
 const order = { intro: '', name: '1 OF 7 · YOU', spot: '2 OF 7 · YOUR SPOT', face: '3 OF 7 · FACE', into: '4 OF 7 · INTO', places: '5 OF 7 · PLACES', rings: '6 OF 7 · RINGS', sky: '7 OF 7 · SKY', reading: 'YOUR READING', finale: 'YOUR ORBIT' };
 const art = ['abc6da6aebea909eac08ad79094239ec', '28f96c00de0a03c117bf7eac2c09180d', '8811b1b78a5c22912302a7a83ef61385', '69136329c7d3fc5a203fc499917864fa', 'c14472fbd8974e1630152b6b57cf1332', 'c69051d1deceec471758012308ffd6bd', '69af71dae5bdd9c2fafcdb82adb7d2bf', 'bb74f12ac505df4db7fa7de257a864ea'];
@@ -638,7 +646,7 @@ const tx = 195 + Math.cos(ang) * 150 - 10, ty = 200 + Math.sin(ang) * 42 - Math.
 return { src: './_blob/' + art[i % 8], x: Math.round(tx), y: Math.round(ty), fx: Math.round(Math.cos(ang) * 260), fy: Math.round(Math.sin(ang) * 260 - 120), delay: ((i % 8) * 0.14).toFixed(2), cls: step === 'places' ? 'fly' : '' };
 }) : [];
 const reading = ['you collect texture before colour.', 'white, then a sudden flash of chrome.', 'you keep things that look handmade.'];
-const nameBlocked = !s.name.trim() || a === null || young;
+const nameBlocked = !s.name.trim() || a === null || young || this.bdayBad(s.birthday);
 return {
 progress: order[step], savedNote: (step === 'face' || step === 'into' || step === 'places' || step === 'rings' || step === 'sky') ? 'saved to @' + this.username() + ' ✓' : '',
 soundLabel: s.voice === 'off' ? 'sound: off' : 'sound: on',
@@ -769,14 +777,14 @@ closeTune: () => this.setState({ tuning: null }),
 
 name: s.name, birthday: s.birthday, email: s.email, username: this.username(), pin: s.pin, first: this.first(), firstUpper: this.first().toUpperCase(),
 micLabel: s.listening ? 'listening…' : 'say it', micNote: s.micNote,
-ageNote: young ? 'orbit is for people 16 and over. we’ll be here when you are.' : 'only to check you’re 16 or over, and to start your night sky. never shown to anyone.',
-ageColor: young ? '#d39aa8' : '#c4c9cf', nameBlocked, nameOpacity: nameBlocked ? 0.4 : 1,
+ageNote: badDay ? 'that date doesn’t look right. check the year, like 1996.' : young ? 'orbit is for people 16 and over. we’ll be here when you are.' : 'only to check you’re 16 or over, and to start your night sky. never shown to anyone.',
+ageColor: (young || badDay) ? '#d39aa8' : '#c4c9cf', nameBlocked, nameOpacity: nameBlocked ? 0.4 : 1,
 readingLines: reading.slice(0, s.lines), readOpacity: s.lines >= 3 ? 1 : 0,
 sx: x - 6, sy: y - 6, sw: w + 12, sh: h + 12, dim: f.dimLevel != null ? f.dimLevel : 0.58,
 starX, starY, bubX, bubY, bubbleLabel: s.voice === 'off' ? 'YOUR GUIDE · FOLLOW THE GLOW' : 'YOUR GUIDE', doLine: f.doLine, sayLine: f.say,
 begin: () => { this.lastKey = 'hello'; this.play(['73']); this.setState({ step: 'name' }); },
 onName: (e) => this.setState({ name: e.target.value }),
-onBday: (e) => { const v = e.target.value; this.setState({ birthday: v, skyDone: false }); const ag = this.age(v); if (ag !== null && ag >= 16) this.later(4200, () => this.setState({ skyDone: true })); },
+onBday: (e) => { const v = e.target.value; this.setState({ birthday: v, skyDone: false }); const ag = this.age(v); if (ag !== null && ag >= 16 && !this.bdayBad(v)) this.later(4200, () => { if (this.state.birthday === v) this.setState({ skyDone: true }); }); },
 listen: () => {
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!Rec) { this.setState({ micNote: 'talking isn’t available in this preview. type it instead.' }); return; }
@@ -788,7 +796,7 @@ r.onend = () => this.setState({ listening: false });
 this.stopVoice(); r.start(); this.setState({ listening: true, micNote: '' });
 } catch (err) { this.setState({ micNote: 'talking isn’t available in this preview. type it instead.' }); }
 },
-toName: () => this.go('name'), toSpot: () => this.go('spot'), toFace: () => { if (!this.spotOk()) return; this.go('face'); }, toPlaces: () => this.go('places'),
+toName: () => this.go('name'), toSpot: () => { if (this.bdayBad(this.state.birthday) || this.age(this.state.birthday) === null) return; this.go('spot'); }, toFace: () => { if (!this.spotOk()) return; this.go('face'); }, toPlaces: () => this.go('places'),
 igSoonOpen: String(!!s.igSoon), igConnectLabel: s.igSoon ? 'connecting instagram · coming soon' : 'or connect your instagram account →', igConnectNote: s.igSoon ? 'we’re building a home big enough for everything you’ve posted and every collection you’ve saved. we’ll send you a notification when it’s ready. for now, your public username above works.' : 'creator or business accounts. nothing comes in until you choose.', igNoteColor: s.igSoon ? '#edf1f4' : '#c4c9cf', toInto: () => this.go('into'), toFaceBack: () => this.go('face'),
 intoTiles: (this.intoPics && this.intoPics.length ? this.intoPics : []).map((g, i) => { const on = s.into.includes(g.id); return { src: g.pics[0] || pic(i), label: g.label, mark: on ? '✓ ' : '', on: String(on), border: on ? '#d39aa8' : 'rgba(237,241,244,.18)', op: on ? 1 : (s.into.length >= 5 ? 0.35 : 0.75),
 flip: () => this.setState((st) => { if (st.into.includes(g.id)) return { into: st.into.filter((x) => x !== g.id), intoFull: false }; if (st.into.length >= 5) return { intoFull: true }; return { into: st.into.concat(g.id), intoFull: false }; }) }; }),
