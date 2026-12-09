@@ -170,8 +170,8 @@ body{margin:0;background:#000}
 </div>
 </sc-if>
 <sc-if value="{{placeConnect}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="ghost" onClick="{{connectIg}}" style="position: absolute; left: 54px; top: 566px; min-height: 44px; color: #edf1f4">or connect your instagram account →</button>
-<p style="position: absolute; left: 54px; top: 612px; width: 336px; margin: 0; font-size: 12px; line-height: 1.5; color: #c4c9cf">a creator or business account. no posts come in until you choose them.</p>
+<button type="button" class="ghost" onClick="{{connectIg}}" aria-expanded="{{igSoonOpen}}" style="position: absolute; left: 54px; top: 566px; min-height: 44px; color: #edf1f4">{{igConnectLabel}}</button>
+<p role="status" style="position: absolute; left: 54px; top: 612px; width: 336px; margin: 0; font-size: 12px; line-height: 1.5; color: {{igNoteColor}}">{{igConnectNote}}</p>
 </sc-if>
 <sc-if value="{{noneQuiet}}" hint-placeholder-val="{{ true }}">
 <p style="position: absolute; left: 54px; top: 690px; width: 336px; margin: 0; font-size: 13px; line-height: 1.6; color: #c4c9cf">not ready? skip for now. you can fill your orbit any time.</p>
@@ -673,12 +673,12 @@ placeAction: s.place ? (PLACES.find((q) => q.id === s.place).action || '') : '',
 placeHint: s.opening && s.opening === s.place ? 'opening your short link…' : s.place && s.fail[s.place] && !s.added.includes(s.place) ? this.failMessage(s.place) : s.place && s.place !== 'instagram' ? PLACES.find((q) => q.id === s.place).hint : '',
 hintColor: s.place && s.fail[s.place] && !s.added.includes(s.place) ? '#d39aa8' : '#c4c9cf',
 placeConnect: s.place === 'instagram' && !s.added.includes('instagram') && !s.fail.instagram,
-connectIg: () => { if (s.scanned && !s.scanDone) return; this.setState((st) => ({ igConnected: true, scanned: true, scanDone: false, tuneSeen: st.tuneSeen || st.added.length > 0, links: Object.assign({}, st.links, { instagram: '@' + this.username() }) })); this.later(3600, () => this.setState((st) => ({ scanDone: true, scanned: false, added: st.added.includes('instagram') ? st.added : st.added.concat('instagram') }))); },
+connectIg: () => this.setState({ igSoon: true }),
 addedLine: s.added.length ? 'in your orbit: ' + s.added.map((id) => { const q = PLACES.find((x) => x.id === id); return q.name + ' · ' + q.n; }).join('   ') : 'not ready? skip for now. you can fill your orbit any time.',
 ...(() => {
 const picking = step === 'places' && s.place === 'ether' && (!s.added.includes('ether') || s.etherMore) && !s.tuning && !(s.scanned && !s.scanDone);
 const XS = [54,140,226,312,54,140,226,312], YS = [494,494,494,494,598,598,598,598];
-return { etherPicking: picking, noneQuiet: !s.added.length && !s.emptyAsk && !picking && !(s.scanned && !s.scanDone) && !Object.values(s.fail).some((f) => f && f !== 'notme'), emptyAsk: s.emptyAsk && step === 'places',
+return { etherPicking: picking, noneQuiet: !(s.igSoon && s.place === 'instagram') && !s.added.length && !s.emptyAsk && !picking && !(s.scanned && !s.scanDone) && !Object.values(s.fail).some((f) => f && f !== 'notme'), emptyAsk: s.emptyAsk && step === 'places',
 etherNote: s.etherPicks.length ? s.etherPicks.length + ' kept. tap more, or keep these.' : this.intoPool() ? 'picked for what you’re into. tap the ones you love.' : 'tap the ones you love. even two is enough.',
 etherTiles: picking ? ART.map((_, i) => { const on = s.etherPicks.includes(i); return { x: XS[i], y: YS[i], src: this.etherPic(i), on: String(on), op: on ? 1 : 0.55, border: on ? '#d39aa8' : 'transparent', mark: on ? '✓ kept' : '', kept: on, label: (on ? 'let go of ' : 'keep ') + 'picture ' + (i + 1), flip: () => this.setState((st) => ({ etherPicks: st.etherPicks.includes(i) ? st.etherPicks.filter((x) => x !== i) : st.etherPicks.concat(i) })) }; }) : [],
 placesNextLabel: picking ? (s.etherPicks.length ? 'keep ' + s.etherPicks.length + ' →' : 'keep') : s.added.length ? 'continue' : 'skip for now',
@@ -794,7 +794,8 @@ r.onend = () => this.setState({ listening: false });
 this.stopVoice(); r.start(); this.setState({ listening: true, micNote: '' });
 } catch (err) { this.setState({ micNote: 'talking isn’t available in this preview. type it instead.' }); }
 },
-toName: () => this.go('name'), toSpot: () => this.go('spot'), toFace: () => { if (!this.spotOk()) return; this.go('face'); }, toPlaces: () => this.go('places'), toInto: () => this.go('into'), toFaceBack: () => this.go('face'),
+toName: () => this.go('name'), toSpot: () => this.go('spot'), toFace: () => { if (!this.spotOk()) return; this.go('face'); }, toPlaces: () => this.go('places'),
+igSoonOpen: String(!!s.igSoon), igConnectLabel: s.igSoon ? 'connecting instagram · coming soon' : 'or connect your instagram account →', igConnectNote: s.igSoon ? 'we’re building a home big enough for everything you’ve posted. we’ll send you a notification when it’s ready. for now, your public username above works.' : 'a creator or business account. no posts come in until you choose them.', igNoteColor: s.igSoon ? '#edf1f4' : '#c4c9cf', toInto: () => this.go('into'), toFaceBack: () => this.go('face'),
 intoTiles: (this.intoPics && this.intoPics.length ? this.intoPics : []).map((g, i) => { const on = s.into.includes(g.id); return { src: g.pics[0] || pic(i), label: g.label, mark: on ? '✓ ' : '', on: String(on), border: on ? '#d39aa8' : 'rgba(237,241,244,.18)', op: on ? 1 : (s.into.length >= 5 ? 0.35 : 0.75),
 flip: () => this.setState((st) => { if (st.into.includes(g.id)) return { into: st.into.filter((x) => x !== g.id), intoFull: false }; if (st.into.length >= 5) return { intoFull: true }; return { into: st.into.concat(g.id), intoFull: false }; }) }; }),
 intoNote: s.intoFull ? 'five is the most. let one go to pick another.' : s.into.length ? s.into.length + ' of 5 · you can change these any time in settings.' : (this.intoPics && !this.intoPics.length ? 'pictures didn’t load. you can skip this.' : 'not sure? skip it. you can tell us later.'),
